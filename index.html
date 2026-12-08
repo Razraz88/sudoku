@@ -175,8 +175,8 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.42rem 0.62rem;
+      gap: 0.3rem;
+      padding: 0.36rem 0.46rem;
       border-radius: 9999px;
       white-space: nowrap;
       transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
@@ -306,40 +306,53 @@
         </div>
       </a>
 
-      <nav class="hidden xl:flex items-center gap-0.5 text-[13px] 2xl:text-[14px] font-medium text-pearl/85">
-        <a href="#credentials" class="nav-link">Документы</a>
-        <a href="#formula" class="nav-link">Ферменты</a>
-        <a href="#complexes" class="nav-link">Комплексы</a>
-        <a href="#catalog" class="nav-link">Каталог</a>
-        <a href="#results" class="nav-link">Результаты</a>
-        <a href="#partnership" class="nav-link">Партнёрство</a>
-        <a href="#china-tour" class="nav-link">Китай</a>
-        <a href="#quiz" class="nav-link">Подбор</a>
+      <nav class="hidden xl:flex items-center gap-0.5 text-[12.5px] 2xl:text-[13.5px] font-medium text-pearl/85">
+        <a href="#credentials" data-i18n="nav_docs" class="nav-link">Документы</a>
+        <a href="#formula" data-i18n="nav_formula" class="nav-link">Ферменты</a>
+        <a href="#complexes" data-i18n="nav_complexes" class="nav-link">Комплексы</a>
+        <a href="#catalog" data-i18n="nav_catalog" class="nav-link">Каталог</a>
+        <a href="#results" data-i18n="nav_results" class="nav-link">Результаты</a>
+        <a href="#partnership" data-i18n="nav_partner" class="nav-link">Партнёрство</a>
+        <a href="#china-tour" data-i18n="nav_china" class="nav-link">Китай</a>
+        <a href="#quiz" data-i18n="nav_quiz" class="nav-link">Подбор</a>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Переключатель языка и живой валюты -->
+        <div class="relative" id="locale-wrap">
+          <button type="button" id="locale-btn" onclick="toggleLocaleMenu()" aria-expanded="false" aria-haspopup="true"
+                  class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-obsidianCard border border-gold/45 text-[11px] sm:text-xs font-semibold text-goldLight hover:border-gold hover:bg-obsidianSoft transition">
+            <span id="locale-btn-label">RU · ₸</span>
+            <svg class="w-3 h-3 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+          </button>
+          <div id="locale-dropdown" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-obsidian border border-gold/45 shadow-obsidian-glow p-2 z-50 space-y-1">
+            <div id="locale-presets-list" class="space-y-1"></div>
+            <div id="fx-rate-status" class="mt-1.5 pt-2 px-2.5 pb-1 border-t border-gold/20 text-[10px] text-pearlMuted leading-snug"></div>
+          </div>
+        </div>
+
         <button type="button" onclick="openBagDrawer()"
-                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-obsidianCard border border-gold/45 text-xs sm:text-sm font-medium text-pearl hover:border-gold hover:bg-obsidianSoft transition">
+                class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-obsidianCard border border-gold/45 text-[11px] sm:text-xs font-medium text-pearl hover:border-gold hover:bg-obsidianSoft transition">
           <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
-          <span class="hidden sm:inline">Подборка</span>
+          <span class="hidden sm:inline" data-i18n="btn_bag">Подборка</span>
           <span id="header-bag-count" class="px-1.5 py-0.5 min-w-[20px] rounded-full bg-gold text-obsidian text-[11px] font-bold leading-none text-center">0</span>
         </button>
 
         <button type="button" onclick="openAIDrawer()"
-                class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-pearl/20 text-xs font-medium text-pearl/90 hover:border-gold/60 hover:text-goldLight transition">
+                class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-pearl/20 text-[11px] sm:text-xs font-medium text-pearl/90 hover:border-gold/60 hover:text-goldLight transition">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span>AI-гид</span>
+          <span data-i18n="btn_ai">AI-гид</span>
         </button>
 
         <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D0%B8%20SUDOKU."
            target="_blank" rel="noopener"
-           class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold text-goldLight text-xs font-semibold tracking-wider uppercase btn-lux-outline">
+           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold text-goldLight text-[11px] font-semibold tracking-wider uppercase btn-lux-outline">
           <span>WhatsApp</span>
           <span class="btn-arrow">→</span>
         </a>
 
         <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Открыть меню" aria-expanded="false"
-                class="xl:hidden w-10 h-10 rounded-full bg-obsidianCard border border-gold/40 flex items-center justify-center text-pearl hover:border-gold transition">
+                class="xl:hidden w-9 h-9 rounded-full bg-obsidianCard border border-gold/40 flex items-center justify-center text-pearl hover:border-gold transition">
           <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
@@ -354,15 +367,16 @@
 
     <!-- Выпадающее мобильное меню -->
     <div id="mobile-menu" class="hidden xl:hidden bg-obsidian border-t border-gold/25 px-5 py-5 space-y-2 shadow-obsidian-glow">
-      <a href="#credentials" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-goldLight border-b border-gold/15">Патенты, лицензия и сертификаты</a>
-      <a href="#formula" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Живые ферменты и 55 °C</a>
-      <a href="#complexes" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Готовые комплексы</a>
-      <a href="#catalog" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Каталог (200+ позиций)</a>
-      <a href="#results" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Результаты и видео-тесты</a>
-      <a href="#partnership" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-goldLight border-b border-gold/15">Клуб «Золото» −50% и Партнёрство V1</a>
-      <a href="#china-tour" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Тур на завод в Китай (4 дня)</a>
-      <a href="#quiz" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Персональный подбор (30 сек)</a>
-      <button type="button" onclick="closeMobileMenu(); openAIDrawer();" class="w-full mt-2 py-2.5 px-4 rounded-full bg-obsidianCard border border-gold/35 text-sm font-medium text-goldLight text-left">
+      <div id="mobile-locale-bar" class="grid grid-cols-3 gap-1.5 pb-3 border-b border-gold/20"></div>
+      <a href="#credentials" onclick="closeMobileMenu()" data-i18n="nav_docs" class="block py-2.5 text-sm font-medium text-goldLight border-b border-gold/15">Патенты, лицензия и сертификаты</a>
+      <a href="#formula" onclick="closeMobileMenu()" data-i18n="nav_formula" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Живые ферменты и 55 °C</a>
+      <a href="#complexes" onclick="closeMobileMenu()" data-i18n="nav_complexes" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Готовые комплексы</a>
+      <a href="#catalog" onclick="closeMobileMenu()" data-i18n="nav_catalog" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Каталог (200+ позиций)</a>
+      <a href="#results" onclick="closeMobileMenu()" data-i18n="nav_results" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Результаты и видео-тесты</a>
+      <a href="#partnership" onclick="closeMobileMenu()" data-i18n="nav_partner" class="block py-2.5 text-sm font-medium text-goldLight border-b border-gold/15">Клуб «Золото» −50% и Партнёрство V1</a>
+      <a href="#china-tour" onclick="closeMobileMenu()" data-i18n="nav_china" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Тур на завод в Китай (4 дня)</a>
+      <a href="#quiz" onclick="closeMobileMenu()" data-i18n="nav_quiz" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Персональный подбор (30 сек)</a>
+      <button type="button" onclick="closeMobileMenu(); openAIDrawer();" data-i18n="btn_ai" class="w-full mt-2 py-2.5 px-4 rounded-full bg-obsidianCard border border-gold/35 text-sm font-medium text-goldLight text-left">
         Открыть AI-консультант
       </button>
     </div>
@@ -377,26 +391,26 @@
         <div class="lg:col-span-6 space-y-6 sm:space-y-7 reveal active">
           <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-gold font-semibold">
             <span class="w-8 h-px bg-gold/70"></span>
-            <span>Future Biotech · Cellular Longevity</span>
+            <span data-i18n="hero_eyebrow">Future Biotech · Cellular Longevity</span>
           </div>
 
-          <h1 class="font-serif text-[36px] sm:text-5xl lg:text-[60px] font-medium text-pearl leading-[1.05] tracking-[-0.015em]">
+          <h1 data-i18n-html="hero_h1" class="font-serif text-[36px] sm:text-5xl lg:text-[60px] font-medium text-pearl leading-[1.05] tracking-[-0.015em]">
             Клеточная энергия, молодость кожи и закрытый клуб <span class="italic gold-text-satin font-normal">Future Biotech</span>
           </h1>
 
-          <p class="text-sm sm:text-base lg:text-[17px] text-pearl/80 max-w-xl leading-relaxed font-light">
+          <p data-i18n="hero_lead" class="text-sm sm:text-base lg:text-[17px] text-pearl/80 max-w-xl leading-relaxed font-light">
             Запатентованные живые антиоксидантные ферменты из пророщенных зародышей кукурузы (SOD), пептидная косметология серии «Чёрная орхидея» и 4-дневный тур на фармацевтический завод в Бэньси с проживанием в термальном курорте бренда.
           </p>
 
           <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
             <a href="#quiz"
                class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full text-sm font-semibold tracking-wide btn-lux-gold shadow-gold-glow">
-              <span>Подобрать программу за 30 сек</span>
+              <span data-i18n="hero_cta_quiz">Подобрать программу за 30 сек</span>
               <span class="btn-arrow">→</span>
             </a>
             <a href="#partnership"
                class="inline-flex items-center justify-center gap-2.5 border border-gold/55 text-pearl px-7 py-4 rounded-full text-sm font-medium btn-lux-outline">
-              <span>Клуб «Золото» −50%</span>
+              <span data-i18n="hero_cta_gold">Клуб «Золото» −50%</span>
               <span class="btn-arrow">↗</span>
             </a>
           </div>
@@ -405,15 +419,15 @@
           <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-gold/25 max-w-lg">
             <div class="pr-2 sm:pr-3 border-r border-gold/20">
               <div class="font-serif text-xl sm:text-3xl font-semibold text-goldLight whitespace-nowrap">SOD&nbsp;≥&nbsp;3500</div>
-              <div class="text-[11px] sm:text-xs text-pearlMuted mt-1 leading-snug">Живые ферменты до&nbsp;55&nbsp;°C</div>
+              <div data-i18n="hero_stat1_sub" class="text-[11px] sm:text-xs text-pearlMuted mt-1 leading-snug">Живые ферменты до&nbsp;55&nbsp;°C</div>
             </div>
             <div class="pr-2 sm:pr-3 border-r border-gold/20">
               <div class="font-serif text-xl sm:text-3xl font-semibold text-pearl whitespace-nowrap">200+</div>
-              <div class="text-[11px] sm:text-xs text-pearlMuted mt-1 leading-snug">Позиций в ассортименте</div>
+              <div data-i18n="hero_stat2_sub" class="text-[11px] sm:text-xs text-pearlMuted mt-1 leading-snug">Позиций в ассортименте</div>
             </div>
             <div>
               <div class="font-serif text-xl sm:text-3xl font-semibold text-goldLight whitespace-nowrap">−50%</div>
-              <div class="text-[11px] sm:text-xs text-pearlMuted mt-1 leading-snug">Клубный статус «Золото»</div>
+              <div data-i18n="hero_stat3_sub" class="text-[11px] sm:text-xs text-pearlMuted mt-1 leading-snug">Клубный статус «Золото»</div>
             </div>
           </div>
         </div>
@@ -432,20 +446,20 @@
                 <div class="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">
                   <span>01</span>
                   <span class="w-4 h-px bg-gold/50"></span>
-                  <span>Флагман</span>
+                  <span data-i18n="hero_flag_num">Флагман</span>
                 </div>
-                <h2 class="font-serif text-2xl sm:text-[26px] font-medium text-pearl leading-snug">
+                <h2 data-i18n="hero_flag_title" class="font-serif text-2xl sm:text-[26px] font-medium text-pearl leading-snug">
                   Порошок из зародышей кукурузы
                 </h2>
-                <p class="text-xs text-pearlMuted leading-relaxed">
+                <p data-i18n="hero_flag_desc" class="text-xs text-pearlMuted leading-relaxed">
                   Тройной каскад живых ферментов, кукурузные олигопептиды, ГАМК и пребиотик лактитол. Покупка открывает статус «Золото» −50%.
                 </p>
                 <div class="flex items-center justify-between pt-2 border-t border-gold/20">
                   <div>
-                    <div class="font-serif text-2xl font-semibold text-goldLight">30 000 〒</div>
-                    <div class="text-[10px] text-pearlMuted uppercase tracking-wider">30 стиков • Фикс. старт</div>
+                    <div class="font-serif text-2xl font-semibold text-goldLight" data-kzt="30000">30 000 〒</div>
+                    <div data-i18n="hero_flag_meta" class="text-[10px] text-pearlMuted uppercase tracking-wider">30 стиков • Фикс. старт</div>
                   </div>
-                  <button type="button" onclick="openProductModal('corn-powder')"
+                  <button type="button" onclick="openProductModal('corn-powder')" data-i18n="btn_details"
                           class="px-4 py-2 rounded-full border border-gold/50 text-xs font-medium text-goldLight hover:bg-gold hover:text-obsidian transition">
                     Детали
                   </button>
@@ -459,19 +473,19 @@
                 <img src="assets/cos-black-orchid.jpg" alt="SUDOKU GOLDEN — Серия Чёрная орхидея OrchidCG"
                      class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-gold/30 shrink-0" />
                 <div>
-                  <div class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">SUDOKU GOLDEN • 4 средства</div>
-                  <div class="font-serif text-lg sm:text-xl font-medium text-pearl leading-tight mt-0.5">
+                  <div data-i18n="hero_orchid_eyebrow" class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">SUDOKU GOLDEN • 4 средства</div>
+                  <div data-i18n="hero_orchid_title" class="font-serif text-lg sm:text-xl font-medium text-pearl leading-tight mt-0.5">
                     Антивозрастная серия «Чёрная орхидея»
                   </div>
-                  <div class="text-xs text-pearlMuted mt-0.5">31% проксилана · 13 экстрактов Франции · <span class="text-goldLight font-medium">150 000 〒</span></div>
+                  <div class="text-xs text-pearlMuted mt-0.5"><span data-i18n="hero_orchid_sub">31% проксилана · 13 экстрактов Франции</span> · <span class="text-goldLight font-medium" data-kzt="150000">150 000 〒</span></div>
                 </div>
               </div>
               <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
-                <button type="button" onclick="openProductModal('black-orchid-set')"
+                <button type="button" onclick="openProductModal('black-orchid-set')" data-i18n="hero_orchid_comp"
                         class="px-3.5 py-2 rounded-full bg-obsidianCard border border-gold/40 text-[11px] font-medium text-pearl hover:border-gold transition">
                   Состав
                 </button>
-                <a href="#catalog" onclick="setCatalogCategory('beauty')"
+                <a href="#catalog" onclick="setCatalogCategory('beauty')" data-i18n="hero_orchid_tocat"
                    class="px-3.5 py-2 rounded-full bg-gold/15 border border-gold/45 text-[11px] font-medium text-goldLight hover:bg-gold hover:text-obsidian transition">
                   В каталог →
                 </a>
@@ -508,18 +522,18 @@
 
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
         <div class="max-w-3xl">
-          <div class="text-[11px] uppercase tracking-[0.24em] text-goldDeep font-semibold">Официальная документация · Подлинность и стандарты качества</div>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-pineInk mt-3 leading-tight">
+          <div data-i18n="cred_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-goldDeep font-semibold">Официальная документация · Подлинность и стандарты качества</div>
+          <h2 data-i18n="cred_h2" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-pineInk mt-3 leading-tight">
             Патенты, государственная лицензия и сертификаты SUDOKU
           </h2>
-          <p class="text-sm sm:text-base text-pineMuted mt-2.5 leading-relaxed">
+          <p data-i18n="cred_sub" class="text-sm sm:text-base text-pineMuted mt-2.5 leading-relaxed">
             Нажмите на любой документ, чтобы открыть скан в полном размере и рассмотреть печати, номера регистрации и сроки действия.
           </p>
         </div>
         <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5,%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0,%20%D0%BE%D1%84%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D0%B2,%20%D0%BF%D0%B0%D1%82%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%20%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D0%B8%20SUDOKU."
            target="_blank" rel="noopener"
            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold btn-lux-gold shadow-gold-glow shrink-0 self-start lg:self-auto">
-          <span>Запросить полный PDF-пакет</span>
+          <span data-i18n="cred_pdf_btn">Запросить полный PDF-пакет</span>
           <span class="btn-arrow">→</span>
         </a>
       </div>
@@ -528,43 +542,43 @@
       <div class="rounded-3xl bg-obsidian text-pearl border border-gold/45 p-5 sm:p-6 shadow-obsidian-glow mb-8 reveal">
         <div class="grid sm:grid-cols-3 gap-4 pb-4 border-b border-gold/20">
           <div class="rounded-2xl bg-obsidianCard/90 border border-gold/25 p-4">
-            <div class="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold">Патент КНР № ZL 03 1 33875.5</div>
-            <div class="font-serif text-lg font-medium text-pearl mt-1 leading-snug">Метод производства живого фермента SOD из зародышей кукурузы</div>
+            <div data-i18n="cred_pat1_num" class="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold">Патент КНР № ZL 03 1 33875.5</div>
+            <div data-i18n="cred_pat1_title" class="font-serif text-lg font-medium text-pearl mt-1 leading-snug">Метод производства живого фермента SOD из зародышей кукурузы</div>
           </div>
           <div class="rounded-2xl bg-obsidianCard/90 border border-gold/25 p-4">
-            <div class="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold">Патент КНР № ZL 2014 1 0352227.2</div>
-            <div class="font-serif text-lg font-medium text-pearl mt-1 leading-snug">Автоматический комплекс очистки, замачивания и проращивания семян</div>
+            <div data-i18n="cred_pat2_num" class="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold">Патент КНР № ZL 2014 1 0352227.2</div>
+            <div data-i18n="cred_pat2_title" class="font-serif text-lg font-medium text-pearl mt-1 leading-snug">Автоматический комплекс очистки, замачивания и проращивания семян</div>
           </div>
           <div class="rounded-2xl bg-obsidianCard/90 border border-gold/25 p-4">
-            <div class="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold">Патент КНР № ZL 2015 2 0594523.3</div>
-            <div class="font-serif text-lg font-medium text-pearl mt-1 leading-snug">Низкотемпературный вакуумный концентратор с тепловым насосом</div>
+            <div data-i18n="cred_pat3_num" class="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold">Патент КНР № ZL 2015 2 0594523.3</div>
+            <div data-i18n="cred_pat3_title" class="font-serif text-lg font-medium text-pearl mt-1 leading-snug">Низкотемпературный вакуумный концентратор с тепловым насосом</div>
           </div>
         </div>
         <div class="pt-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-goldLight/90 font-medium">
-          <span>ISO 9001 · ISO 22000 · HACCP · GMP · Страхование CPIC · Контроль SGS · 69-я лицензия прямых продаж КНР (2015)</span>
-          <span class="text-pearlMuted">Изготовитель: Liaoning Future Biotech Co., Ltd.</span>
+          <span data-i18n="cred_standards">ISO 9001 · ISO 22000 · HACCP · GMP · Страхование CPIC · Контроль SGS · 69-я лицензия прямых продаж КНР (2015)</span>
+          <span data-i18n="cred_mfg" class="text-pearlMuted">Изготовитель: Liaoning Future Biotech Co., Ltd.</span>
         </div>
       </div>
 
       <!-- Фильтры документов -->
       <div id="docs-tabs" class="flex flex-wrap items-center justify-center gap-2 mb-7 reveal" role="tablist" aria-label="Категории документов">
-        <button type="button" role="tab" aria-selected="true" onclick="setDocCategory('key')" data-doc-cat="key"
+        <button type="button" role="tab" aria-selected="true" onclick="setDocCategory('key')" data-doc-cat="key" data-i18n="doc_tab_key"
                 class="doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-obsidian text-goldLight border border-obsidian shadow-obsidian-glow">
           Все ключевые (8)
         </button>
-        <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('patents')" data-doc-cat="patents"
+        <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('patents')" data-doc-cat="patents" data-i18n="doc_tab_patents"
                 class="doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
           Лицензии и патенты (3)
         </button>
-        <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('eac')" data-doc-cat="eac"
+        <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('eac')" data-doc-cat="eac" data-i18n="doc_tab_eac"
                 class="doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
           ЕАС и РФ (4)
         </button>
-        <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('halal_fda')" data-doc-cat="halal_fda"
+        <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('halal_fda')" data-doc-cat="halal_fda" data-i18n="doc_tab_halal_fda"
                 class="doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
           HALAL и FDA (4)
         </button>
-        <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('all')" data-doc-cat="all"
+        <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('all')" data-doc-cat="all" data-i18n="doc_tab_all"
                 class="doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
           Все документы (11)
         </button>
@@ -579,8 +593,8 @@
   <section id="philosophy" class="bg-[#113128] text-pearl py-16 md:py-24 border-b border-gold/25 scroll-mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-12 reveal">
-        <div class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Философия синхронного действия</div>
-        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pearl mt-3 leading-tight">
+        <div data-i18n="phil_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Философия синхронного действия</div>
+        <h2 data-i18n="phil_h2" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pearl mt-3 leading-tight">
           Почему утренний кофе и плотный крем дают лишь временный эффект
         </h2>
       </div>
@@ -589,10 +603,10 @@
         <div class="rounded-3xl p-7 sm:p-9 bg-obsidianCard/70 border border-pearl/20 lux-card reveal">
           <div class="flex items-center justify-between gap-3 mb-5">
             <div class="w-10 h-10 rounded-full border border-pearl/25 flex items-center justify-center text-pearlMuted font-serif text-lg">01</div>
-            <span class="text-[11px] uppercase tracking-[0.2em] text-pearlMuted font-medium">Поверхностный эффект</span>
+            <span data-i18n="phil_01_badge" class="text-[11px] uppercase tracking-[0.2em] text-pearlMuted font-medium">Поверхностный эффект</span>
           </div>
-          <h3 class="font-serif text-2xl font-medium text-pearl mb-3">Обычный подход: маскировка вместо ресурса</h3>
-          <p class="text-sm sm:text-base text-pearlMuted leading-relaxed font-light">
+          <h3 data-i18n="phil_01_h3" class="font-serif text-2xl font-medium text-pearl mb-3">Обычный подход: маскировка вместо ресурса</h3>
+          <p data-i18n="phil_01_p" class="text-sm sm:text-base text-pearlMuted leading-relaxed font-light">
             Кофеин и сладкие перекусы лишь на пару часов подстёгивают нервную систему, после чего усталость возвращается вдвойне. А обычный крем работает только на поверхности рогового слоя кожи, не останавливая окислительный стресс внутри клеток.
           </p>
         </div>
@@ -600,10 +614,10 @@
         <div class="rounded-3xl p-7 sm:p-9 bg-obsidianCard border border-gold/50 shadow-obsidian-glow lux-card reveal">
           <div class="flex items-center justify-between gap-3 mb-5">
             <div class="w-10 h-10 rounded-full border border-gold/60 bg-gold/15 flex items-center justify-center text-goldLight font-serif text-lg font-semibold">02</div>
-            <span class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Изнутри + Снаружи</span>
+            <span data-i18n="phil_02_badge" class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Изнутри + Снаружи</span>
           </div>
-          <h3 class="font-serif text-2xl font-medium text-pearl mb-3">Биотехнология SUDOKU: питание на уровне клетки</h3>
-          <p class="text-sm sm:text-base text-pearl/90 leading-relaxed font-light">
+          <h3 data-i18n="phil_02_h3" class="font-serif text-2xl font-medium text-pearl mb-3">Биотехнология SUDOKU: питание на уровне клетки</h3>
+          <p data-i18n="phil_02_p" class="text-sm sm:text-base text-pearl/90 leading-relaxed font-light">
             Мы соединили клеточную нутрицевтику и пептидную косметологию. Пока 3 живых фермента (SOD, каталаза, глутатионпероксидаза) защищают клетки и печень изнутри, платиновые мембраны и кремы с чёрной орхидеей возвращают коже плотность и ровный тон снаружи.
           </p>
         </div>
@@ -616,11 +630,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6 reveal">
         <div class="max-w-2xl">
-          <div class="text-[11px] uppercase tracking-[0.24em] text-goldDeep font-semibold">Живые ферменты SUDOKU · Состав и ритуал</div>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pineInk mt-3 leading-tight">
+          <div data-i18n="form_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-goldDeep font-semibold">Живые ферменты SUDOKU · Состав и ритуал</div>
+          <h2 data-i18n="form_h2" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pineInk mt-3 leading-tight">
             Что внутри одного утреннего стика — и как сохранить его силу
           </h2>
-          <p class="text-sm text-pineMuted mt-2">
+          <p data-i18n="form_sub" class="text-sm text-pineMuted mt-2">
             Нажмите на любую карточку, чтобы увидеть действие компонентов и правильную температуру заваривания.
           </p>
         </div>
@@ -628,7 +642,7 @@
         <!-- Интерактивный тест температуры -->
         <div class="bg-champagneCard p-5 rounded-2xl border border-stoneLine shadow-luxury w-full lg:w-[390px] shrink-0 lux-card">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-goldDeep">Тест температуры воды</span>
+            <span data-i18n="temp_title" class="text-[11px] uppercase tracking-[0.16em] font-semibold text-goldDeep">Тест температуры воды</span>
             <span id="temp-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
               100% активности ферментов
             </span>
@@ -658,12 +672,12 @@
               <span class="font-serif text-lg font-semibold text-goldDeep">01</span>
               <span class="bento-arrow w-7 h-7 rounded-full border border-goldDeep/35 flex items-center justify-center text-pineInk text-sm font-medium transition">−</span>
             </div>
-            <h3 class="font-serif text-xl font-semibold text-pineInk leading-snug">Тройной каскад ферментов</h3>
-            <p class="text-xs text-pineMuted mt-2 leading-relaxed">
+            <h3 data-i18n="bento_01_h3" class="font-serif text-xl font-semibold text-pineInk leading-snug">Тройной каскад ферментов</h3>
+            <p data-i18n="bento_01_p" class="text-xs text-pineMuted mt-2 leading-relaxed">
               SOD (≥ 3500 Ед/г), каталаза (CAT) и глутатионпероксидаза (GSH-Px) в живой активной форме.
             </p>
           </div>
-          <div class="bento-detail panel-fade-in mt-4 pt-3.5 border-t border-stoneLine text-xs text-pineInk/90 leading-relaxed">
+          <div data-i18n="bento_01_d" class="bento-detail panel-fade-in mt-4 pt-3.5 border-t border-stoneLine text-xs text-pineInk/90 leading-relaxed">
             Последовательно нейтрализуют свободные радикалы в клетках, превращая их в безопасные воду и кислород.
           </div>
         </div>
@@ -676,12 +690,12 @@
               <span class="font-serif text-lg font-semibold text-goldDeep">02</span>
               <span class="bento-arrow w-7 h-7 rounded-full border border-goldDeep/35 flex items-center justify-center text-pineInk text-sm font-medium transition">+</span>
             </div>
-            <h3 class="font-serif text-xl font-semibold text-pineInk leading-snug">Кукурузные олигопептиды</h3>
-            <p class="text-xs text-pineMuted mt-2 leading-relaxed">
+            <h3 data-i18n="bento_02_h3" class="font-serif text-xl font-semibold text-pineInk leading-snug">Кукурузные олигопептиды</h3>
+            <p data-i18n="bento_02_p" class="text-xs text-pineMuted mt-2 leading-relaxed">
               Низкомолекулярные биоактивные пептиды для усвоения без нагрузки на ЖКТ и защиты печени.
             </p>
           </div>
-          <div class="bento-detail panel-fade-in hidden mt-4 pt-3.5 border-t border-stoneLine text-xs text-pineInk/90 leading-relaxed">
+          <div data-i18n="bento_02_d" class="bento-detail panel-fade-in hidden mt-4 pt-3.5 border-t border-stoneLine text-xs text-pineInk/90 leading-relaxed">
             Поддерживают естественную детоксикацию печени, ускоряют восстановление после стресса и перегрузок.
           </div>
         </div>
@@ -694,12 +708,12 @@
               <span class="font-serif text-lg font-semibold text-goldDeep">03</span>
               <span class="bento-arrow w-7 h-7 rounded-full border border-goldDeep/35 flex items-center justify-center text-pineInk text-sm font-medium transition">+</span>
             </div>
-            <h3 class="font-serif text-xl font-semibold text-pineInk leading-snug">ГАМК для сна и спокойствия</h3>
-            <p class="text-xs text-pineMuted mt-2 leading-relaxed">
+            <h3 data-i18n="bento_03_h3" class="font-serif text-xl font-semibold text-pineInk leading-snug">ГАМК для сна и спокойствия</h3>
+            <p data-i18n="bento_03_p" class="text-xs text-pineMuted mt-2 leading-relaxed">
               Природная гамма-аминомасляная кислота снижает уровень кортизола без сонливости днём.
             </p>
           </div>
-          <div class="bento-detail panel-fade-in hidden mt-4 pt-3.5 border-t border-stoneLine text-xs text-pineInk/90 leading-relaxed">
+          <div data-i18n="bento_03_d" class="bento-detail panel-fade-in hidden mt-4 pt-3.5 border-t border-stoneLine text-xs text-pineInk/90 leading-relaxed">
             Помогает выровнять эмоциональный фон, глубже высыпаться и просыпаться с ясной головой без стимуляторов.
           </div>
         </div>
@@ -712,12 +726,12 @@
               <span class="font-serif text-lg font-semibold text-goldDeep">04</span>
               <span class="bento-arrow w-7 h-7 rounded-full border border-goldDeep/35 flex items-center justify-center text-pineInk text-sm font-medium transition">+</span>
             </div>
-            <h3 class="font-serif text-xl font-semibold text-pineInk leading-snug">Лактитол и 15% зародыша</h3>
-            <p class="text-xs text-pineMuted mt-2 leading-relaxed">
+            <h3 data-i18n="bento_04_h3" class="font-serif text-xl font-semibold text-pineInk leading-snug">Лактитол и 15% зародыша</h3>
+            <p data-i18n="bento_04_p" class="text-xs text-pineMuted mt-2 leading-relaxed">
               Мягкий пребиотик без сахара и концентрат из отборных не-ГМО зародышей кукурузы.
             </p>
           </div>
-          <div class="bento-detail panel-fade-in hidden mt-4 pt-3.5 border-t border-stoneLine text-xs text-pineInk/90 leading-relaxed">
+          <div data-i18n="bento_04_d" class="bento-detail panel-fade-in hidden mt-4 pt-3.5 border-t border-stoneLine text-xs text-pineInk/90 leading-relaxed">
             Создаёт комфортную среду для собственной микрофлоры кишечника и помогает бережно очищать организм.
           </div>
         </div>
@@ -725,9 +739,9 @@
 
       <div class="mt-8 rounded-2xl bg-champagneCard border border-goldDeep/30 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-luxury reveal">
         <div class="text-xs sm:text-sm text-pineInk/90 leading-relaxed">
-          <strong class="text-goldDeep">Формат на курс:</strong> 30 стиков рассчитаны на 30 дней ежедневного приёма. Покупка стартовой упаковки за <strong class="text-pineInk">30 000 〒</strong> (фиксированная цена) активирует статус «Золото» и открывает скидку 50% на более 200 позиций ассортимента.
+          <span data-i18n="form_course_note"><strong class="text-goldDeep">Формат на курс:</strong> 30 стиков рассчитаны на 30 дней ежедневного приёма. Покупка стартовой упаковки (фиксированная цена) активирует статус «Золото» и открывает скидку 50% на более 200 позиций ассортимента.</span> — <strong class="text-pineInk" data-kzt="30000">30 000 〒</strong>
         </div>
-        <button type="button" onclick="addProductToBag('corn-powder', true)"
+        <button type="button" onclick="addProductToBag('corn-powder', true)" data-i18n="form_course_btn"
                 class="px-5 py-2.5 rounded-full text-xs font-semibold btn-lux-gold shadow-gold-glow shrink-0">
           + Добавить старт в подборку
         </button>
@@ -741,11 +755,11 @@
 
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
         <div class="max-w-3xl">
-          <div class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Готовые программы SUDOKU · Розница и статус «Золото» −50%</div>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pearl mt-2 leading-tight">
+          <div data-i18n="comp_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Готовые программы SUDOKU · Розница и статус «Золото» −50%</div>
+          <h2 data-i18n="comp_h2" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pearl mt-2 leading-tight">
             Готовые комплексы под ваши цели
           </h2>
-          <p class="text-sm sm:text-base text-pearlMuted mt-2 leading-relaxed">
+          <p data-i18n="comp_sub" class="text-sm sm:text-base text-pearlMuted mt-2 leading-relaxed">
             Мы объединили продукты SUDOKU в 6 готовых систем — выберите цель ниже, посмотрите состав набора и добавьте весь комплекс в подборку одним нажатием.
           </p>
         </div>
@@ -760,27 +774,27 @@
       <!-- Сравнение Детокс vs Контроль веса -->
       <div class="mb-8 rounded-3xl bg-obsidianCard border border-gold/30 p-6 sm:p-8 shadow-obsidian-glow reveal">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-gold/20">
-          <h3 class="font-serif text-xl sm:text-2xl font-medium text-pearl">
+          <h3 data-i18n="diff_title" class="font-serif text-xl sm:text-2xl font-medium text-pearl">
             В чём разница: «Детокс» vs «Контроль веса»
           </h3>
-          <span class="text-xs text-goldLight font-medium">Два разных направления, которые дополняют друг друга</span>
+          <span data-i18n="diff_sub" class="text-xs text-goldLight font-medium">Два разных направления, которые дополняют друг друга</span>
         </div>
         <div class="grid md:grid-cols-2 gap-5">
           <div class="rounded-2xl bg-obsidian/80 border border-gold/20 p-5 space-y-2">
             <div class="inline-flex items-center gap-2 text-xs font-semibold text-pearl">
               <span class="px-2 py-0.5 rounded-full bg-gold text-obsidian text-[10px] font-bold">02</span>
-              <span>Детокс (глубокое клеточное очищение)</span>
+              <span data-i18n="diff_detox_title">Детокс (глубокое клеточное очищение)</span>
             </div>
-            <p class="text-xs sm:text-sm text-pearlMuted leading-relaxed">
+            <p data-i18n="diff_detox_p" class="text-xs sm:text-sm text-pearlMuted leading-relaxed">
               Нейтрализация свободных радикалов, снятие токсической нагрузки с печени после фастфуда, лекарств и смога, а также налаживание микрофлоры кишечника. Подходит всем, даже при нормальном или низком весе.
             </p>
           </div>
           <div class="rounded-2xl bg-obsidian/80 border border-gold/20 p-5 space-y-2">
             <div class="inline-flex items-center gap-2 text-xs font-semibold text-pearl">
               <span class="px-2 py-0.5 rounded-full bg-gold/25 border border-gold/50 text-goldLight text-[10px] font-bold">01</span>
-              <span>Контроль веса и стройность</span>
+              <span data-i18n="diff_weight_title">Контроль веса и стройность</span>
             </div>
-            <p class="text-xs sm:text-sm text-pearlMuted leading-relaxed">
+            <p data-i18n="diff_weight_p" class="text-xs sm:text-sm text-pearlMuted leading-relaxed">
               Включает мягкое очищение кишечника, но главная задача — уменьшить усвоение лишних жиров и быстрых углеводов из пищи, дать длительную сытость без переедания и ускорить метаболизм.
             </p>
           </div>
@@ -796,7 +810,7 @@
       <!-- Примечание -->
       <div class="mt-6 rounded-2xl bg-obsidianCard/75 border border-gold/25 px-5 py-4 flex items-start gap-3.5 text-xs text-pearl/80 leading-relaxed reveal">
         <span class="w-6 h-6 rounded-full bg-gold text-obsidian flex items-center justify-center font-bold shrink-0 mt-0.5">!</span>
-        <div>
+        <div data-i18n="comp_note">
           <strong class="text-goldLight">Важное примечание:</strong> продукция SUDOKU относится к категории клеточного и функционального питания и не является лекарственным средством. Беременным, кормящим женщинам и детям до 14 лет противопоказаны продукты с женьшенем и ряд специализированных напитков — перед приёмом детских комплексов всегда сверяйтесь с возрастной маркировкой на упаковке.
         </div>
       </div>
@@ -808,13 +822,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="text-center max-w-3xl mx-auto mb-10 reveal">
-        <div class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Каталог SUDOKU по разделам · Более 200 позиций в линейке · 185 карточек с фото на сайте</div>
-        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pearl mt-3 leading-tight">
+        <div data-i18n="cat_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Каталог SUDOKU по разделам · Более 200 позиций в линейке · 185 карточек с фото на сайте</div>
+        <h2 data-i18n="cat_h2" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pearl mt-3 leading-tight">
           От живых ферментов до ухода за кожей и эко-дома
         </h2>
-        <p class="text-sm sm:text-base text-pearlMuted mt-3 leading-relaxed">
+        <p data-i18n="cat_sub" class="text-sm sm:text-base text-pearlMuted mt-3 leading-relaxed">
           На флагманские и статусные товары действует единая фиксированная цена без скидки 50%. Активация статуса «Золото» открывает скидку 50% на более 200 позиций ассортимента.
         </p>
+        <div id="catalog-fx-note" class="inline-flex items-center gap-2 mt-3 px-4 py-1.5 rounded-full bg-obsidianCard border border-gold/35 text-[11px] text-goldLight"></div>
       </div>
 
       <!-- Переключатели категорий без эмодзи -->
@@ -868,7 +883,7 @@
       <!-- Поиск + Переключатель цены «Золото» -->
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-4 reveal">
         <div class="relative w-full sm:w-80">
-          <input id="catalog-search" type="search" oninput="handleCatalogSearch(this.value)"
+          <input id="catalog-search" type="search" oninput="handleCatalogSearch(this.value)" data-i18n-placeholder="cat_search_ph"
                  placeholder="Поиск по каталогу (посуда, паста, женьшень)..."
                  class="w-full pl-10 pr-4 py-2.5 rounded-full bg-obsidianCard border border-gold/30 text-xs sm:text-sm text-pearl placeholder:text-pearlMuted focus:outline-none focus:border-gold transition" />
           <svg class="w-4 h-4 text-gold/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -905,20 +920,20 @@
             200+
           </div>
           <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-medium text-pearl">Полный прайс-каталог (более 200 позиций) и статус «Золото»</h3>
-            <p class="text-xs sm:text-sm text-pearlMuted mt-1 max-w-2xl leading-relaxed">
-              На флагманские и статусные товары (Порошок зародышей кукурузы 30 000 〒, Коллаген-пептид 30 000 〒, Нано-маска и Лифтинг-маска 15 000 〒, Набор 5 средств 60 000 〒, набор Чёрной орхидеи 150 000 〒, Пробиотики и Лён 10 000 〒) действует <strong class="text-pearl">фиксированная цена без скидки 50%</strong>. При старте от 30 000 〒 закрепляется статус «Золото» (−50% на более 200 позиций ассортимента).
+            <h3 data-i18n="cat_banner_title" class="font-serif text-xl sm:text-2xl font-medium text-pearl">Полный прайс-каталог (более 200 позиций) и статус «Золото»</h3>
+            <p data-i18n="cat_banner_desc" class="text-xs sm:text-sm text-pearlMuted mt-1 max-w-2xl leading-relaxed">
+              На флагманские и статусные товары действует <strong class="text-pearl">фиксированная цена без скидки 50%</strong> (Порошок зародышей кукурузы и Коллаген-пептид, Нано-маска и Лифтинг-маска, Набор 5 средств, набор Чёрной орхидеи, Пробиотики и Лён). При старте закрепляется статус «Золото» (−50% на более 200 позиций ассортимента).
             </p>
           </div>
         </div>
         <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
           <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%201%E2%80%932%20%D1%81%D1%82%D0%B8%D0%BA%D0%B0%20SUDOKU%20(%D1%82%D0%B5%D1%81%D1%82-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2)%20%D0%B8%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5."
-             target="_blank" rel="noopener"
+             target="_blank" rel="noopener" data-i18n="cat_test_stick"
              class="text-center px-5 py-3.5 rounded-full bg-obsidian border border-gold/40 text-pearl font-semibold text-xs sm:text-sm hover:border-gold transition">
             Тест-драйв стика
           </a>
           <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5,%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20PDF-%D0%BF%D1%80%D0%B0%D0%B9%D1%81%20SUDOKU%20(%D0%B1%D0%BE%D0%BB%D0%B5%D0%B5%20200%20%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D0%B9)%20%D0%B8%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%D0%B0%20%C2%AB%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%C2%BB."
-             target="_blank" rel="noopener"
+             target="_blank" rel="noopener" data-i18n="cat_get_pdf"
              class="text-center px-6 py-3.5 rounded-full bg-gold text-obsidian font-semibold text-xs sm:text-sm hover:bg-goldLight transition shadow-gold-glow">
             Получить PDF-прайс →
           </a>
@@ -933,36 +948,36 @@
 
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-6 space-y-6 reveal">
-          <div class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Лабораторные испытания · Отчёт № KY20240204603</div>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pearl leading-tight">
+          <div data-i18n="res_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Лабораторные испытания · Отчёт № KY20240204603</div>
+          <h2 data-i18n="res_h2" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pearl leading-tight">
             Измеримый результат через 8 недель применения
           </h2>
-          <p class="text-sm sm:text-base text-pearlMuted leading-relaxed font-light">
+          <p data-i18n="res_sub" class="text-sm sm:text-base text-pearlMuted leading-relaxed font-light">
             Инструментальные измерения состояния кожи участников через 8 недель регулярного приёма пептидно-ферментного комплекса SUDOKU подтвердили выраженное восстановление гидробаланса и плотности дермы:
           </p>
 
           <div class="grid grid-cols-2 gap-4 pt-1">
             <div class="p-5 rounded-2xl bg-obsidianCard border border-gold/30 lux-card">
               <div class="font-serif text-3xl sm:text-4xl font-semibold gold-text-satin">+35,32%</div>
-              <div class="text-xs sm:text-sm text-pearl/85 mt-1">Уровень влаги в роговом слое кожи</div>
+              <div data-i18n="res_s1" class="text-xs sm:text-sm text-pearl/85 mt-1">Уровень влаги в роговом слое кожи</div>
             </div>
             <div class="p-5 rounded-2xl bg-obsidianCard border border-gold/30 lux-card">
               <div class="font-serif text-3xl sm:text-4xl font-semibold gold-text-satin">+25,72%</div>
-              <div class="text-xs sm:text-sm text-pearl/85 mt-1">Повышение упругости и тонуса кожи</div>
+              <div data-i18n="res_s2" class="text-xs sm:text-sm text-pearl/85 mt-1">Повышение упругости и тонуса кожи</div>
             </div>
             <div class="p-5 rounded-2xl bg-obsidianCard border border-gold/30 lux-card">
               <div class="font-serif text-3xl sm:text-4xl font-semibold gold-text-satin">−47,45%</div>
-              <div class="text-xs sm:text-sm text-pearl/85 mt-1">Сокращение мелких морщин вокруг глаз</div>
+              <div data-i18n="res_s3" class="text-xs sm:text-sm text-pearl/85 mt-1">Сокращение мелких морщин вокруг глаз</div>
             </div>
             <div class="p-5 rounded-2xl bg-obsidianCard border border-gold/30 lux-card">
               <div class="font-serif text-3xl sm:text-4xl font-semibold gold-text-satin">−7,55%</div>
-              <div class="text-xs sm:text-sm text-pearl/85 mt-1">Уменьшение видимой площади пор</div>
+              <div data-i18n="res_s4" class="text-xs sm:text-sm text-pearl/85 mt-1">Уменьшение видимой площади пор</div>
             </div>
           </div>
 
           <div class="rounded-2xl bg-obsidianCard/70 border border-gold/25 p-4 text-xs sm:text-sm text-pearl/85 leading-relaxed space-y-1.5">
-            <div><strong class="text-goldLight">Активность ферментов («Юаньнуо», на 100 г):</strong> SOD 378 800 Ед • GSH-Px 288 000 Ед • CAT 17 800 Ед.</div>
-            <div><strong class="text-goldLight">Клинические испытания лифтинг-маски:</strong> 35 дней на людях, подходит даже для чувствительной кожи без раздражения.</div>
+            <div data-i18n="res_box1"><strong class="text-goldLight">Активность ферментов («Юаньнуо», на 100 г):</strong> SOD 378 800 Ед • GSH-Px 288 000 Ед • CAT 17 800 Ед.</div>
+            <div data-i18n="res_box2"><strong class="text-goldLight">Клинические испытания лифтинг-маски:</strong> 35 дней на людях, подходит даже для чувствительной кожи без раздражения.</div>
           </div>
         </div>
 
@@ -970,7 +985,7 @@
         <div class="lg:col-span-6 reveal">
           <div class="rounded-3xl p-4 sm:p-6 bg-obsidianCard border border-gold/35 shadow-obsidian-glow">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Сравнение «До / После»</span>
+              <span data-i18n="ba_title" class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Сравнение «До / После»</span>
               <span id="ba-badge" class="text-xs text-goldLight font-medium">14 дней применения маски</span>
             </div>
 
@@ -985,10 +1000,10 @@
             <div id="ba-container" role="slider" tabindex="0" aria-label="Сравнение состояния кожи до и после" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"
                  class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden select-none cursor-ew-resize border border-gold/35 bg-obsidian focus:outline-none focus:ring-2 focus:ring-gold">
               <img id="ba-after-img" src="assets/ba-undereye-after.jpg" alt="Состояние кожи после курса SUDOKU" class="absolute inset-0 w-full h-full object-cover" />
-              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian/90 border border-gold/50 text-goldLight text-[11px] font-semibold backdrop-blur-sm pointer-events-none">ПОСЛЕ</span>
+              <span data-i18n="ba_after" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian/90 border border-gold/50 text-goldLight text-[11px] font-semibold backdrop-blur-sm pointer-events-none">ПОСЛЕ</span>
               <div id="ba-before" class="absolute inset-y-0 left-0 overflow-hidden" style="width: 50%;">
                 <img id="ba-before-img" src="assets/ba-undereye-before.jpg" alt="Состояние кожи до курса SUDOKU" class="h-full object-cover max-w-none" />
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/90 text-white text-[11px] font-semibold backdrop-blur-sm pointer-events-none">ДО</span>
+                <span data-i18n="ba_before" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/90 text-white text-[11px] font-semibold backdrop-blur-sm pointer-events-none">ДО</span>
               </div>
               <div id="ba-divider" class="absolute top-0 bottom-0 w-px bg-gold shadow-lg pointer-events-none" style="left: 50%;">
                 <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-obsidian border border-gold text-goldLight flex items-center justify-center shadow-lg text-xs font-semibold">⇄</div>
@@ -1079,8 +1094,8 @@
       <!-- Видео-эксперименты -->
       <div id="experiments" class="pt-8 border-t border-gold/20 reveal">
         <div class="max-w-3xl mb-8">
-          <div class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Наглядные лабораторные тесты</div>
-          <h3 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-pearl mt-2">Видео-эксперименты и демонстрация продуктов</h3>
+          <div data-i18n="exp_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Наглядные лабораторные тесты</div>
+          <h3 data-i18n="exp_h3" class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-pearl mt-2">Видео-эксперименты и демонстрация продуктов</h3>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
@@ -1153,7 +1168,7 @@
               <span class="text-[11px] text-pearlMuted">100 мягких капсул</span>
               <button type="button" onclick="openProductModal('cat-10-0-2')"
                       class="inline-flex items-center gap-1.5 text-xs font-medium text-goldLight hover:text-gold transition">
-                <span>Открыть карточку (11 985 / 5 993 〒) →</span>
+                <span><span data-i18n="btn_card">Карточка</span> (<span data-kzt="11985">11 985 〒</span> / <span data-kzt="5993">5 993 〒</span>)</span>
               </button>
             </div>
           </article>
@@ -1175,7 +1190,7 @@
               <span class="text-[11px] text-pearlMuted">450 мг × 80 капсул</span>
               <button type="button" onclick="openProductModal('cat-10-1-0')"
                       class="inline-flex items-center gap-1.5 text-xs font-medium text-goldLight hover:text-gold transition">
-                <span>Открыть карточку (19 350 / 9 675 〒) →</span>
+                <span><span data-i18n="btn_card">Карточка</span> (<span data-kzt="19350">19 350 〒</span> / <span data-kzt="9675">9 675 〒</span>)</span>
               </button>
             </div>
           </article>
@@ -1189,11 +1204,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="max-w-3xl mb-12 reveal">
-        <div class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Привилегии клуба SUDOKU · Без обязательных ежемесячных покупок</div>
-        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pearl mt-3 leading-tight">
+        <div data-i18n="part_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Привилегии клуба SUDOKU · Без обязательных ежемесячных покупок</div>
+        <h2 data-i18n-html="part_h2" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-pearl mt-3 leading-tight">
           Статус «Золото» −50% и партнёрство <span class="italic gold-text-satin font-normal">Future Biotech</span>
         </h2>
-        <p class="text-sm sm:text-base text-pearlMuted mt-3 leading-relaxed font-light">
+        <p data-i18n="part_sub" class="text-sm sm:text-base text-pearlMuted mt-3 leading-relaxed font-light">
           Накопительная модель без сгорания объёмов: вы можете начать с одного тест-драйва, зафиксировать пожизненную скидку 50% для семьи или развивать бизнес с выходом на 4-дневные поездки на завод в Китай.
         </p>
       </div>
@@ -1202,39 +1217,39 @@
       <div class="grid md:grid-cols-3 gap-6 mb-10 reveal">
         <div class="rounded-3xl bg-obsidianCard border border-gold/30 p-6 sm:p-7 flex flex-col justify-between lux-card">
           <div>
-            <div class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">01 · Гость и тест-драйв</div>
-            <h3 class="font-serif text-2xl font-medium text-pearl">Первое знакомство</h3>
-            <p class="text-xs sm:text-sm text-pearlMuted mt-2.5 leading-relaxed">
+            <div data-i18n="part_t1_tag" class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">01 · Гость и тест-драйв</div>
+            <h3 data-i18n="part_t1_h3" class="font-serif text-2xl font-medium text-pearl">Первое знакомство</h3>
+            <p data-i18n="part_t1_p" class="text-xs sm:text-sm text-pearlMuted mt-2.5 leading-relaxed">
               Попробуйте 1–2 стика порошка из зародышей кукурузы или выберите нужный товар по клиентской цене, чтобы лично оценить эффект.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-gold/20 text-xs text-goldLight">Без обязательств · Любой объём</div>
+          <div data-i18n="part_t1_f" class="mt-6 pt-4 border-t border-gold/20 text-xs text-goldLight">Без обязательств · Любой объём</div>
         </div>
 
         <div class="rounded-3xl border border-goldLight p-6 sm:p-7 shadow-gold-glow flex flex-col justify-between lux-card text-pineInk"
              style="background: linear-gradient(135deg, #F3DFA8 0%, #D9B76B 55%, #C69C48 100%);">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs uppercase tracking-[0.2em] text-pineInk font-bold">02 · Статус «Золото»</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-pineInk text-goldLight text-[10px] font-bold uppercase tracking-wider">−50% навсегда</span>
+              <span data-i18n="part_t2_tag" class="text-xs uppercase tracking-[0.2em] text-pineInk font-bold">02 · Статус «Золото»</span>
+              <span data-i18n="part_t2_badge" class="px-2.5 py-0.5 rounded-full bg-pineInk text-goldLight text-[10px] font-bold uppercase tracking-wider">−50% навсегда</span>
             </div>
-            <h3 class="font-serif text-2xl font-semibold text-pineInk">Старт от 30 000 〒</h3>
-            <p class="text-xs sm:text-sm text-pineInk/90 mt-2.5 leading-relaxed font-medium">
+            <h3 class="font-serif text-2xl font-semibold text-pineInk"><span data-i18n="part_t2_h3">Старт от</span> <span data-kzt="30000">30 000 〒</span></h3>
+            <p data-i18n="part_t2_p" class="text-xs sm:text-sm text-pineInk/90 mt-2.5 leading-relaxed font-medium">
               Покупка стартового флагмана закрепляет постоянную скидку 50% на более 200 позиций ассортимента, плюс 20% бонус продукцией и отсутствие обязательных ежемесячных покупок.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-pineInk/20 text-xs font-semibold text-pineInk">Пожизненная выгода для себя и семьи</div>
+          <div data-i18n="part_t2_f" class="mt-6 pt-4 border-t border-pineInk/20 text-xs font-semibold text-pineInk">Пожизненная выгода для себя и семьи</div>
         </div>
 
         <div class="rounded-3xl bg-obsidianCard border border-gold/30 p-6 sm:p-7 flex flex-col justify-between lux-card">
           <div>
-            <div class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">03 · Бизнес-партнёр V1</div>
-            <h3 class="font-serif text-2xl font-medium text-pearl">Пакет V1 · 300 000 〒</h3>
-            <p class="text-xs sm:text-sm text-pearlMuted mt-2.5 leading-relaxed">
+            <div data-i18n="part_t3_tag" class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">03 · Бизнес-партнёр V1</div>
+            <h3 class="font-serif text-2xl font-medium text-pearl"><span data-i18n="part_t3_h3">Пакет V1</span> · <span data-kzt="300000">300 000 〒</span></h3>
+            <p data-i18n="part_t3_p" class="text-xs sm:text-sm text-pearlMuted mt-2.5 leading-relaxed">
               Полноценный старт в команде: накопительная система без сгорания баллов, готовые материалы, сопровождение куратора и квалификация на тур в Китай.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-gold/20 text-xs text-goldLight">Накопительная модель · Обучение и туры</div>
+          <div data-i18n="part_t3_f" class="mt-6 pt-4 border-t border-gold/20 text-xs text-goldLight">Накопительная модель · Обучение и туры</div>
         </div>
       </div>
 
@@ -1242,15 +1257,15 @@
       <div class="rounded-3xl bg-champagne text-pineInk border border-gold/50 p-6 sm:p-9 shadow-luxury lux-card reveal">
         <div class="grid lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-5">
-            <div class="text-[11px] uppercase tracking-[0.22em] text-goldDeep font-semibold">Калькулятор привилегий клуба</div>
-            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-pineInk">Рассчитайте вашу выгоду со статусом «Золото»</h3>
-            <p class="text-xs sm:text-sm text-pineMuted leading-relaxed">
+            <div data-i18n="calc_eyebrow" class="text-[11px] uppercase tracking-[0.22em] text-goldDeep font-semibold">Калькулятор привилегий клуба</div>
+            <h3 data-i18n="calc_h3" class="font-serif text-2xl sm:text-3xl font-semibold text-pineInk">Рассчитайте вашу выгоду со статусом «Золото»</h3>
+            <p data-i18n="calc_sub" class="text-xs sm:text-sm text-pineMuted leading-relaxed">
               Передвиньте ползунок, чтобы увидеть, сколько вы экономите при покупках по основному ассортименту (более 200 позиций: витамины, эко-дом, гигиена, уход и макияж).
             </p>
 
             <div class="space-y-3 pt-1">
               <div class="flex items-center justify-between text-xs sm:text-sm">
-                <span class="text-pineMuted font-medium">Объём по розничному прайсу:</span>
+                <span data-i18n="calc_vol_label" class="text-pineMuted font-medium">Объём по розничному прайсу:</span>
                 <span id="calc-slider-label" class="font-serif text-2xl font-bold text-pineInk">90 000 〒</span>
               </div>
               <input id="partner-calc-slider" type="range" min="30000" max="300000" step="15000" value="90000"
@@ -1258,38 +1273,39 @@
                      aria-label="Сумма заказа по розничному прайсу"
                      class="w-full satin-range" />
               <div class="flex justify-between text-[11px] text-pineMuted font-medium">
-                <span>30 000 〒</span>
-                <span>150 000 〒</span>
-                <span>300 000 〒</span>
+                <span data-kzt="30000">30 000 〒</span>
+                <span data-kzt="150000">150 000 〒</span>
+                <span data-kzt="300000">300 000 〒</span>
               </div>
+              <div id="calc-fx-note" class="text-[11px] text-goldDeep font-medium pt-0.5"></div>
             </div>
           </div>
 
           <div class="lg:col-span-6 space-y-4">
             <div class="grid sm:grid-cols-2 gap-3.5">
               <div class="rounded-2xl bg-champagneCard border border-stoneLine p-4">
-                <div class="text-[11px] uppercase tracking-wider text-pineMuted font-medium">В розницу без статуса</div>
+                <div data-i18n="calc_r_title" class="text-[11px] uppercase tracking-wider text-pineMuted font-medium">В розницу без статуса</div>
                 <div id="calc-retail-val" class="font-serif text-2xl sm:text-3xl font-medium text-pineMuted line-through mt-1">90 000 〒</div>
               </div>
               <div class="rounded-2xl bg-obsidian text-pearl border border-gold p-4 shadow-obsidian-glow">
-                <div class="text-[11px] uppercase tracking-wider text-gold font-semibold">Со статусом «Золото» (−50%)</div>
+                <div data-i18n="calc_g_title" class="text-[11px] uppercase tracking-wider text-gold font-semibold">Со статусом «Золото» (−50%)</div>
                 <div id="calc-gold-val" class="font-serif text-2xl sm:text-3xl font-semibold text-goldLight mt-1">45 000 〒</div>
               </div>
               <div class="rounded-2xl bg-champagneCard border border-emerald-200 p-4">
-                <div class="text-[11px] uppercase tracking-wider text-emerald-800 font-semibold">Прямая экономия (50%)</div>
+                <div data-i18n="calc_s_title" class="text-[11px] uppercase tracking-wider text-emerald-800 font-semibold">Прямая экономия (50%)</div>
                 <div id="calc-save-val" class="font-serif text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">45 000 〒</div>
               </div>
               <div class="rounded-2xl bg-champagneCard border border-stoneLine p-4">
-                <div class="text-[11px] uppercase tracking-wider text-goldDeep font-semibold">Бонус продукцией (20%)</div>
+                <div data-i18n="calc_b_title" class="text-[11px] uppercase tracking-wider text-goldDeep font-semibold">Бонус продукцией (20%)</div>
                 <div id="calc-bonus-val" class="font-serif text-2xl sm:text-3xl font-bold text-pineInk mt-1">+9 000 〒</div>
               </div>
             </div>
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-              <span class="text-xs text-pineMuted font-medium">Старт от 30 000 〒 окупается уже на первых 1–2 заказах</span>
+              <span data-i18n="calc_foot" class="text-xs text-pineMuted font-medium">Старт окупается уже на первых 1–2 заказах</span>
               <a id="calc-wa-btn" href="https://wa.me/77773299926" target="_blank" rel="noopener"
                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold btn-lux-gold shadow-gold-glow shrink-0">
-                <span>Узнать условия «Золото» и V1</span>
+                <span data-i18n="calc_cta">Узнать условия «Золото» и V1</span>
                 <span class="btn-arrow">→</span>
               </a>
             </div>
@@ -1341,35 +1357,35 @@
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-obsidianCard border border-gold/25 text-xs text-pearlMuted leading-relaxed">
+            <div data-i18n="tour_note" class="p-4 rounded-2xl bg-obsidianCard border border-gold/25 text-xs text-pearlMuted leading-relaxed">
               Собственный курортно-оздоровительный комплекс компании <strong class="text-pearl">Kangxi Hot Spring Resort</strong> (туристическая зона класса AAA, 4★): открытые и крытые термальные источники, спа и рестораны. Кампус в Бэньси занимает более 360 му (~240 000 м²).
             </div>
           </div>
 
           <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 space-y-6 flex flex-col justify-center bg-champagneCard text-pineInk">
-            <div class="text-[11px] uppercase tracking-[0.24em] text-goldDeep font-semibold">Открытые двери производства · КНР</div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-pineInk leading-tight">
+            <div data-i18n="tour_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-goldDeep font-semibold">Открытые двери производства · КНР</div>
+            <h2 data-i18n="tour_h2" class="font-serif text-3xl sm:text-4xl font-semibold text-pineInk leading-tight">
               Увидеть завод своими глазами: 4-дневный тур в Китай от бренда
             </h2>
-            <p class="text-sm sm:text-base text-pineMuted leading-relaxed">
+            <p data-i18n="tour_p" class="text-sm sm:text-base text-pineMuted leading-relaxed">
               Корпорация <strong class="text-pineInk">Future Biotech</strong> приглашает клиентов и партнёров лично убедиться в масштабе и стерильности производства в городе Бэньси. Проживание в курортном отеле бренда с природными термальными источниками, питание и экскурсии компания берёт на себя — участник оплачивает только авиаперелёт.
             </p>
 
             <div class="grid sm:grid-cols-3 gap-4 pt-2">
               <div class="p-4 rounded-2xl bg-champagne border border-stoneLine lux-card">
-                <div class="text-[11px] font-bold text-goldDeep uppercase mb-1">День 1–2</div>
-                <div class="font-serif text-lg font-semibold text-pineInk mb-1">Завод в Бэньси</div>
-                <p class="text-xs text-pineMuted leading-relaxed">Экскурсия по стерильным цехам класса чистоты А и знакомство с патентами.</p>
+                <div data-i18n="tour_d1_t" class="text-[11px] font-bold text-goldDeep uppercase mb-1">День 1–2</div>
+                <div data-i18n="tour_d1_h" class="font-serif text-lg font-semibold text-pineInk mb-1">Завод в Бэньси</div>
+                <p data-i18n="tour_d1_p" class="text-xs text-pineMuted leading-relaxed">Экскурсия по стерильным цехам класса чистоты А и знакомство с патентами.</p>
               </div>
               <div class="p-4 rounded-2xl bg-champagne border border-stoneLine lux-card">
-                <div class="text-[11px] font-bold text-goldDeep uppercase mb-1">День 2–3</div>
-                <div class="font-serif text-lg font-semibold text-pineInk mb-1">Термальные источники</div>
-                <p class="text-xs text-pineMuted leading-relaxed">Отдых в открытых и крытых источниках курортного комплекса Kangxi Hot Spring Resort.</p>
+                <div data-i18n="tour_d2_t" class="text-[11px] font-bold text-goldDeep uppercase mb-1">День 2–3</div>
+                <div data-i18n="tour_d2_h" class="font-serif text-lg font-semibold text-pineInk mb-1">Термальные источники</div>
+                <p data-i18n="tour_d2_p" class="text-xs text-pineMuted leading-relaxed">Отдых в открытых и крытых источниках курортного комплекса Kangxi Hot Spring Resort.</p>
               </div>
               <div class="p-4 rounded-2xl bg-champagne border border-stoneLine lux-card">
-                <div class="text-[11px] font-bold text-goldDeep uppercase mb-1">День 4</div>
-                <div class="font-serif text-lg font-semibold text-pineInk mb-1">Встреча и культура</div>
-                <p class="text-xs text-pineMuted leading-relaxed">Культурная программа в провинции Ляонин и личная встреча с руководством бренда.</p>
+                <div data-i18n="tour_d3_t" class="text-[11px] font-bold text-goldDeep uppercase mb-1">День 4</div>
+                <div data-i18n="tour_d3_h" class="font-serif text-lg font-semibold text-pineInk mb-1">Встреча и культура</div>
+                <p data-i18n="tour_d3_p" class="text-xs text-pineMuted leading-relaxed">Культурная программа в провинции Ляонин и личная встреча с руководством бренда.</p>
               </div>
             </div>
 
@@ -1377,7 +1393,7 @@
               <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B5%D0%B3%D0%BE%204-%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%82%D1%83%D1%80%D0%B0%20%D0%BD%D0%B0%20%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%20%D0%B2%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9."
                  target="_blank" rel="noopener"
                  class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-sm font-semibold btn-lux-gold shadow-gold-glow">
-                <span>Узнать даты ближайшего тура</span>
+                <span data-i18n="tour_cta">Узнать даты ближайшего тура</span>
                 <span class="btn-arrow">→</span>
               </a>
             </div>
@@ -1391,11 +1407,11 @@
   <section id="quiz" class="bg-[#0E2720] text-pearl py-16 md:py-24 border-t border-gold/25 scroll-mt-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-10 reveal">
-        <div class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Персональный подбор за 30 секунд</div>
-        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-pearl mt-2">
+        <div data-i18n="quiz_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Персональный подбор за 30 секунд</div>
+        <h2 data-i18n="quiz_h2" class="font-serif text-3xl sm:text-4xl font-medium text-pearl mt-2">
           Не знаете, с чего начать среди более 200 позиций?
         </h2>
-        <p class="text-sm text-pearlMuted mt-2">
+        <p data-i18n="quiz_sub" class="text-sm text-pearlMuted mt-2">
           Ответьте на 3 коротких вопроса — система подберёт оптимальную связку продуктов и сразу посчитает цену в рознице и по статусу «Золото».
         </p>
       </div>
@@ -1419,9 +1435,9 @@
   <section id="ai-guide" class="bg-champagne text-pineInk py-16 md:py-24 border-t border-stoneLine scroll-mt-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-10 reveal">
-        <div class="text-[11px] uppercase tracking-[0.24em] text-goldDeep font-semibold">Онлайн-поддержка 24/7</div>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-pineInk mt-2">Задайте вопрос AI-консультанту SUDOKU</h2>
-        <p class="text-sm text-pineMuted mt-2">
+        <div data-i18n="ai_eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-goldDeep font-semibold">Онлайн-поддержка 24/7</div>
+        <h2 data-i18n="ai_h2" class="font-serif text-3xl sm:text-4xl font-semibold text-pineInk mt-2">Задайте вопрос AI-консультанту SUDOKU</h2>
+        <p data-i18n="ai_sub" class="text-sm text-pineMuted mt-2">
           Подскажет состав, температуру заваривания до 55 °C, правила статуса «Золото» (−50% на более 200 позиций) и детали тура на завод в Китай.
         </p>
       </div>
@@ -1431,13 +1447,13 @@
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-full bg-obsidianCard border border-gold/50 flex items-center justify-center text-gold font-serif font-semibold">AI</div>
             <div>
-              <div class="text-sm font-medium text-pearl">Онлайн-гид SUDOKU</div>
+              <div data-i18n="btn_ai" class="text-sm font-medium text-pearl">Онлайн-гид SUDOKU</div>
               <div class="text-[11px] text-goldLight flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Отвечает мгновенно
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> <span data-i18n="ai_online">Отвечает мгновенно</span>
               </div>
             </div>
           </div>
-          <button type="button" onclick="resetChat()" class="text-xs px-3 py-1.5 rounded-full border border-gold/35 text-goldLight hover:border-gold transition">
+          <button type="button" onclick="resetChat()" data-i18n="ai_clear" class="text-xs px-3 py-1.5 rounded-full border border-gold/35 text-goldLight hover:border-gold transition">
             Очистить диалог
           </button>
         </div>
@@ -1453,10 +1469,10 @@
         </div>
 
         <form onsubmit="handleInlineChatSubmit(event)" class="p-4 bg-champagneCard border-t border-stoneLine flex gap-2.5">
-          <input id="inline-chat-input" type="text" autocomplete="off"
+          <input id="inline-chat-input" type="text" autocomplete="off" data-i18n-placeholder="ai_ph"
                  placeholder="Например: сколько стоит средство для посуды или как работает маска?"
                  class="flex-1 min-w-0 px-4 py-3 rounded-full bg-white border border-stoneLine text-sm text-pineInk placeholder:text-pineMuted focus:outline-none focus:border-goldDeep" />
-          <button type="submit" class="px-6 py-3 rounded-full text-sm font-semibold btn-lux-gold shrink-0">
+          <button type="submit" data-i18n="ai_send" class="px-6 py-3 rounded-full text-sm font-semibold btn-lux-gold shrink-0">
             Отправить
           </button>
         </form>
@@ -1469,21 +1485,21 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
       <div>
         <div class="font-serif text-2xl font-medium text-pearl">SUDOKU <span class="gold-text-satin italic">Future Biotech</span></div>
-        <p class="text-xs text-pearlMuted/80 mt-2 max-w-xl leading-relaxed">
+        <p data-i18n="footer_disclaimer" class="text-xs text-pearlMuted/80 mt-2 max-w-xl leading-relaxed">
           Продукция является специализированным функциональным пищевым продуктом и косметическими средствами для ухода; не является лекарственным средством. Перед применением при индивидуальных особенностях организма проконсультируйтесь со специалистом.
         </p>
-        <a href="classic.html" class="inline-flex items-center gap-1.5 text-[11px] text-pearlMuted/70 hover:text-goldLight underline underline-offset-4 mt-3 transition">
+        <a href="classic.html" data-i18n="footer_classic" class="inline-flex items-center gap-1.5 text-[11px] text-pearlMuted/70 hover:text-goldLight underline underline-offset-4 mt-3 transition">
           <span>Перейти к классической светлой версии</span>
         </a>
       </div>
       <div class="flex flex-col items-start md:items-end gap-3 shrink-0">
         <div class="flex flex-wrap gap-4 text-xs text-pearl/75">
-          <a href="#credentials" class="hover:text-goldLight transition">Документы</a>
-          <a href="#formula" class="hover:text-goldLight transition">Ферменты</a>
-          <a href="#complexes" class="hover:text-goldLight transition">Комплексы</a>
-          <a href="#catalog" class="hover:text-goldLight transition">Каталог</a>
-          <a href="#partnership" class="hover:text-goldLight transition">Партнёрство</a>
-          <a href="#china-tour" class="hover:text-goldLight transition">Китай</a>
+          <a href="#credentials" data-i18n="nav_docs" class="hover:text-goldLight transition">Документы</a>
+          <a href="#formula" data-i18n="nav_formula" class="hover:text-goldLight transition">Ферменты</a>
+          <a href="#complexes" data-i18n="nav_complexes" class="hover:text-goldLight transition">Комплексы</a>
+          <a href="#catalog" data-i18n="nav_catalog" class="hover:text-goldLight transition">Каталог</a>
+          <a href="#partnership" data-i18n="nav_partner" class="hover:text-goldLight transition">Партнёрство</a>
+          <a href="#china-tour" data-i18n="nav_china" class="hover:text-goldLight transition">Китай</a>
         </div>
         <a href="https://wa.me/77773299926" target="_blank" rel="noopener" class="text-sm font-semibold text-goldLight hover:text-gold transition">
           WhatsApp: +7 777 329 99 26
@@ -1496,19 +1512,19 @@
   <button type="button" onclick="openBagDrawer()" id="floating-bag-btn"
           class="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 px-5 py-3 rounded-full bg-obsidianCard border border-gold/60 text-pearl text-xs font-semibold shadow-obsidian-glow hover:border-gold hover:bg-obsidianSoft transition-all duration-300 opacity-0 pointer-events-none translate-y-2">
     <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
-    <span>Подборка</span>
+    <span data-i18n="btn_bag">Подборка</span>
     <span id="floating-bag-count" class="px-2 py-0.5 rounded-full bg-gold text-obsidian text-[11px] font-bold leading-none">0</span>
   </button>
 
   <!-- МОБИЛЬНАЯ НИЖНЯЯ ПАНЕЛЬ (3 кнопки: Подборка / AI-гид / WhatsApp) -->
   <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden glass-obsidian px-3 py-2.5 flex items-center gap-2 shadow-obsidian-glow">
     <button type="button" onclick="openBagDrawer()" class="flex-1 py-2.5 px-2 rounded-full bg-obsidianCard border border-gold/45 text-pearl text-[11px] font-semibold flex items-center justify-center gap-1.5">
-      <span>Подборка</span>
+      <span data-i18n="btn_bag">Подборка</span>
       <span id="mobile-bag-count" class="px-1.5 py-0.5 rounded-full bg-gold text-obsidian text-[10px] font-bold leading-none">0</span>
     </button>
     <button type="button" onclick="openAIDrawer()" class="py-2.5 px-3 rounded-full bg-obsidianCard border border-pearl/20 text-pearl text-[11px] font-medium flex items-center justify-center gap-1.5">
       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-      <span>AI-гид</span>
+      <span data-i18n="btn_ai">AI-гид</span>
     </button>
     <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D0%B8%20SUDOKU."
        target="_blank" rel="noopener"
@@ -1545,7 +1561,7 @@
           <button type="button" onclick="stepDocModal(1)" class="sm:hidden px-3.5 py-2 rounded-full border border-gold/35 text-xs text-pearl">→</button>
           <a id="doc-modal-wa" href="#" target="_blank" rel="noopener"
              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold btn-lux-gold shadow-gold-glow shrink-0">
-            <span>Запросить оригинал в WhatsApp</span>
+            <span data-i18n="doc_modal_wa">Запросить оригинал в WhatsApp</span>
             <span class="btn-arrow">→</span>
           </a>
         </div>
@@ -1572,8 +1588,8 @@
         </div>
         <p id="modal-desc" class="text-sm text-pearl/85 leading-relaxed"></p>
         <div class="rounded-2xl bg-obsidian/80 border border-gold/25 p-4 space-y-2 text-xs text-pearl/85 leading-relaxed">
-          <div><strong class="text-goldLight">Ключевой состав:</strong> <span id="modal-ingredients"></span></div>
-          <div><strong class="text-goldLight">Рекомендации по применению:</strong> <span id="modal-ritual"></span></div>
+          <div><strong data-i18n="modal_ing" class="text-goldLight">Ключевой состав:</strong> <span id="modal-ingredients"></span></div>
+          <div><strong data-i18n="modal_ritual" class="text-goldLight">Рекомендации по применению:</strong> <span id="modal-ritual"></span></div>
         </div>
       </div>
 
@@ -1583,11 +1599,11 @@
           <div id="modal-price-note" class="text-xs text-pearlMuted font-medium"></div>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" id="modal-add-bag"
+          <button type="button" id="modal-add-bag" data-i18n="btn_add_bag"
                   class="inline-flex items-center justify-center px-4 py-3 rounded-full bg-obsidianCard border border-gold/45 text-pearl text-xs font-semibold hover:border-gold transition">
             + В подборку
           </button>
-          <a id="modal-wa" href="#" target="_blank" rel="noopener"
+          <a id="modal-wa" href="#" target="_blank" rel="noopener" data-i18n="modal_wa"
              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gold text-obsidian text-xs sm:text-sm font-semibold hover:bg-goldLight transition shadow-gold-glow">
             <span>Заказать в WhatsApp →</span>
           </a>
@@ -1601,8 +1617,8 @@
     <div class="bg-obsidian text-pearl w-full max-w-md h-full flex flex-col border-l border-gold/30 shadow-obsidian-glow drawer-slide-in">
       <div class="px-5 py-4 flex items-center justify-between border-b border-gold/25 shrink-0">
         <div>
-          <div class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold">Персональный лист заказа</div>
-          <div class="font-serif text-xl font-medium text-pearl">Моя подборка</div>
+          <div data-i18n="bag_eyebrow" class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold">Персональный лист заказа</div>
+          <div data-i18n="bag_title" class="font-serif text-xl font-medium text-pearl">Моя подборка</div>
         </div>
         <button type="button" onclick="closeBagDrawer()" aria-label="Закрыть подборку"
                 class="w-8 h-8 rounded-full bg-obsidianCard border border-gold/35 text-pearl flex items-center justify-center hover:border-gold transition">✕</button>
@@ -1615,23 +1631,23 @@
       <div id="bag-footer" class="p-4 border-t border-gold/25 bg-obsidianCard/90 space-y-3 shrink-0">
         <div class="space-y-1.5 text-xs">
           <div class="flex items-center justify-between text-pearlMuted">
-            <span>Сумма по розничному прайсу:</span>
+            <span data-i18n="bag_retail_sum">Сумма по розничному прайсу:</span>
             <span id="bag-total-retail" class="font-semibold text-pearl">0 〒</span>
           </div>
           <div class="flex items-center justify-between text-goldLight">
-            <span>Со статусом «Золото» (−50% на 200+ поз.):</span>
+            <span data-i18n="bag_gold_sum">Со статусом «Золото» (−50% на 200+ поз.):</span>
             <span id="bag-total-gold" class="font-serif text-xl font-semibold text-goldLight">0 〒</span>
           </div>
           <div id="bag-savings-row" class="hidden flex items-center justify-between text-emerald-300 font-medium">
-            <span>Ваша выгода со статусом «Золото»:</span>
+            <span data-i18n="bag_save_label">Ваша выгода со статусом «Золото»:</span>
             <span id="bag-savings-val">0 〒</span>
           </div>
         </div>
         <div class="flex gap-2">
-          <button type="button" onclick="clearBag()" class="px-3.5 py-3 rounded-full border border-pearl/20 text-[11px] text-pearlMuted hover:text-pearl transition">
+          <button type="button" onclick="clearBag()" data-i18n="bag_clear" class="px-3.5 py-3 rounded-full border border-pearl/20 text-[11px] text-pearlMuted hover:text-pearl transition">
             Очистить
           </button>
-          <a id="bag-wa-link" href="#" target="_blank" rel="noopener"
+          <a id="bag-wa-link" href="#" target="_blank" rel="noopener" data-i18n="bag_wa"
              class="flex-1 text-center py-3 px-5 rounded-full bg-gold text-obsidian text-xs sm:text-sm font-semibold hover:bg-goldLight transition shadow-gold-glow">
             Отправить список в WhatsApp →
           </a>
@@ -1667,9 +1683,9 @@
       </div>
 
       <form onsubmit="handleDrawerChatSubmit(event)" class="p-3.5 bg-obsidianCard border-t border-gold/20 flex gap-2 shrink-0">
-        <input id="drawer-chat-input" type="text" autocomplete="off" placeholder="Ваш вопрос о продукции SUDOKU..."
+        <input id="drawer-chat-input" type="text" autocomplete="off" data-i18n-placeholder="ai_ph" placeholder="Ваш вопрос о продукции SUDOKU..."
                class="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-obsidian border border-gold/30 text-sm text-pearl placeholder:text-pearlMuted focus:outline-none focus:border-gold" />
-        <button type="submit" class="px-4 py-2.5 rounded-full bg-gold text-obsidian text-xs font-semibold hover:bg-goldLight transition shrink-0">Отправить</button>
+        <button type="submit" data-i18n="ai_send" class="px-4 py-2.5 rounded-full bg-gold text-obsidian text-xs font-semibold hover:bg-goldLight transition shrink-0">Отправить</button>
       </form>
     </div>
   </div>
@@ -1682,6 +1698,7 @@
   </div>
 
   <script src="catalog-data.js"></script>
+  <script src="i18n-data.js"></script>
   <script>
     const WA_PHONE = '77773299926';
     const waHref = (text) => `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
@@ -1777,6 +1794,355 @@
       }
     }
 
+    // 2.5 Мультиязычность и живые курсы валют (KZT -> RUB / USD / KGS / UZS / TRY)
+    const I18N = window.SUDOKU_I18N || {};
+    const RU_TEXT_DEFAULTS = new WeakMap();
+    const RU_HTML_DEFAULTS = new WeakMap();
+    const RU_PH_DEFAULTS = new WeakMap();
+    const RU_TAB_DEFAULTS = {};
+    const CATALOG_TAB_IDS = ['hits', 'health', 'food', 'beauty', 'makeup', 'family', 'home', 'kids', 'travel', 'other', 'all'];
+
+    let fxRates = Object.assign({ KZT: 1, RUB: 0.181077, USD: 0.002176, KGS: 0.190661, UZS: 26.268234, TRY: 0.110910 }, I18N.FX_DEFAULTS || {});
+    let fxDate = I18N.FX_DEFAULT_DATE || '08.12.2026';
+    let fxSource = 'cache';
+    let currentLang = 'ru';
+    let currentCurrency = 'KZT';
+    let currentTemp = 45;
+    let lastCalcVal = 90000;
+
+    function captureRussianDefaults() {
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        if (!RU_TEXT_DEFAULTS.has(el)) RU_TEXT_DEFAULTS.set(el, el.textContent);
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        if (!RU_HTML_DEFAULTS.has(el)) RU_HTML_DEFAULTS.set(el, el.innerHTML);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        if (!RU_PH_DEFAULTS.has(el)) RU_PH_DEFAULTS.set(el, el.getAttribute('placeholder') || '');
+      });
+      CATALOG_TAB_IDS.forEach((cat) => {
+        const btn = document.getElementById('tab-' + cat);
+        if (btn && !(cat in RU_TAB_DEFAULTS)) RU_TAB_DEFAULTS[cat] = btn.textContent.trim();
+      });
+    }
+
+    function t(key, vars = {}) {
+      const dict = (I18N.STRINGS && I18N.STRINGS[currentLang]) || {};
+      const fallback = (I18N.STRINGS && I18N.STRINGS.ru) || {};
+      let str = dict[key] !== undefined ? dict[key] : (fallback[key] !== undefined ? fallback[key] : key);
+      Object.entries(vars).forEach(([k, v]) => {
+        str = String(str).replace(new RegExp('\{' + k + '\}', 'g'), String(v));
+      });
+      return str;
+    }
+
+    function formatPrice(kztAmount) {
+      const cur = currentCurrency || 'KZT';
+      const rate = Number(fxRates[cur] || 1);
+      const raw = Number(kztAmount || 0) * rate;
+      if (cur === 'RUB') return Math.round(raw).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₽';
+      if (cur === 'USD') return '$' + (raw < 10 ? raw.toFixed(1) : Math.round(raw).toLocaleString('en-US'));
+      if (cur === 'KGS') return Math.round(raw).toLocaleString('ru-RU').replace(/,/g, ' ') + ' сом';
+      if (cur === 'UZS') return (Math.round(raw / 1000) * 1000).toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
+      if (cur === 'TRY') return Math.round(raw).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₺';
+      return Math.round(raw).toLocaleString('ru-RU').replace(/,/g, ' ') + ' 〒';
+    }
+
+    function pTitle(p) {
+      const tr = I18N.PRODUCTS_I18N && I18N.PRODUCTS_I18N[currentLang] && I18N.PRODUCTS_I18N[currentLang][p.id];
+      return (tr && tr.title) ? tr.title : p.title;
+    }
+    function pDesc(p) {
+      const tr = I18N.PRODUCTS_I18N && I18N.PRODUCTS_I18N[currentLang] && I18N.PRODUCTS_I18N[currentLang][p.id];
+      return (tr && tr.shortDesc) ? tr.shortDesc : p.shortDesc;
+    }
+    function pFullDesc(p) {
+      if (currentLang === 'ru') return p.fullDesc;
+      const tr = I18N.PRODUCTS_I18N && I18N.PRODUCTS_I18N[currentLang] && I18N.PRODUCTS_I18N[currentLang][p.id];
+      return (tr && tr.shortDesc) ? tr.shortDesc : p.fullDesc;
+    }
+    function pVol(p) {
+      return (currentLang !== 'ru' && typeof I18N.translateVolume === 'function') ? I18N.translateVolume(p.volume, currentLang) : p.volume;
+    }
+    function docText(d) {
+      const tr = I18N.DOCS_I18N && I18N.DOCS_I18N[currentLang] && I18N.DOCS_I18N[currentLang][d.id];
+      return {
+        catLabel: (tr && tr.catLabel) || d.catLabel,
+        title: (tr && tr.title) || d.title,
+        desc: (tr && tr.desc) || d.desc
+      };
+    }
+    function complexText(c) {
+      const tr = I18N.COMPLEXES_I18N && I18N.COMPLEXES_I18N[currentLang] && I18N.COMPLEXES_I18N[currentLang][c.id];
+      return {
+        title: (tr && tr.title) || c.title,
+        shortGoal: (tr && tr.shortGoal) || c.shortGoal,
+        tag: (tr && tr.tag) || c.tag,
+        mechanismNote: (tr && tr.mechanismNote) || c.mechanismNote
+      };
+    }
+
+    function refreshStaticPrices() {
+      document.querySelectorAll('[data-kzt]').forEach((el) => {
+        const val = Number(el.dataset.kzt || 0);
+        if (val > 0) el.textContent = formatPrice(val);
+      });
+    }
+
+    function updateFxLabels() {
+      const statusEl = document.getElementById('fx-rate-status');
+      const catEl = document.getElementById('catalog-fx-note');
+      const calcEl = document.getElementById('calc-fx-note');
+      let msg = t('live_fx_base_only');
+      if (currentCurrency !== 'KZT') {
+        const curMeta = (I18N.CURRENCIES && I18N.CURRENCIES[currentCurrency]) || { symbol: currentCurrency };
+        const prefix = fxSource === 'live' ? t('live_fx_prefix') : t('live_fx_approx');
+        msg = `${prefix} ${fxDate} · 1 000 〒 ≈ ${formatPrice(1000)} (${curMeta.symbol})`;
+      }
+      if (statusEl) statusEl.textContent = msg;
+      if (catEl) {
+        catEl.textContent = msg;
+        catEl.classList.toggle('hidden', currentCurrency === 'KZT');
+      }
+      if (calcEl) calcEl.textContent = currentCurrency === 'KZT' ? '' : msg;
+    }
+
+    function renderLocaleMenu() {
+      const presets = I18N.PRESETS || [];
+      const active = presets.find((p) => p.lang === currentLang && p.currency === currentCurrency)
+        || presets.find((p) => p.lang === currentLang)
+        || presets[0];
+      const btnLabel = document.getElementById('locale-btn-label');
+      if (btnLabel && active) btnLabel.textContent = active.badge;
+
+      const listEl = document.getElementById('locale-presets-list');
+      if (listEl) {
+        listEl.innerHTML = presets.map((p) => {
+          const isSel = active && active.key === p.key;
+          return `
+            <button type="button" onclick="selectLocalePreset('${p.key}')"
+                    class="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2 transition ${isSel ? 'bg-gold text-obsidian font-semibold' : 'text-pearl hover:bg-obsidianCard'}">
+              <div>
+                <div class="text-xs leading-tight">${escHtml(p.title)}</div>
+                <div class="text-[10px] ${isSel ? 'text-obsidian/80' : 'text-pearlMuted'}">${escHtml(p.sub)}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isSel ? 'bg-obsidian/15 text-obsidian' : 'bg-obsidianSoft text-goldLight border border-gold/25'}">${escHtml(p.badge)}</span>
+            </button>`;
+        }).join('');
+      }
+
+      const mobEl = document.getElementById('mobile-locale-bar');
+      if (mobEl) {
+        mobEl.innerHTML = presets.map((p) => {
+          const isSel = active && active.key === p.key;
+          return `
+            <button type="button" onclick="selectLocalePreset('${p.key}')"
+                    class="py-1.5 px-2 rounded-xl text-[11px] font-semibold border transition ${isSel ? 'bg-gold text-obsidian border-gold' : 'bg-obsidianCard text-pearl/85 border-gold/25 hover:border-gold'}">
+              ${escHtml(p.badge)}
+            </button>`;
+        }).join('');
+      }
+    }
+
+    function toggleLocaleMenu(forceOpen) {
+      const dd = document.getElementById('locale-dropdown');
+      const btn = document.getElementById('locale-btn');
+      if (!dd || !btn) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : dd.classList.contains('hidden');
+      dd.classList.toggle('hidden', !shouldOpen);
+      btn.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('locale-wrap');
+      if (wrap && !wrap.contains(e.target)) toggleLocaleMenu(false);
+    });
+
+    function selectLocalePreset(key) {
+      const presets = I18N.PRESETS || [];
+      const p = presets.find((x) => x.key === key);
+      if (!p) return;
+      applyLocale(p.lang, p.currency, true);
+      toggleLocaleMenu(false);
+      closeMobileMenu();
+    }
+
+    function syncPriceToggleButtons() {
+      const label = document.getElementById('price-mode-label');
+      const cLabel = document.getElementById('complexes-price-label');
+      if (label) label.textContent = t(clubPriceMode ? 'gold_toggle_on' : 'gold_toggle_off');
+      if (cLabel) cLabel.textContent = t(clubPriceMode ? 'comp_toggle_on' : 'comp_toggle_off');
+    }
+
+    function applyLocale(lang, currency, save = false) {
+      const validLangs = ['ru', 'en', 'ky', 'uz', 'tr'];
+      const validCors = ['KZT', 'RUB', 'USD', 'KGS', 'UZS', 'TRY'];
+      currentLang = validLangs.includes(lang) ? lang : 'ru';
+      currentCurrency = validCors.includes(currency) ? currency : 'KZT';
+      if (document.documentElement) document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.dataset.i18n;
+        if (currentLang === 'ru') {
+          if (RU_TEXT_DEFAULTS.has(el)) el.textContent = RU_TEXT_DEFAULTS.get(el);
+        } else if (I18N.STRINGS && I18N.STRINGS[currentLang] && I18N.STRINGS[currentLang][k] !== undefined) {
+          el.textContent = I18N.STRINGS[currentLang][k];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const k = el.dataset.i18nHtml;
+        if (currentLang === 'ru') {
+          if (RU_HTML_DEFAULTS.has(el)) el.innerHTML = RU_HTML_DEFAULTS.get(el);
+        } else if (I18N.STRINGS && I18N.STRINGS[currentLang] && I18N.STRINGS[currentLang][k] !== undefined) {
+          el.innerHTML = I18N.STRINGS[currentLang][k];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const k = el.dataset.i18nPlaceholder;
+        if (currentLang === 'ru') {
+          if (RU_PH_DEFAULTS.has(el)) el.setAttribute('placeholder', RU_PH_DEFAULTS.get(el));
+        } else if (I18N.STRINGS && I18N.STRINGS[currentLang] && I18N.STRINGS[currentLang][k] !== undefined) {
+          el.setAttribute('placeholder', I18N.STRINGS[currentLang][k]);
+        }
+      });
+
+      CATALOG_TAB_IDS.forEach((cat) => {
+        const btn = document.getElementById('tab-' + cat);
+        if (!btn) return;
+        if (currentLang === 'ru') {
+          if (RU_TAB_DEFAULTS[cat]) btn.textContent = RU_TAB_DEFAULTS[cat];
+        } else if (I18N.CAT_NAMES_I18N && I18N.CAT_NAMES_I18N[currentLang] && I18N.CAT_NAMES_I18N[currentLang][cat]) {
+          btn.textContent = I18N.CAT_NAMES_I18N[currentLang][cat];
+        }
+      });
+
+      if (save) {
+        try {
+          localStorage.setItem('sudoku_locale_v1', JSON.stringify({ lang: currentLang, currency: currentCurrency }));
+        } catch (_) {}
+        try {
+          if (typeof history !== 'undefined' && typeof history.replaceState === 'function') {
+            const u = new URL(window.location.href);
+            if (currentLang === 'ru' && currentCurrency === 'KZT') {
+              u.searchParams.delete('lang');
+              u.searchParams.delete('cur');
+            } else {
+              u.searchParams.set('lang', currentLang);
+              u.searchParams.set('cur', currentCurrency);
+            }
+            history.replaceState(null, '', u.toString());
+          }
+        } catch (_) {}
+      }
+
+      if (typeof chatHistory !== 'undefined' && chatHistory.length === 1 && chatHistory[0].role === 'bot') {
+        chatHistory[0] = getWelcomeMsg();
+      }
+
+      syncPriceToggleButtons();
+      refreshStaticPrices();
+      updateFxLabels();
+      renderLocaleMenu();
+      setTemp(currentTemp);
+      renderBag();
+      renderDocs();
+      renderComplexes();
+      renderCatalog();
+      renderQuiz();
+      renderChatContainers();
+      updatePartnerCalculator(lastCalcVal);
+    }
+
+    function resolveInitialLocale() {
+      const defaultMap = { ru: 'KZT', en: 'USD', ky: 'KGS', uz: 'UZS', tr: 'TRY' };
+      try {
+        const params = new URLSearchParams((window.location && window.location.search) || '');
+        const ql = (params.get('lang') || '').toLowerCase();
+        const qc = (params.get('cur') || '').toUpperCase();
+        if (ql && defaultMap[ql]) {
+          return { lang: ql, currency: ['KZT', 'RUB', 'USD', 'KGS', 'UZS', 'TRY'].includes(qc) ? qc : defaultMap[ql] };
+        }
+        if (qc && ['KZT', 'RUB', 'USD', 'KGS', 'UZS', 'TRY'].includes(qc)) {
+          const langByCur = { KZT: 'ru', RUB: 'ru', USD: 'en', KGS: 'ky', UZS: 'uz', TRY: 'tr' };
+          return { lang: langByCur[qc] || 'ru', currency: qc };
+        }
+      } catch (_) {}
+      try {
+        const saved = JSON.parse(localStorage.getItem('sudoku_locale_v1') || 'null');
+        if (saved && saved.lang && saved.currency) return saved;
+      } catch (_) {}
+      return { lang: 'ru', currency: 'KZT' };
+    }
+
+    function loadCachedFxRates() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('sudoku_fx_cache_v1') || 'null');
+        if (raw && raw.rates && (Date.now() - Number(raw.ts || 0) < 21600000)) {
+          fxRates = Object.assign({}, fxRates, raw.rates);
+          if (raw.date) fxDate = raw.date;
+          fxSource = raw.source || 'cache';
+        }
+      } catch (_) {}
+    }
+
+    async function fetchLiveRates() {
+      if (typeof fetch !== 'function') return;
+      const fmtDate = (tsSec) => {
+        const d = tsSec ? new Date(tsSec * 1000) : new Date();
+        return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear();
+      };
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/KZT', { cache: 'no-store' });
+        if (res && res.ok) {
+          const data = await res.json();
+          if (data && data.rates && data.rates.USD && data.rates.RUB) {
+            ['RUB', 'USD', 'KGS', 'UZS', 'TRY'].forEach((c) => {
+              if (data.rates[c]) fxRates[c] = Number(data.rates[c]);
+            });
+            fxDate = fmtDate(data.time_last_update_unix);
+            fxSource = 'live';
+          }
+        }
+      } catch (_) {}
+
+      if (fxSource !== 'live') {
+        try {
+          const res2 = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/kzt.json', { cache: 'no-store' });
+          if (res2 && res2.ok) {
+            const data2 = await res2.json();
+            const r = data2 && data2.kzt;
+            if (r && r.usd && r.rub) {
+              ['rub', 'usd', 'kgs', 'uzs', 'try'].forEach((lc) => {
+                if (r[lc]) fxRates[lc.toUpperCase()] = Number(r[lc]);
+              });
+              if (data2.date && /^\d{4}-\d{2}-\d{2}$/.test(data2.date)) {
+                const parts = data2.date.split('-');
+                fxDate = `${parts[2]}.${parts[1]}.${parts[0]}`;
+              } else {
+                fxDate = fmtDate();
+              }
+              fxSource = 'live';
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (fxSource === 'live') {
+        try {
+          localStorage.setItem('sudoku_fx_cache_v1', JSON.stringify({ ts: Date.now(), date: fxDate, rates: fxRates, source: 'live' }));
+        } catch (_) {}
+        refreshStaticPrices();
+        updateFxLabels();
+        renderBag();
+        renderComplexes();
+        renderCatalog();
+        renderQuiz();
+        updatePartnerCalculator(lastCalcVal);
+      }
+    }
+
     // 3. Тест температуры воды и кликабельные bento-карточки (Светлый Warm Champagne-Silk блок)
     const TEMP_STATES = {
       25: {
@@ -1810,8 +2176,10 @@
     };
 
     function setTemp(temp) {
-      const state = TEMP_STATES[temp];
-      if (!state) return;
+      const baseState = TEMP_STATES[temp];
+      if (!baseState) return;
+      currentTemp = temp;
+      const trTemp = (currentLang !== 'ru' && I18N.TEMP_I18N && I18N.TEMP_I18N[currentLang] && I18N.TEMP_I18N[currentLang][temp]) || null;
       document.querySelectorAll('.temp-btn').forEach((btn) => {
         const active = Number(btn.dataset.temp) === temp;
         btn.className = active
@@ -1819,12 +2187,12 @@
           : 'temp-btn py-1.5 rounded-xl text-xs font-semibold border border-stoneLine bg-champagne text-pineInk hover:border-goldDeep transition';
       });
       const badge = document.getElementById('temp-status-badge');
-      badge.textContent = state.badge;
-      badge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${state.badgeClass}`;
+      badge.textContent = trTemp ? trTemp.badge : baseState.badge;
+      badge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${baseState.badgeClass}`;
       const bar = document.getElementById('temp-bar');
-      bar.className = `h-full rounded-full transition-all duration-300 ${state.barColor}`;
-      bar.style.width = state.barWidth;
-      document.getElementById('temp-desc').textContent = state.desc;
+      bar.className = `h-full rounded-full transition-all duration-300 ${baseState.barColor}`;
+      bar.style.width = baseState.barWidth;
+      document.getElementById('temp-desc').textContent = trTemp ? trTemp.desc : baseState.desc;
     }
 
     function toggleBento(index) {
@@ -1872,7 +2240,7 @@
     }
 
     function formatTenGe(num) {
-      return Number(num || 0).toLocaleString('ru-RU').replace(/,/g, ' ') + ' 〒';
+      return formatPrice(num);
     }
 
     function popBagBadges() {
@@ -1919,7 +2287,7 @@
       if (openDrawerAfter) {
         openBagDrawer();
       } else {
-        showBagToast(`Добавлено: ${p.title}`);
+        showBagToast(t('bag_toast', { t: pTitle(p) }));
       }
     }
 
@@ -1971,18 +2339,18 @@
         listEl.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center px-6 py-12 space-y-4">
             <div class="w-14 h-14 rounded-full bg-obsidianCard border border-gold/30 flex items-center justify-center text-gold font-serif text-2xl">S</div>
-            <div class="font-serif text-xl text-pearl">Подборка пока пуста</div>
+            <div class="font-serif text-xl text-pearl">${escHtml(t('bag_empty_title'))}</div>
             <p class="text-xs text-pearlMuted leading-relaxed">
-              Нажмите «+ В подборку» на любой карточке каталога или добавьте готовый комплекс — система сразу посчитает цену в розницу и со статусом «Золото» (−50%).
+              ${escHtml(t('bag_empty_desc'))}
             </p>
             <button type="button" onclick="closeBagDrawer(); document.getElementById('catalog').scrollIntoView({behavior:'smooth'});"
                     class="px-5 py-2.5 rounded-full bg-gold text-obsidian text-xs font-semibold hover:bg-goldLight transition">
-              Перейти в каталог
+              ${escHtml(t('bag_empty_btn'))}
             </button>
           </div>`;
         if (nudgeEl) nudgeEl.classList.add('hidden');
-        document.getElementById('bag-total-retail').textContent = '0 〒';
-        document.getElementById('bag-total-gold').textContent = '0 〒';
+        document.getElementById('bag-total-retail').textContent = formatPrice(0);
+        document.getElementById('bag-total-gold').textContent = formatPrice(0);
         document.getElementById('bag-savings-row').classList.add('hidden');
         document.getElementById('bag-wa-link').href = waHref('Здравствуйте! Хочу подобрать продукцию SUDOKU и узнать про статус «Золото».');
         return;
@@ -1997,18 +2365,20 @@
         if (!p) return '';
         const rPrice = parsePriceNum(p.priceRetail);
         const gPrice = p.fixedPrice ? rPrice : parsePriceNum(p.priceClub || p.priceRetail);
+        const name = pTitle(p);
+        const vol = pVol(p);
         retailSum += rPrice * it.qty;
         goldSum += gPrice * it.qty;
-        linesForWa.push(`• ${p.title} (${p.volume}) × ${it.qty} шт. — ${formatTenGe(rPrice * it.qty)}${p.fixedPrice ? ' (фикс.)' : ` / Золото: ${formatTenGe(gPrice * it.qty)}`}`);
+        linesForWa.push(`• ${name} (${vol}) × ${it.qty} — ${formatPrice(rPrice * it.qty)}${p.fixedPrice ? '' : ` / Gold: ${formatPrice(gPrice * it.qty)}`}`);
 
         return `
           <div class="rounded-2xl bg-obsidianCard border border-gold/25 p-3.5 flex items-center gap-3">
-            <img src="${escHtml(p.img)}" alt="${escHtml(p.title)}" class="w-14 h-14 rounded-xl object-contain bg-white p-1 shrink-0" />
+            <img src="${escHtml(p.img)}" alt="${escHtml(name)}" class="w-14 h-14 rounded-xl object-contain bg-white p-1 shrink-0" />
             <div class="min-w-0 flex-1">
-              <div class="text-xs font-medium text-pearl leading-snug line-clamp-2">${escHtml(p.title)}</div>
-              <div class="text-[10px] text-pearlMuted mt-0.5">${escHtml(p.volume)}</div>
+              <div class="text-xs font-medium text-pearl leading-snug line-clamp-2">${escHtml(name)}</div>
+              <div class="text-[10px] text-pearlMuted mt-0.5">${escHtml(vol)}</div>
               <div class="text-xs font-semibold text-goldLight mt-1">
-                ${p.fixedPrice ? `${formatTenGe(rPrice * it.qty)} <span class="text-[10px] text-pearlMuted font-normal">· фикс.</span>` : `${formatTenGe(gPrice * it.qty)} <span class="text-[10px] text-pearlMuted line-through font-normal">${formatTenGe(rPrice * it.qty)}</span>`}
+                ${p.fixedPrice ? `${formatPrice(rPrice * it.qty)} <span class="text-[10px] text-pearlMuted font-normal">· ${escHtml(t('catalog_fixed_note'))}</span>` : `${formatPrice(gPrice * it.qty)} <span class="text-[10px] text-pearlMuted line-through font-normal">${formatPrice(rPrice * it.qty)}</span>`}
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -2019,14 +2389,14 @@
           </div>`;
       }).join('');
 
-      document.getElementById('bag-total-retail').textContent = formatTenGe(retailSum);
-      document.getElementById('bag-total-gold').textContent = formatTenGe(goldSum);
+      document.getElementById('bag-total-retail').textContent = formatPrice(retailSum);
+      document.getElementById('bag-total-gold').textContent = formatPrice(goldSum);
 
       const savings = retailSum - goldSum;
       const savRow = document.getElementById('bag-savings-row');
       if (savings > 0) {
         savRow.classList.remove('hidden');
-        document.getElementById('bag-savings-val').textContent = '−' + formatTenGe(savings);
+        document.getElementById('bag-savings-val').textContent = '−' + formatPrice(savings);
       } else {
         savRow.classList.add('hidden');
       }
@@ -2041,10 +2411,10 @@
           nudgeEl.innerHTML = `
             <div class="flex items-center justify-between gap-3">
               <div class="text-pearl/90 leading-relaxed">
-                Чтобы сразу закрепить скидку −50% («Золото»), добавьте стартовый Порошок зародышей кукурузы (30 000 〒).
+                ${escHtml(t('bag_nudge', { p: formatPrice(30000) }))}
               </div>
               <button type="button" onclick="addProductToBag('corn-powder')" class="px-3 py-1.5 rounded-full bg-gold text-obsidian text-[11px] font-semibold shrink-0 hover:bg-goldLight transition">
-                + Добавить
+                ${escHtml(t('bag_nudge_btn'))}
               </button>
             </div>`;
         } else {
@@ -2060,7 +2430,8 @@
       const q = normalizeQuery(catalogSearchQuery);
       if (q) {
         return PRODUCTS.filter((p) => {
-          const hay = normalizeQuery(`${p.title} ${p.shortDesc} ${p.ingredients} ${p.badge} ${CAT_NAMES[p.category] || ''}`);
+          const locCat = (I18N.CAT_NAMES_I18N && I18N.CAT_NAMES_I18N[currentLang] && I18N.CAT_NAMES_I18N[currentLang][p.category]) || '';
+          const hay = normalizeQuery(`${p.title} ${pTitle(p)} ${p.shortDesc} ${pDesc(p)} ${p.ingredients} ${p.badge} ${CAT_NAMES[p.category] || ''} ${locCat}`);
           return hay.includes(q);
         });
       }
@@ -2077,33 +2448,42 @@
       const visible = list.slice(0, catalogVisibleLimit);
 
       if (catalogSearchQuery.trim()) {
-        countEl.textContent = `Найдено позиций: ${list.length} (по запросу «${catalogSearchQuery.trim()}»)`;
+        countEl.textContent = t('count_search', { n: list.length, q: catalogSearchQuery.trim() });
       } else if (activeCategory === 'hits') {
-        countEl.textContent = `Показано: ${visible.length} ключевых хитов и наборов • Всего в каталоге ${PRODUCTS.length} позиций`;
+        countEl.textContent = t('count_hits', { v: visible.length, t: PRODUCTS.length });
       } else {
-        const label = activeCategory === 'all' ? 'Все разделы' : (CAT_NAMES[activeCategory] || activeCategory);
-        countEl.textContent = `Раздел «${label}»: ${list.length} позиций • Всего в каталоге ${PRODUCTS.length} позиций`;
+        const locCat = (I18N.CAT_NAMES_I18N && I18N.CAT_NAMES_I18N[currentLang] && I18N.CAT_NAMES_I18N[currentLang][activeCategory])
+          || CAT_NAMES[activeCategory] || activeCategory;
+        const label = activeCategory === 'all' ? ((I18N.CAT_NAMES_I18N && I18N.CAT_NAMES_I18N[currentLang] && I18N.CAT_NAMES_I18N[currentLang].all) || 'Все разделы') : locCat;
+        countEl.textContent = t('count_cat', { c: label, n: list.length });
       }
 
       if (!visible.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 rounded-3xl bg-obsidianCard border border-gold/25 text-sm text-pearlMuted">По запросу «${escHtml(catalogSearchQuery)}» ничего не найдено. Попробуйте «посуда», «паста», «женьшень» или «Юаньнуо».</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-12 rounded-3xl bg-obsidianCard border border-gold/25 text-sm text-pearlMuted">${escHtml(t('empty_search', { q: catalogSearchQuery }))}</div>`;
         moreWrap.classList.add('hidden');
         return;
       }
 
       grid.innerHTML = visible.map((p) => {
-        const displayPrice = clubPriceMode ? p.priceClub : p.priceRetail;
+        const retailKzt = parsePriceNum(p.priceRetail);
+        const clubKzt = p.fixedPrice ? retailKzt : parsePriceNum(p.priceClub || p.priceRetail);
+        const retailFmt = retailKzt ? formatPrice(retailKzt) : p.priceRetail;
+        const clubFmt = clubKzt ? formatPrice(clubKzt) : p.priceClub;
+        const displayPrice = clubPriceMode ? clubFmt : retailFmt;
         const subNote = p.fixedPrice
-          ? p.noteRetail
-          : (clubPriceMode ? `${p.priceRetail} розн. • скидка 50%` : `при статусе «Золото» ${p.priceClub}`);
+          ? (currentLang === 'ru' ? p.noteRetail : t('catalog_fixed_note'))
+          : (clubPriceMode ? `${retailFmt} ${t('catalog_retail_disc')}` : `${t('catalog_gold_note')} ${clubFmt}`);
         const isClubGold = clubPriceMode && !p.fixedPrice;
-        const badgeText = (!p.fixedPrice && clubPriceMode) ? 'СТАТУС −50%' : p.badge;
+        const badgeText = (!p.fixedPrice && clubPriceMode) ? t('badge_status_50') : p.badge;
         const inBag = isInBag(p.id);
+        const title = pTitle(p);
+        const desc = pDesc(p);
+        const vol = pVol(p);
 
         return `
           <article class="rounded-3xl bg-obsidianCard border border-gold/25 hover:border-gold/80 lux-card overflow-hidden flex flex-col shadow-obsidian-glow">
             <div class="relative mx-3 mt-3 h-52 rounded-2xl overflow-hidden bg-[#F7F2E8] p-2.5 border border-gold/30">
-              <img src="${escHtml(p.img)}" alt="${escHtml(p.title)}" loading="lazy"
+              <img src="${escHtml(p.img)}" alt="${escHtml(title)}" loading="lazy"
                    onerror="if(this.dataset.fb)return;this.dataset.fb=1;this.src='${escHtml(p.fallbackImg)}'"
                    class="w-full h-full object-contain hover:scale-[1.04] transition duration-500" />
               <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-obsidian/90 border border-gold/45 text-goldLight text-[10px] font-semibold uppercase tracking-wider">
@@ -2112,9 +2492,9 @@
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
               <div>
-                <div class="text-[11px] font-semibold text-gold mb-1">${escHtml(p.volume)}</div>
-                <h3 class="font-serif text-xl font-medium text-pearl leading-snug">${escHtml(p.title)}</h3>
-                <p class="text-xs text-pearlMuted mt-2 leading-relaxed line-clamp-3">${escHtml(p.shortDesc)}</p>
+                <div class="text-[11px] font-semibold text-gold mb-1">${escHtml(vol)}</div>
+                <h3 class="font-serif text-xl font-medium text-pearl leading-snug">${escHtml(title)}</h3>
+                <p class="text-xs text-pearlMuted mt-2 leading-relaxed line-clamp-3">${escHtml(desc)}</p>
               </div>
               <div class="pt-3 border-t border-gold/20 space-y-3">
                 <div class="flex items-baseline justify-between gap-2">
@@ -2124,11 +2504,11 @@
                 <div class="grid grid-cols-2 gap-2">
                   <button type="button" onclick="addProductToBag('${p.id}')"
                           class="py-2.5 px-3 rounded-full text-xs font-semibold transition ${inBag ? 'bg-emerald-900/65 border border-gold text-goldLight' : 'btn-lux-gold'}">
-                    ${inBag ? '✓ В подборке' : '+ В подборку'}
+                    ${escHtml(inBag ? t('btn_in_bag') : t('btn_add_bag'))}
                   </button>
                   <button type="button" onclick="openProductModal('${p.id}')"
                           class="py-2.5 px-3 rounded-full border border-gold/40 text-pearl text-xs font-medium btn-lux-outline">
-                    Детали
+                    ${escHtml(t('btn_details'))}
                   </button>
                 </div>
               </div>
@@ -2184,20 +2564,20 @@
       const cBtn = document.getElementById('complexes-price-btn');
       if (clubPriceMode) {
         dot.className = 'w-2 h-2 rounded-full bg-obsidian transition';
-        label.textContent = 'Цены со статусом «Золото» активны';
+        label.textContent = t('gold_toggle_on');
         btn.className = 'inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-gold border border-gold text-xs font-semibold text-obsidian transition shadow-gold-glow shrink-0';
         if (cDot && cLabel && cBtn) {
           cDot.className = 'w-2 h-2 rounded-full bg-obsidian transition';
-          cLabel.textContent = 'Партнёрские цены «Золото» (−50%) активны';
+          cLabel.textContent = t('comp_toggle_on');
           cBtn.className = 'inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full bg-gold border border-gold text-xs font-semibold text-obsidian transition shadow-gold-glow shrink-0 self-start lg:self-auto';
         }
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-pearlMuted/50 transition';
-        label.textContent = 'Показать цены при статусе «Золото»';
+        label.textContent = t('gold_toggle_off');
         btn.className = 'inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-obsidianCard border border-gold/35 text-xs font-semibold text-pearl hover:border-gold transition shrink-0';
         if (cDot && cLabel && cBtn) {
           cDot.className = 'w-2 h-2 rounded-full bg-pearlMuted/50 transition';
-          cLabel.textContent = 'Показать партнёрские цены «Золото» (−50%)';
+          cLabel.textContent = t('comp_toggle_off');
           cBtn.className = 'inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full bg-obsidianCard border border-gold/35 text-xs font-semibold text-pearl hover:border-gold transition shrink-0 self-start lg:self-auto';
         }
       }
@@ -2208,23 +2588,29 @@
     function openProductModal(id) {
       const p = getProductById(id);
       if (!p) return;
+      const title = pTitle(p);
+      const retailKzt = parsePriceNum(p.priceRetail);
+      const clubKzt = p.fixedPrice ? retailKzt : parsePriceNum(p.priceClub || p.priceRetail);
+      const retailFmt = retailKzt ? formatPrice(retailKzt) : p.priceRetail;
+      const clubFmt = clubKzt ? formatPrice(clubKzt) : p.priceClub;
       document.getElementById('modal-badge').textContent = p.badge;
-      document.getElementById('modal-title').textContent = p.title;
-      document.getElementById('modal-volume').textContent = p.volume;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-volume').textContent = pVol(p);
       const mImg = document.getElementById('modal-img');
       mImg.src = p.img;
-      mImg.alt = p.title;
+      mImg.alt = title;
       mImg.onerror = () => { mImg.onerror = null; mImg.src = p.fallbackImg; };
-      document.getElementById('modal-desc').textContent = p.fullDesc;
+      document.getElementById('modal-desc').textContent = pFullDesc(p);
       document.getElementById('modal-ingredients').textContent = p.ingredients;
       document.getElementById('modal-ritual').textContent = p.ritual;
-      document.getElementById('modal-price').textContent = clubPriceMode ? p.priceClub : p.priceRetail;
+      document.getElementById('modal-price').textContent = clubPriceMode ? clubFmt : retailFmt;
       document.getElementById('modal-price-note').textContent = p.fixedPrice
-        ? 'Фиксированная цена бренда (без скидки 50%)'
-        : (clubPriceMode ? p.noteClub : `${p.noteRetail} • При статусе «Золото»: ${p.priceClub}`);
+        ? t('modal_fixed_note')
+        : (clubPriceMode ? `${retailFmt} ${t('catalog_retail_disc')}` : `${t('modal_gold_prefix')} ${clubFmt}`);
       document.getElementById('modal-wa').href = waHref(p.waText);
       const modalAddBtn = document.getElementById('modal-add-bag');
       if (modalAddBtn) {
+        modalAddBtn.textContent = t('btn_add_bag');
         modalAddBtn.onclick = () => { addProductToBag(p.id, true); closeProductModal(); };
       }
       document.getElementById('product-modal').classList.remove('hidden');
@@ -2363,27 +2749,30 @@
       const grid = document.getElementById('docs-grid');
       if (!grid) return;
       const list = getFilteredDocs();
-      grid.innerHTML = list.map((d) => `
+      grid.innerHTML = list.map((d) => {
+        const dt = docText(d);
+        return `
         <article role="button" tabindex="0" onclick="openDocModal('${d.id}')"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDocModal('${d.id}');}"
                  class="group cursor-pointer rounded-3xl bg-champagneCard border border-stoneLine hover:border-goldDeep lux-card overflow-hidden flex flex-col shadow-luxury panel-fade-in">
           <div class="relative h-56 bg-white p-3 border-b border-stoneLine flex items-center justify-center overflow-hidden">
-            <img src="${escHtml(d.img)}" alt="${escHtml(d.title)}" loading="lazy"
+            <img src="${escHtml(d.img)}" alt="${escHtml(dt.title)}" loading="lazy"
                  class="w-full h-full object-contain group-hover:scale-[1.03] transition duration-500" />
             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-obsidian/90 text-goldLight text-[10px] font-semibold uppercase tracking-wider">
-              ${escHtml(d.catLabel)}
+              ${escHtml(dt.catLabel)}
             </span>
             <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-champagne/95 border border-goldDeep/35 text-pineInk text-[10px] font-semibold opacity-90 group-hover:bg-gold group-hover:text-obsidian transition">
-              Увеличить ↗
+              ${escHtml(t('doc_zoom'))}
             </span>
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="font-serif text-lg font-semibold text-pineInk leading-snug">${escHtml(d.title)}</h3>
+              <h3 class="font-serif text-lg font-semibold text-pineInk leading-snug">${escHtml(dt.title)}</h3>
             </div>
             <div class="mt-2.5 pt-2.5 border-t border-stoneLine/70 text-[11px] font-medium text-goldDeep">${escHtml(d.meta)}</div>
           </div>
-        </article>`).join('');
+        </article>`;
+      }).join('');
     }
 
     function setDocCategory(cat) {
@@ -2403,13 +2792,14 @@
       if (!list.length) return;
       currentDocModalIndex = ((idx % list.length) + list.length) % list.length;
       const d = list[currentDocModalIndex];
-      document.getElementById('doc-modal-cat').textContent = d.catLabel;
-      document.getElementById('doc-modal-title').textContent = d.title;
+      const dt = docText(d);
+      document.getElementById('doc-modal-cat').textContent = dt.catLabel;
+      document.getElementById('doc-modal-title').textContent = dt.title;
       document.getElementById('doc-modal-meta').textContent = d.meta;
-      document.getElementById('doc-modal-desc').textContent = d.desc;
+      document.getElementById('doc-modal-desc').textContent = dt.desc;
       const dImg = document.getElementById('doc-modal-img');
       dImg.src = d.img;
-      dImg.alt = d.title;
+      dImg.alt = dt.title;
       document.getElementById('doc-modal-wa').href = waHref(
         `Здравствуйте! Посмотрел(а) на сайте документ «${d.title}» (${d.meta}). Подскажите, пожалуйста, детали и условия заказа.`
       );
@@ -2599,16 +2989,17 @@
     // 7. Калькулятор статуса «Золото»
     function updatePartnerCalculator(val) {
       const retail = Number(val || 90000);
+      lastCalcVal = retail;
       const gold = Math.round(retail * 0.5);
       const save = retail - gold;
       const bonus = Math.round(gold * 0.2);
-      document.getElementById('calc-slider-label').textContent = formatTenGe(retail);
-      document.getElementById('calc-retail-val').textContent = formatTenGe(retail);
-      document.getElementById('calc-gold-val').textContent = formatTenGe(gold);
-      document.getElementById('calc-save-val').textContent = formatTenGe(save);
-      document.getElementById('calc-bonus-val').textContent = '+' + formatTenGe(bonus);
+      document.getElementById('calc-slider-label').textContent = formatPrice(retail);
+      document.getElementById('calc-retail-val').textContent = formatPrice(retail);
+      document.getElementById('calc-gold-val').textContent = formatPrice(gold);
+      document.getElementById('calc-save-val').textContent = formatPrice(save);
+      document.getElementById('calc-bonus-val').textContent = '+' + formatPrice(bonus);
       document.getElementById('calc-wa-btn').href = waHref(
-        `Здравствуйте! Смотрю на сайте условия статуса «Золото» (−50%) и партнёрства V1. При объёме ${formatTenGe(retail)} со скидкой выходит ${formatTenGe(gold)}. Подскажите, как оформить старт?`
+        `Здравствуйте! Смотрю на сайте условия статуса «Золото» (−50%) и партнёрства V1. При объёме ${formatPrice(retail)} со скидкой выходит ${formatPrice(gold)}. Подскажите, как оформить старт?`
       );
     }
 
@@ -2835,11 +3226,12 @@
       tabsEl.innerHTML = COMPLEXES.map((c, idx) => {
         const isActive = c.id === activeComplexId;
         const num = c.num || String(idx + 1).padStart(2, '0');
-        const tagLabel = c.tag || '';
+        const ct = complexText(c);
+        const tagLabel = ct.tag || '';
         const thumbsHtml = c.items.slice(0, 4).map((it) => {
           const p = getProductById(it.productId);
           if (!p) return '';
-          return `<img src="${escHtml(p.img)}" alt="${escHtml(p.title)}" class="w-9 h-9 rounded-lg object-contain bg-[#F7F2E8] border border-gold/30 p-0.5 shrink-0" />`;
+          return `<img src="${escHtml(p.img)}" alt="${escHtml(pTitle(p))}" class="w-9 h-9 rounded-lg object-contain bg-[#F7F2E8] border border-gold/30 p-0.5 shrink-0" />`;
         }).join('');
 
         return `
@@ -2851,14 +3243,15 @@
                 <span>·</span>
                 <span class="truncate">${escHtml(tagLabel)}</span>
               </div>
-              <div class="font-serif text-lg font-medium leading-snug mt-1 text-pearl">${escHtml(c.title)}</div>
-              <div class="text-xs mt-1 line-clamp-1 text-pearlMuted">${escHtml(c.shortGoal)}</div>
+              <div class="font-serif text-lg font-medium leading-snug mt-1 text-pearl">${escHtml(ct.title)}</div>
+              <div class="text-xs mt-1 line-clamp-1 text-pearlMuted">${escHtml(ct.shortGoal)}</div>
             </div>
             <div class="hidden sm:flex items-center -space-x-2 shrink-0">${thumbsHtml}</div>
           </button>`;
       }).join('');
 
       const c = COMPLEXES.find((item) => item.id === activeComplexId) || COMPLEXES[0];
+      const ctActive = complexText(c);
       let retailTotal = 0;
       let partnerTotal = 0;
       const itemsHtml = c.items.map((it) => {
@@ -2869,32 +3262,35 @@
         retailTotal += retailVal;
         partnerTotal += partnerVal;
         const priceMain = clubPriceMode ? partnerVal : retailVal;
+        const title = pTitle(p);
+        const vol = pVol(p);
+        const roleDesc = currentLang === 'ru' ? it.role : pDesc(p);
         const priceHtml = p.fixedPrice
-          ? `<div class="font-serif text-lg font-semibold text-goldLight whitespace-nowrap">${formatTenGe(priceMain)}</div>
-             <div class="text-[11px] text-pearlMuted">фикс. цена</div>`
+          ? `<div class="font-serif text-lg font-semibold text-goldLight whitespace-nowrap">${formatPrice(priceMain)}</div>
+             <div class="text-[11px] text-pearlMuted">${escHtml(t('catalog_fixed_note'))}</div>`
           : (clubPriceMode
-            ? `<div class="font-serif text-lg font-semibold text-emerald-300 whitespace-nowrap">${formatTenGe(partnerVal)}</div>
-               <div class="text-[11px] text-pearlMuted line-through">${formatTenGe(retailVal)}</div>`
-            : `<div class="font-serif text-lg font-semibold text-goldLight whitespace-nowrap">${formatTenGe(retailVal)}</div>
-               <div class="text-[11px] text-emerald-300 font-medium">Золото: ${formatTenGe(partnerVal)}</div>`);
+            ? `<div class="font-serif text-lg font-semibold text-emerald-300 whitespace-nowrap">${formatPrice(partnerVal)}</div>
+               <div class="text-[11px] text-pearlMuted line-through">${formatPrice(retailVal)}</div>`
+            : `<div class="font-serif text-lg font-semibold text-goldLight whitespace-nowrap">${formatPrice(retailVal)}</div>
+               <div class="text-[11px] text-emerald-300 font-medium">${escHtml(t('catalog_gold_note'))}: ${formatPrice(partnerVal)}</div>`);
 
         return `
           <div class="rounded-2xl bg-obsidian/75 border border-gold/25 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
-              <img src="${escHtml(p.img)}" alt="${escHtml(p.title)}"
+              <img src="${escHtml(p.img)}" alt="${escHtml(title)}"
                    onerror="if(this.dataset.fb)return;this.dataset.fb=1;this.src='${escHtml(p.fallbackImg)}'"
                    class="w-16 h-16 rounded-xl object-contain bg-[#F7F2E8] border border-gold/25 p-1 shrink-0" />
               <div class="min-w-0">
-                <div class="text-[11px] font-medium text-gold">${escHtml(p.volume)}</div>
-                <div class="font-serif text-lg font-medium text-pearl leading-snug">${escHtml(p.title)}</div>
-                <p class="text-xs text-pearlMuted mt-1 leading-relaxed">${escHtml(it.role)}</p>
+                <div class="text-[11px] font-medium text-gold">${escHtml(vol)}</div>
+                <div class="font-serif text-lg font-medium text-pearl leading-snug">${escHtml(title)}</div>
+                <p class="text-xs text-pearlMuted mt-1 leading-relaxed">${escHtml(roleDesc)}</p>
               </div>
             </div>
             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 sm:text-right pt-2 sm:pt-0 border-t sm:border-t-0 border-gold/15">
               <div>${priceHtml}</div>
               <button type="button" onclick="openProductModal('${p.id}')"
                       class="px-3 py-1 rounded-full bg-obsidianCard border border-gold/35 text-[11px] font-medium text-pearl hover:border-gold transition">
-                Карточка →
+                ${escHtml(t('btn_card'))}
               </button>
             </div>
           </div>`;
@@ -2907,8 +3303,8 @@
         ? `<div class="rounded-2xl bg-obsidian/70 border border-gold/20 p-3.5 text-xs text-pearl/85 space-y-1.5">
             ${(c.extras || []).map((ex) => `
               <div>
-                <strong class="text-goldLight">Дополнительно:</strong> ${escHtml(ex.label)}
-                ${ex.productId ? `<button type="button" onclick="openProductModal('${ex.productId}')" class="ml-1.5 text-gold font-semibold underline hover:text-goldLight transition">посмотреть состав</button>` : ''}
+                <strong class="text-goldLight">${escHtml(t('comp_extra'))}</strong> ${escHtml(currentLang === 'ru' ? ex.label : (ex.productId && getProductById(ex.productId) ? pTitle(getProductById(ex.productId)) : ex.label))}
+                ${ex.productId ? `<button type="button" onclick="openProductModal('${ex.productId}')" class="ml-1.5 text-gold font-semibold underline hover:text-goldLight transition">${escHtml(t('comp_view_comp'))}</button>` : ''}
               </div>
             `).join('')}
            </div>`
@@ -2918,17 +3314,17 @@
         <div class="space-y-5 panel-fade-in">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-gold/25">
             <div>
-              <div class="text-xs font-semibold text-gold uppercase tracking-wider">Комплекс № ${escHtml(c.num || ('0' + cIdx))} · ${escHtml(c.tag || '')}</div>
-              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-pearl mt-1 leading-tight">${escHtml(c.title)}</h3>
+              <div class="text-xs font-semibold text-gold uppercase tracking-wider">${escHtml(t('comp_label', { num: c.num || ('0' + cIdx), tag: ctActive.tag || '' }))}</div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-pearl mt-1 leading-tight">${escHtml(ctActive.title)}</h3>
             </div>
             <div class="sm:text-right shrink-0 rounded-2xl bg-obsidian px-4 py-2.5 border border-gold/35">
-              <div class="text-[11px] text-pearlMuted">${clubPriceMode ? 'Итого по статусу «Золото»' : 'Сумма набора (можно по 1)'}</div>
-              <div class="font-serif text-2xl font-semibold text-goldLight whitespace-nowrap">${formatTenGe(activeTotal)}</div>
-              <div class="text-[11px] text-emerald-300 font-medium">${clubPriceMode ? `Выгода: −${formatTenGe(savings)}` : `Со статусом «Золото»: ${formatTenGe(partnerTotal)}`}</div>
+              <div class="text-[11px] text-pearlMuted">${escHtml(clubPriceMode ? t('comp_total_gold') : t('comp_total_retail'))}</div>
+              <div class="font-serif text-2xl font-semibold text-goldLight whitespace-nowrap">${formatPrice(activeTotal)}</div>
+              <div class="text-[11px] text-emerald-300 font-medium">${escHtml(clubPriceMode ? t('comp_savings', { v: formatPrice(savings) }) : t('comp_with_gold', { v: formatPrice(partnerTotal) }))}</div>
             </div>
           </div>
 
-          <p class="text-sm text-pearlMuted leading-relaxed">${escHtml(c.mechanismNote)}</p>
+          <p class="text-sm text-pearlMuted leading-relaxed">${escHtml(ctActive.mechanismNote)}</p>
 
           <div class="space-y-3">${itemsHtml}</div>
 
@@ -2937,12 +3333,12 @@
           <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-gold/20">
             <button type="button" onclick="addComplexToBag('${c.id}')"
                     class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold btn-lux-gold shadow-gold-glow">
-              <span>Добавить комплекс в подборку</span>
+              <span>${escHtml(t('comp_add_btn'))}</span>
               <span>+</span>
             </button>
             <a href="${waHref(c.waText)}" target="_blank" rel="noopener"
                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-gold/45 bg-obsidian text-pearl text-xs sm:text-sm font-semibold btn-lux-outline">
-              <span>Подобрать в WhatsApp</span>
+              <span>${escHtml(t('comp_wa_btn'))}</span>
               <span class="btn-arrow">→</span>
             </a>
           </div>
@@ -3011,7 +3407,10 @@
       }
 
       if (quizState.step < 3) {
-        const st = QUIZ_STEPS[quizState.step];
+        const stepsSource = (currentLang !== 'ru' && I18N.QUIZ_I18N && I18N.QUIZ_I18N[currentLang])
+          ? I18N.QUIZ_I18N[currentLang]
+          : QUIZ_STEPS;
+        const st = stepsSource[quizState.step] || QUIZ_STEPS[quizState.step];
         stepLabel.textContent = st.label;
         const gridCols = st.options.length > 3 ? 'sm:grid-cols-2' : 'sm:grid-cols-3';
         body.innerHTML = `
@@ -3026,12 +3425,12 @@
                 </button>
               `).join('')}
             </div>
-            ${quizState.step > 0 ? `<button type="button" onclick="quizState.step--; renderQuiz();" class="mt-5 text-xs text-pearlMuted hover:text-goldLight transition">← Назад к предыдущему шагу</button>` : ''}
+            ${quizState.step > 0 ? `<button type="button" onclick="quizState.step--; renderQuiz();" class="mt-5 text-xs text-pearlMuted hover:text-goldLight transition">${escHtml(t('quiz_back'))}</button>` : ''}
           </div>`;
         return;
       }
 
-      stepLabel.textContent = 'Персональная рекомендация готова';
+      stepLabel.textContent = t('quiz_step_done');
       const goalToComplexId = {
         energy_detox: 'detox',
         weight: 'weight',
@@ -3041,6 +3440,7 @@
         kids: 'kids'
       };
       const c = COMPLEXES.find((x) => x.id === goalToComplexId[quizState.goal]) || COMPLEXES[1];
+      const ct = complexText(c);
       let rSum = 0;
       let gSum = 0;
       const itemsRows = c.items.map((it) => {
@@ -3048,36 +3448,38 @@
         if (!p) return '';
         const r = parsePriceNum(p.priceRetail);
         const g = p.fixedPrice ? r : parsePriceNum(p.priceClub || p.priceRetail);
+        const title = pTitle(p);
+        const vol = pVol(p);
         rSum += r; gSum += g;
         return `
           <div class="flex items-center justify-between gap-3 py-2.5 border-b border-gold/20 last:border-b-0 text-xs sm:text-sm">
             <div class="flex items-center gap-3 min-w-0">
-              <img src="${escHtml(p.img)}" alt="${escHtml(p.title)}" class="w-10 h-10 rounded-lg object-contain bg-[#F4F1EA] border border-gold/25 p-0.5 shrink-0" />
+              <img src="${escHtml(p.img)}" alt="${escHtml(title)}" class="w-10 h-10 rounded-lg object-contain bg-[#F4F1EA] border border-gold/25 p-0.5 shrink-0" />
               <div class="min-w-0">
-                <div class="font-medium text-pearl truncate">${escHtml(p.title)}</div>
-                <div class="text-[11px] text-pearlMuted">${escHtml(p.volume)}</div>
+                <div class="font-medium text-pearl truncate">${escHtml(title)}</div>
+                <div class="text-[11px] text-pearlMuted">${escHtml(vol)}</div>
               </div>
             </div>
             <div class="text-right shrink-0">
-              <div class="font-semibold text-goldLight">${formatTenGe(g)}</div>
-              ${p.fixedPrice ? '<div class="text-[10px] text-pearlMuted">фикс.</div>' : `<div class="text-[10px] text-pearlMuted line-through">${formatTenGe(r)}</div>`}
+              <div class="font-semibold text-goldLight">${formatPrice(g)}</div>
+              ${p.fixedPrice ? `<div class="text-[10px] text-pearlMuted">${escHtml(t('catalog_fixed_note'))}</div>` : `<div class="text-[10px] text-pearlMuted line-through">${formatPrice(r)}</div>`}
             </div>
           </div>`;
       }).join('');
 
-      const waQuizText = `Здравствуйте! Прошёл(ла) подбор на сайте SUDOKU. Рекомендованный комплекс: «${c.title}» (розница ${formatTenGe(rSum)}, статус «Золото» ${formatTenGe(gSum)}). Подскажите, пожалуйста, по наличию и старту.`;
+      const waQuizText = `Здравствуйте! Прошёл(ла) подбор на сайте SUDOKU. Рекомендованный комплекс: «${ct.title}» (${formatPrice(rSum)} / Gold ${formatPrice(gSum)}).`;
 
       body.innerHTML = `
         <div class="space-y-5 panel-fade-in">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div class="text-xs uppercase tracking-wider text-gold font-semibold">Ваш оптимальный выбор</div>
-              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-pearl mt-0.5">${escHtml(c.title)}</h3>
+              <div class="text-xs uppercase tracking-wider text-gold font-semibold">${escHtml(t('quiz_opt_choice'))}</div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-pearl mt-0.5">${escHtml(ct.title)}</h3>
             </div>
             <div class="rounded-2xl bg-obsidian text-pearl px-5 py-3.5 sm:text-right shrink-0 border border-gold/50">
-              <div class="text-[10px] uppercase tracking-wider text-gold">Со статусом «Золото»</div>
-              <div class="font-serif text-2xl font-semibold text-goldLight whitespace-nowrap">${formatTenGe(gSum)}</div>
-              <div class="text-[11px] text-pearlMuted whitespace-nowrap">вместо ${formatTenGe(rSum)} в розницу</div>
+              <div class="text-[10px] uppercase tracking-wider text-gold">${escHtml(t('quiz_with_gold'))}</div>
+              <div class="font-serif text-2xl font-semibold text-goldLight whitespace-nowrap">${formatPrice(gSum)}</div>
+              <div class="text-[11px] text-pearlMuted whitespace-nowrap">${escHtml(t('quiz_instead', { v: formatPrice(rSum) }))}</div>
             </div>
           </div>
 
@@ -3087,16 +3489,16 @@
             <div class="flex flex-col sm:flex-row gap-2.5">
               <button type="button" onclick="addComplexToBag('${c.id}')"
                       class="px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold btn-lux-gold shadow-gold-glow">
-                Добавить весь набор в подборку +
+                ${escHtml(t('quiz_add_all'))}
               </button>
               <a href="${waHref(waQuizText)}" target="_blank" rel="noopener"
                  class="inline-flex items-center justify-center gap-2 text-center px-6 py-3.5 rounded-full border border-gold/50 bg-obsidian text-goldLight text-xs sm:text-sm font-semibold btn-lux-outline">
-                <span>Отправить подбор в WhatsApp</span>
+                <span>${escHtml(t('quiz_send_wa'))}</span>
                 <span class="btn-arrow">→</span>
               </a>
             </div>
             <button type="button" onclick="resetQuiz()" class="text-xs text-pearlMuted hover:text-goldLight underline underline-offset-4">
-              Пройти заново
+              ${escHtml(t('quiz_restart'))}
             </button>
           </div>
         </div>`;
@@ -3226,7 +3628,7 @@
           waBtn.target = '_blank';
           waBtn.rel = 'noopener';
           waBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold text-obsidian text-[11px] font-semibold hover:bg-goldLight transition';
-          waBtn.textContent = 'Продолжить в WhatsApp →';
+          waBtn.textContent = t('wa_continue');
           bubble.appendChild(waBtn);
         }
         wrap.appendChild(bubble);
@@ -3253,11 +3655,18 @@
           typingEl.className = isLight
             ? 'flex items-center gap-2 text-xs text-goldDeep pl-11'
             : 'flex items-center gap-2 text-xs text-goldLight/80 pl-11';
-          typingEl.textContent = 'AI-гид подбирает ответ...';
+          typingEl.textContent = t('ai_typing');
           box.appendChild(typingEl);
         }
         box.scrollTop = box.scrollHeight;
       });
+    }
+
+    function getWelcomeMsg() {
+      if (currentLang !== 'ru' && I18N.STRINGS && I18N.STRINGS[currentLang] && I18N.STRINGS[currentLang].ai_welcome) {
+        return { role: 'bot', html: I18N.STRINGS[currentLang].ai_welcome };
+      }
+      return WELCOME_MSG;
     }
 
     function askAI(question) {
@@ -3267,14 +3676,17 @@
       isTyping = true;
       renderChatContainers();
       setTimeout(() => {
-        const reply = getAIResponse(clean);
+        const customReply = (currentLang !== 'ru' && typeof I18N.getLocalizedAIResponse === 'function')
+          ? I18N.getLocalizedAIResponse(clean, currentLang, formatPrice)
+          : null;
+        const reply = customReply || getAIResponse(clean);
         isTyping = false;
         chatHistory.push({ role: 'bot', html: reply.html, waText: reply.waText });
         renderChatContainers();
       }, 300);
     }
 
-    function resetChat() { chatHistory = [WELCOME_MSG]; isTyping = false; renderChatContainers(); }
+    function resetChat() { chatHistory = [getWelcomeMsg()]; isTyping = false; renderChatContainers(); }
 
     function handleInlineChatSubmit(e) {
       e.preventDefault();
@@ -3314,13 +3726,11 @@
     });
 
     // Инициализация
-    renderBag();
-    renderDocs();
-    renderComplexes();
-    renderCatalog();
-    renderQuiz();
-    renderChatContainers();
-    updatePartnerCalculator(90000);
+    captureRussianDefaults();
+    loadCachedFxRates();
+    const initialLocale = resolveInitialLocale();
+    applyLocale(initialLocale.lang, initialLocale.currency, false);
+    fetchLiveRates();
   </script>
 </body>
 </html>

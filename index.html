@@ -175,11 +175,16 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      padding: 0.36rem 0.46rem;
+      gap: 0.25rem;
+      padding: 0.34rem 0.35rem;
       border-radius: 9999px;
       white-space: nowrap;
       transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    @media (min-width: 1400px) {
+      .nav-link {
+        padding: 0.36rem 0.5rem;
+      }
     }
     .nav-link::after {
       content: '';
@@ -295,18 +300,18 @@
 
   <!-- НАВИГАЦИЯ (Obsidian-Jade Glass + 1px Champagne Hairline) -->
   <header class="fixed top-0 left-0 right-0 z-40 glass-obsidian transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 rounded-full bg-obsidianCard border border-gold/60 flex items-center justify-center text-gold font-serif font-semibold text-xl tracking-wider group-hover:border-gold transition">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-5 lg:px-6 h-16 md:h-20 flex items-center justify-between gap-1.5 sm:gap-2">
+      <a href="#top" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-obsidianCard border border-gold/60 flex items-center justify-center text-gold font-serif font-semibold text-base sm:text-xl tracking-wider group-hover:border-gold transition">
           S
         </div>
         <div class="leading-tight">
-          <div class="font-serif text-xl sm:text-[22px] font-semibold tracking-[0.14em] text-pearl">SUDOKU</div>
-          <div class="text-[10px] uppercase tracking-[0.26em] text-gold font-medium">Future Biotech</div>
+          <div class="font-serif text-[16px] sm:text-[22px] font-semibold tracking-[0.1em] sm:tracking-[0.14em] text-pearl">SUDOKU</div>
+          <div class="text-[8.5px] sm:text-[10px] uppercase tracking-[0.15em] sm:tracking-[0.26em] text-gold font-medium">Future Biotech</div>
         </div>
       </a>
 
-      <nav class="hidden xl:flex items-center gap-0.5 text-[12.5px] 2xl:text-[13.5px] font-medium text-pearl/85">
+      <nav class="hidden xl:flex items-center gap-0.5 text-[12px] 2xl:text-[13.5px] font-medium text-pearl/85">
         <a href="#credentials" data-i18n="nav_docs" class="nav-link">Документы</a>
         <a href="#formula" data-i18n="nav_formula" class="nav-link">Ферменты</a>
         <a href="#complexes" data-i18n="nav_complexes" class="nav-link">Комплексы</a>
@@ -317,42 +322,44 @@
         <a href="#quiz" data-i18n="nav_quiz" class="nav-link">Подбор</a>
       </nav>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="flex items-center gap-1 sm:gap-1.5 2xl:gap-2 shrink-0">
         <!-- Переключатель языка и живой валюты -->
         <div class="relative" id="locale-wrap">
-          <button type="button" id="locale-btn" onclick="toggleLocaleMenu()" aria-expanded="false" aria-haspopup="true"
-                  class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-obsidianCard border border-gold/45 text-[11px] sm:text-xs font-semibold text-goldLight hover:border-gold hover:bg-obsidianSoft transition">
-            <span id="locale-btn-label">RU · ₸</span>
-            <svg class="w-3 h-3 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+          <button type="button" id="locale-btn" onclick="toggleLocaleMenu()" aria-expanded="false" aria-haspopup="true" title="Язык и валюта"
+                  class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full bg-obsidianCard border border-gold/45 text-[11px] sm:text-xs font-semibold text-goldLight hover:border-gold hover:bg-obsidianSoft transition whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+            <span id="locale-btn-label">Рус · ₸</span>
+            <svg class="w-3 h-3 opacity-80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
           </button>
           <div id="locale-dropdown" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-obsidian border border-gold/45 shadow-obsidian-glow p-2 z-50 space-y-1">
-            <div id="locale-presets-list" class="space-y-1"></div>
+            <div data-i18n="locale_menu_title" class="px-2.5 pt-1 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gold/90 border-b border-gold/15">Язык и валюта</div>
+            <div id="locale-presets-list" class="space-y-1 pt-0.5"></div>
             <div id="fx-rate-status" class="mt-1.5 pt-2 px-2.5 pb-1 border-t border-gold/20 text-[10px] text-pearlMuted leading-snug"></div>
           </div>
         </div>
 
         <button type="button" onclick="openBagDrawer()"
-                class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-obsidianCard border border-gold/45 text-[11px] sm:text-xs font-medium text-pearl hover:border-gold hover:bg-obsidianSoft transition">
+                class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full bg-obsidianCard border border-gold/45 text-[11px] sm:text-xs font-medium text-pearl hover:border-gold hover:bg-obsidianSoft transition whitespace-nowrap">
           <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
           <span class="hidden sm:inline" data-i18n="btn_bag">Подборка</span>
           <span id="header-bag-count" class="px-1.5 py-0.5 min-w-[20px] rounded-full bg-gold text-obsidian text-[11px] font-bold leading-none text-center">0</span>
         </button>
 
         <button type="button" onclick="openAIDrawer()"
-                class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-pearl/20 text-[11px] sm:text-xs font-medium text-pearl/90 hover:border-gold/60 hover:text-goldLight transition">
+                class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-pearl/20 text-[11px] sm:text-xs font-medium text-pearl/90 hover:border-gold/60 hover:text-goldLight transition whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           <span data-i18n="btn_ai">AI-гид</span>
         </button>
 
         <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D0%B8%20SUDOKU."
            target="_blank" rel="noopener"
-           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold text-goldLight text-[11px] font-semibold tracking-wider uppercase btn-lux-outline">
+           class="hidden sm:inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full border border-gold text-goldLight text-[11px] font-semibold tracking-wider uppercase btn-lux-outline whitespace-nowrap">
           <span>WhatsApp</span>
           <span class="btn-arrow">→</span>
         </a>
 
         <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Открыть меню" aria-expanded="false"
-                class="xl:hidden w-9 h-9 rounded-full bg-obsidianCard border border-gold/40 flex items-center justify-center text-pearl hover:border-gold transition">
+                class="xl:hidden w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-obsidianCard border border-gold/40 flex items-center justify-center text-pearl hover:border-gold transition">
           <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
@@ -367,7 +374,8 @@
 
     <!-- Выпадающее мобильное меню -->
     <div id="mobile-menu" class="hidden xl:hidden bg-obsidian border-t border-gold/25 px-5 py-5 space-y-2 shadow-obsidian-glow">
-      <div id="mobile-locale-bar" class="grid grid-cols-3 gap-1.5 pb-3 border-b border-gold/20"></div>
+      <div data-i18n="locale_menu_title" class="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold/85 pb-1">Язык и валюта</div>
+      <div id="mobile-locale-bar" class="flex flex-wrap gap-1.5 pb-3 border-b border-gold/20"></div>
       <a href="#credentials" onclick="closeMobileMenu()" data-i18n="nav_docs" class="block py-2.5 text-sm font-medium text-goldLight border-b border-gold/15">Патенты, лицензия и сертификаты</a>
       <a href="#formula" onclick="closeMobileMenu()" data-i18n="nav_formula" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Живые ферменты и 55 °C</a>
       <a href="#complexes" onclick="closeMobileMenu()" data-i18n="nav_complexes" class="block py-2.5 text-sm font-medium text-pearl border-b border-gold/15">Готовые комплексы</a>
@@ -1937,7 +1945,7 @@
           const isSel = active && active.key === p.key;
           return `
             <button type="button" onclick="selectLocalePreset('${p.key}')"
-                    class="py-1.5 px-2 rounded-xl text-[11px] font-semibold border transition ${isSel ? 'bg-gold text-obsidian border-gold' : 'bg-obsidianCard text-pearl/85 border-gold/25 hover:border-gold'}">
+                    class="py-1.5 px-2.5 rounded-xl text-[11px] font-semibold border transition ${isSel ? 'bg-gold text-obsidian border-gold' : 'bg-obsidianCard text-pearl/85 border-gold/25 hover:border-gold'}">
               ${escHtml(p.badge)}
             </button>`;
         }).join('');
@@ -1975,9 +1983,10 @@
     }
 
     function applyLocale(lang, currency, save = false) {
-      const validLangs = ['ru', 'en', 'ky', 'uz', 'tr'];
+      const normLang = lang === 'kz' ? 'kk' : lang;
+      const validLangs = ['ru', 'kk', 'en', 'ky', 'uz', 'tr'];
       const validCors = ['KZT', 'RUB', 'USD', 'KGS', 'UZS', 'TRY'];
-      currentLang = validLangs.includes(lang) ? lang : 'ru';
+      currentLang = validLangs.includes(normLang) ? normLang : 'ru';
       currentCurrency = validCors.includes(currency) ? currency : 'KZT';
       if (document.documentElement) document.documentElement.lang = currentLang;
 
@@ -2028,6 +2037,9 @@
             if (currentLang === 'ru' && currentCurrency === 'KZT') {
               u.searchParams.delete('lang');
               u.searchParams.delete('cur');
+            } else if (currentLang === 'kk' && currentCurrency === 'KZT') {
+              u.searchParams.set('lang', 'kk');
+              u.searchParams.delete('cur');
             } else {
               u.searchParams.set('lang', currentLang);
               u.searchParams.set('cur', currentCurrency);
@@ -2056,13 +2068,14 @@
     }
 
     function resolveInitialLocale() {
-      const defaultMap = { ru: 'KZT', en: 'USD', ky: 'KGS', uz: 'UZS', tr: 'TRY' };
+      const defaultMap = { ru: 'KZT', kk: 'KZT', kz: 'KZT', en: 'USD', ky: 'KGS', uz: 'UZS', tr: 'TRY' };
       try {
         const params = new URLSearchParams((window.location && window.location.search) || '');
         const ql = (params.get('lang') || '').toLowerCase();
         const qc = (params.get('cur') || '').toUpperCase();
         if (ql && defaultMap[ql]) {
-          return { lang: ql, currency: ['KZT', 'RUB', 'USD', 'KGS', 'UZS', 'TRY'].includes(qc) ? qc : defaultMap[ql] };
+          const mappedLang = ql === 'kz' ? 'kk' : ql;
+          return { lang: mappedLang, currency: ['KZT', 'RUB', 'USD', 'KGS', 'UZS', 'TRY'].includes(qc) ? qc : defaultMap[ql] };
         }
         if (qc && ['KZT', 'RUB', 'USD', 'KGS', 'UZS', 'TRY'].includes(qc)) {
           const langByCur = { KZT: 'ru', RUB: 'ru', USD: 'en', KGS: 'ky', UZS: 'uz', TRY: 'tr' };
@@ -3407,10 +3420,21 @@
       }
 
       if (quizState.step < 3) {
-        const stepsSource = (currentLang !== 'ru' && I18N.QUIZ_I18N && I18N.QUIZ_I18N[currentLang])
-          ? I18N.QUIZ_I18N[currentLang]
-          : QUIZ_STEPS;
-        const st = stepsSource[quizState.step] || QUIZ_STEPS[quizState.step];
+        const baseStep = QUIZ_STEPS[quizState.step];
+        const locStep = (typeof currentLang !== 'undefined' && currentLang !== 'ru' && I18N.QUIZ_I18N && I18N.QUIZ_I18N[currentLang] && Array.isArray(I18N.QUIZ_I18N[currentLang].steps))
+          ? I18N.QUIZ_I18N[currentLang].steps[quizState.step]
+          : null;
+        const st = locStep
+          ? {
+              label: locStep.label || baseStep.label,
+              question: locStep.question || baseStep.question,
+              options: baseStep.options.map((o, idx) => ({
+                key: o.key,
+                title: (locStep.options && locStep.options[idx] && locStep.options[idx].title) || o.title,
+                sub: (locStep.options && locStep.options[idx] && locStep.options[idx].sub) || o.sub
+              }))
+            }
+          : baseStep;
         stepLabel.textContent = st.label;
         const gridCols = st.options.length > 3 ? 'sm:grid-cols-2' : 'sm:grid-cols-3';
         body.innerHTML = `

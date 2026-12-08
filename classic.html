@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUDOKU • Future Biotech — Клеточная энергия, косметология и туры на завод в Китай</title>
+  <meta name="description" content="Запатентованные живые ферменты из пророщенных зародышей кукурузы, пептидная косметология и 4-дневные туры на производство в Китай." />
+  <meta property="og:title" content="SUDOKU • Future Biotech — Клеточная энергия и косметология" />
+  <meta property="og:description" content="Живые ферменты SOD, пептидный уход за кожей и 4-дневные туры на биотехнологический завод в Бэньси (КНР)." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0F2E26" />
+
+  <!-- Встроенный SVG-фавикон с монограммой SUDOKU -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230F2E26' stroke='%23F2C54C' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F2C54C'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <!-- Шрифты с полной поддержкой кириллицы: Cormorant Garamond + Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F7F5F0',
+            ivory: '#EFECE4',
+            emeraldDeep: '#0F2E26',
+            emeraldSoft: '#184237',
+            gold: '#F2C54C',
+            goldLight: '#FDE696',
+            goldDeep: '#B37400',
+            charcoal: '#1A2421',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'luxury': '0 20px 50px -15px rgba(15, 46, 38, 0.14)',
+            'gold-glow': '0 10px 30px -10px rgba(242, 197, 76, 0.42)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F5F0;
+      color: #1A2421;
+      font-family: 'Manrope', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Текстура лёгкой бумаги / шёлка */
+    .bg-grain {
+      background-image: radial-gradient(rgba(15, 46, 38, 0.045) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Яркое контрастное золото для светлых и тёмных фонов */
+    .gold-text-vivid {
+      background: linear-gradient(125deg, #9C6200 0%, #DF980B 48%, #AF6F00 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gold-text-bright {
+      color: #FAD868;
+      text-shadow: 0 1px 14px rgba(242, 197, 76, 0.28);
+    }
+
+    /* Матовое стекло */
+    .glass-nav {
+      background: rgba(247, 245, 240, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(217, 158, 22, 0.28);
+    }
+
+    .glass-dark {
+      background: rgba(15, 46, 38, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(242, 197, 76, 0.35);
+    }
+
+    /* Бегущая строка доверия */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 34s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Плавное появление блоков при скролле */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Слайдер До / После — плавное перетаскивание на смартфоне */
+    #ba-container {
+      touch-action: pan-y;
+    }
+
+    /* Кастомный скроллбар для чата */
+    .chat-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(232, 184, 56, 0.55);
+      border-radius: 10px;
+    }
+
+    /* Свечение карточек от курсора */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Крупные и светящиеся при наведении пункты верхнего меню */
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 9999px;
+      color: #0F2E26;
+      letter-spacing: 0.01em;
+      transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.28s ease, text-shadow 0.28s ease, transform 0.22s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.22rem;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #D99E16 0%, #FDE696 50%, #D99E16 100%);
+      box-shadow: 0 0 10px rgba(242, 197, 76, 0.9);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+    }
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: #8A5500;
+      background: rgba(253, 230, 150, 0.42);
+      box-shadow: 0 0 22px rgba(242, 197, 76, 0.62), 0 0 8px rgba(253, 230, 150, 0.75), inset 0 0 0 1px rgba(217, 158, 22, 0.48);
+      text-shadow: 0 0 14px rgba(242, 197, 76, 0.85), 0 0 5px rgba(255, 255, 255, 0.95);
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    .nav-link.is-active {
+      color: #0F2E26;
+      background: rgba(253, 230, 150, 0.26);
+      box-shadow: 0 0 12px rgba(242, 197, 76, 0.28), inset 0 0 0 1px rgba(217, 158, 22, 0.32);
+    }
+    .nav-link.is-active::after {
+      transform: scaleX(0.75);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body class="bg-grain pb-20 md:pb-0 selection:bg-emeraldDeep selection:text-goldLight">
+
+  <!-- НАВИГАЦИЯ (Glass Header) -->
+  <header class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 rounded-full bg-emeraldDeep flex items-center justify-center border border-gold/55 text-gold font-serif text-xl font-bold shadow-sm group-hover:scale-105 transition">
+          S
+        </div>
+        <div>
+          <span class="font-serif text-xl md:text-2xl font-bold tracking-tight text-emeraldDeep block leading-none">SUDOKU</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-goldDeep font-bold">Future Biotech</span>
+        </div>
+      </a>
+
+      <!-- Десктоп меню -->
+      <nav aria-label="Основная навигация" class="hidden xl:flex items-center gap-1 2xl:gap-2 text-base font-semibold whitespace-nowrap">
+        <a href="#formula" data-nav-link class="nav-link px-3 py-2">Живые ферменты</a>
+        <a href="#catalog" data-nav-link class="nav-link px-3 py-2">Каталог и уход</a>
+        <a href="#results" data-nav-link class="nav-link px-3 py-2">Результаты</a>
+        <a href="#china-tour" data-nav-link class="nav-link px-3 py-2">Тур в Китай 🇨🇳</a>
+        <a href="#ai-guide" data-nav-link class="nav-link px-3 py-2">AI-консультант</a>
+      </nav>
+
+      <!-- Кнопки в шапке -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openAIDrawer()"
+                class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emeraldDeep/20 bg-white/60 text-xs font-semibold text-emeraldDeep hover:border-gold transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          AI-Гид
+        </button>
+
+        <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D0%B8%20SUDOKU%20%D0%B8%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5."
+           target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-emeraldDeep text-alabaster px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-gold/40 hover:bg-emeraldSoft transition shadow-luxury">
+          <span>WhatsApp</span>
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+
+        <!-- Кнопка мобильного меню -->
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"
+                class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-emeraldDeep/20 bg-white/75 text-emeraldDeep hover:border-gold transition">
+          <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-gold/25 bg-alabaster/95 backdrop-blur-xl px-4 py-4 space-y-2 shadow-luxury">
+      <a href="#formula" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl text-base font-semibold text-emeraldDeep hover:bg-ivory transition">Живые ферменты и как заваривать</a>
+      <a href="#complexes" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl text-base font-semibold text-emeraldDeep hover:bg-ivory transition">6 готовых комплексов по целям</a>
+      <a href="#catalog" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl text-base font-semibold text-emeraldDeep hover:bg-ivory transition">Каталог и косметология</a>
+      <a href="#results" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl text-base font-semibold text-emeraldDeep hover:bg-ivory transition">Клинические результаты</a>
+      <a href="#china-tour" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl text-base font-semibold text-emeraldDeep hover:bg-ivory transition">4-дневный тур в Китай (Бэньси)</a>
+      <a href="#ai-guide" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-2xl text-base font-semibold text-emeraldDeep hover:bg-ivory transition">AI-консультант онлайн</a>
+    </div>
+  </header>
+
+  <!-- ЭКРАН 1: HERO SECTION -->
+  <section class="relative pt-24 pb-10 sm:pt-28 sm:pb-14 md:pt-36 md:pb-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Левая колонка: Манифест -->
+        <div class="lg:col-span-7 space-y-4 sm:space-y-6 md:space-y-8 reveal active">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emeraldDeep/5 border border-goldDeep/35 text-xs font-bold tracking-wider uppercase text-emeraldDeep">
+            <span class="text-goldDeep">✦</span> Энергия • Красота • Биотехнологии КНР
+          </div>
+
+          <h1 class="font-serif text-[34px] sm:text-5xl lg:text-[62px] font-semibold text-emeraldDeep leading-[1.06] tracking-[-0.02em]">
+            Клеточная энергия, молодость кожи и открытые двери на <span class="italic gold-text-vivid">завод в Китае</span>
+          </h1>
+
+          <p class="text-sm sm:text-lg text-charcoal/80 max-w-2xl leading-relaxed font-normal">
+            Запатентованные живые ферменты из пророщенных зародышей кукурузы и пептидная косметология из фармацевтической столицы КНР. Попробуйте продукт с доказанной эффективностью и отправьтесь в 4-дневный тур на производство в Бэньси с проживанием в курортном отеле бренда.
+          </p>
+
+          <!-- Кнопки действия -->
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-3.5 pt-1 sm:pt-2">
+            <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83%20SUDOKU%20%D0%B8%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%20%C2%AB%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%C2%BB."
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-3 bg-emeraldDeep text-alabaster px-6 sm:px-7 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-medium border border-gold/50 hover:bg-emeraldSoft transition shadow-luxury">
+              <span>Подобрать программу в WhatsApp</span>
+              <span class="text-gold">→</span>
+            </a>
+            <a href="#china-tour"
+               class="inline-flex items-center justify-center gap-2.5 bg-white/85 backdrop-blur-md text-emeraldDeep px-6 sm:px-7 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-medium border border-emeraldDeep/15 hover:border-gold transition">
+              <span>Тур на завод в Китай</span>
+              <span class="px-2 py-0.5 rounded-full bg-emeraldDeep/10 text-[11px] font-bold tracking-wider">4 дня</span>
+            </a>
+          </div>
+
+          <!-- Мини-факты -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-gold/30 max-w-lg">
+            <div>
+              <div class="font-serif text-xl sm:text-3xl font-bold text-emeraldDeep">до 55 °C</div>
+              <div class="text-[11px] sm:text-xs text-charcoal/70 mt-0.5 leading-snug">Тёплая вода для живых ферментов</div>
+            </div>
+            <div>
+              <div class="font-serif text-xl sm:text-3xl font-bold text-emeraldDeep">185</div>
+              <div class="text-[11px] sm:text-xs text-charcoal/70 mt-0.5 leading-snug">Позиций с фото и ценами</div>
+            </div>
+            <div>
+              <div class="font-serif text-xl sm:text-3xl font-bold text-emeraldDeep">4 дня</div>
+              <div class="text-[11px] sm:text-xs text-charcoal/70 mt-0.5 leading-snug">Завод в Бэньси и термальные источники</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Чистый студийный визуал флагмана без затемнения -->
+        <div class="lg:col-span-5 reveal active">
+          <div class="rounded-[28px] overflow-hidden bg-emeraldDeep p-3 sm:p-3.5 shadow-luxury border border-gold/45">
+            <div class="rounded-[20px] overflow-hidden bg-[#DCEAD6]">
+              <img src="assets/prod-corn-powder.jpg"
+                   alt="Флагманский порошок из пророщенных зародышей кукурузы SUDOKU и стики"
+                   class="w-full aspect-square object-cover hover:scale-[1.03] transition duration-700" />
+            </div>
+
+            <!-- Описание флагмана под чистым фото -->
+            <div class="pt-4 px-2.5 pb-2 text-alabaster">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] uppercase tracking-widest gold-text-bright font-bold">Флагман • 30 стиков × 10 г</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/30 text-goldLight text-xs font-semibold shrink-0">SOD ≥ 3500 Ед/г</span>
+              </div>
+              <h2 class="font-serif text-xl sm:text-2xl font-semibold text-white leading-snug">Порошок из пророщенных зародышей кукурузы</h2>
+              <p class="text-xs text-alabaster/80 mt-1.5 leading-relaxed">
+                Тройной комплекс антиоксидантных ферментов, кукурузные олигопептиды и ГАМК для утренней энергии без кофеина.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Бегущая строка сертификатов и доверия -->
+    <div class="mt-14 md:mt-20 border-y border-gold/25 bg-ivory/75 py-3.5 overflow-hidden">
+      <div class="animate-marquee flex items-center gap-10 text-xs uppercase tracking-[0.2em] font-semibold text-emeraldDeep/80">
+        <span>✦ Страхование продукции CPIC</span>
+        <span>✦ Лабораторный контроль SGS (0 гормонов)</span>
+        <span>✦ Стандарты качества GMP и ISO 22000</span>
+        <span>✦ Лицензия прямых продаж КНР с 2015 года</span>
+        <span>✦ Включено в научный учебник КНР</span>
+        <span>✦ 90%+ повторных заказов клиентов</span>
+        <!-- Дубль для бесшовной прокрутки -->
+        <span aria-hidden="true">✦ Страхование продукции CPIC</span>
+        <span aria-hidden="true">✦ Лабораторный контроль SGS (0 гормонов)</span>
+        <span aria-hidden="true">✦ Стандарты качества GMP и ISO 22000</span>
+        <span aria-hidden="true">✦ Лицензия прямых продаж КНР с 2015 года</span>
+        <span aria-hidden="true">✦ Включено в научный учебник КНР</span>
+        <span aria-hidden="true">✦ 90%+ повторных заказов клиентов</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 2: ФИЛОСОФИЯ И КОНТРАСТ -->
+  <section id="philosophy" class="py-16 md:py-24 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12 reveal">
+        <span class="text-xs uppercase tracking-[0.2em] text-goldDeep font-bold">Философия синхронного действия</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-emeraldDeep mt-3 leading-tight">
+          Почему утренний кофе и плотный крем дают лишь временный эффект
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Обычный подход -->
+        <div class="rounded-3xl p-7 sm:p-9 bg-white/85 border border-emeraldDeep/10 reveal">
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="w-10 h-10 rounded-full bg-charcoal/5 flex items-center justify-center text-charcoal/65 font-serif text-lg font-semibold">01</div>
+            <span class="text-[11px] uppercase tracking-widest text-charcoal/55 font-semibold">Поверхностный эффект</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-charcoal mb-3">Обычный подход: маскировка вместо ресурса</h3>
+          <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">
+            Кофеин и сладкие перекусы лишь на пару часов подстёгивают нервную систему, после чего усталость возвращается вдвойне. А обычный крем работает только на поверхности рогового слоя кожи, не останавливая окислительный стресс внутри клеток.
+          </p>
+        </div>
+
+        <!-- Подход SUDOKU -->
+        <div class="rounded-3xl p-7 sm:p-9 bg-emeraldDeep text-alabaster border border-gold/45 shadow-luxury spotlight-card reveal">
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-goldLight font-serif text-lg font-bold">02</div>
+            <span class="text-[11px] uppercase tracking-widest gold-text-bright font-bold">Изнутри + Снаружи</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-white mb-3">Биотехнология SUDOKU: питание на уровне клетки</h3>
+          <p class="text-sm sm:text-base text-alabaster/85 leading-relaxed">
+            Мы соединили клеточную нутрицевтику и пептидную косметологию. Пока 3 живых фермента (SOD, каталаза, глутатионпероксидаза) защищают клетки и печень изнутри, платиновые мембраны и кремы с чёрной орхидеей возвращают коже плотность и ровный тон снаружи.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: ЖИВЫЕ ФЕРМЕНТЫ И СЕКРЕТ ТЁПЛОЙ ВОДЫ ДО 55 °C -->
+  <section id="formula" class="py-16 md:py-24 bg-ivory/65 border-y border-gold/20 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6 reveal">
+        <div class="max-w-2xl">
+          <span class="text-xs uppercase tracking-[0.2em] text-goldDeep font-bold">Живые ферменты SUDOKU • Состав и ритуал</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-emeraldDeep mt-3">
+            Что внутри одного утреннего стика — и как сохранить его силу
+          </h2>
+          <p class="text-sm text-charcoal/70 mt-2">
+            Нажмите на любую карточку, чтобы увидеть действие компонентов и правильную температуру заваривания.
+          </p>
+        </div>
+
+        <!-- Интерактивный индикатор температуры воды (Секрет тёплой воды) -->
+        <div class="rounded-2xl bg-white border border-gold/35 p-4 shadow-sm max-w-md w-full">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep">Секрет тёплой воды: до 55 °C</span>
+            <span id="temp-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+              100% активности ферментов
+            </span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 mb-2.5">
+            <button type="button" onclick="setTemp(25)" data-temp="25" class="temp-btn py-1.5 rounded-xl text-xs font-semibold border border-emeraldDeep/15 bg-alabaster text-emeraldDeep hover:border-gold transition">25 °C</button>
+            <button type="button" onclick="setTemp(45)" data-temp="45" class="temp-btn py-1.5 rounded-xl text-xs font-semibold border border-emeraldDeep bg-emeraldDeep text-alabaster transition">45 °C</button>
+            <button type="button" onclick="setTemp(55)" data-temp="55" class="temp-btn py-1.5 rounded-xl text-xs font-semibold border border-emeraldDeep/15 bg-alabaster text-emeraldDeep hover:border-gold transition">55 °C</button>
+            <button type="button" onclick="setTemp(85)" data-temp="85" class="temp-btn py-1.5 rounded-xl text-xs font-semibold border border-emeraldDeep/15 bg-alabaster text-emeraldDeep hover:border-gold transition">85 °C+</button>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-ivory overflow-hidden mb-2">
+            <div id="temp-bar" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 100%;"></div>
+          </div>
+          <p id="temp-desc" class="text-xs text-charcoal/75 leading-relaxed">
+            Оптимально: тёплая вода мягко растворяет порошок, сохраняя живые ферменты SOD, CAT и GSH-Px полностью активными.
+          </p>
+        </div>
+      </div>
+
+      <!-- Интерактивная Bento-сетка -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- Карточка 1 -->
+        <button type="button" onclick="toggleBento(0)" aria-expanded="false"
+                class="md:col-span-7 text-left rounded-3xl p-7 sm:p-8 bg-white border border-gold/25 hover:border-gold transition shadow-sm reveal group">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-xs font-semibold">Запатентованная технология</span>
+            <span class="font-serif text-xl sm:text-2xl font-bold gold-text-vivid">SOD + CAT + GSH-Px</span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-emeraldDeep mb-3">
+            Тройной комплекс живых антиоксидантных ферментов
+          </h3>
+          <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">
+            Супероксиддисмутаза (активность не менее 3500 Ед/г), каталаза и глутатионпероксидаза извлечены из пророщенных зародышей кукурузы при низкой температуре 24–26 °C. Они связывают свободные радикалы и превращают их в безопасную воду и кислород.
+          </p>
+          <div class="bento-detail hidden mt-4 pt-4 border-t border-gold/25 text-xs sm:text-sm text-emeraldDeep/85 leading-relaxed">
+            <strong>Почему это важно:</strong> технология синхронного проращивания и низкотемпературной вакуумной концентрации сохраняет биологическую активность сразу трёх ферментных звеньев антиоксидантной защиты организма.
+          </div>
+          <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-goldDeep">
+            <span class="bento-toggle-label">Подробнее о механизме</span>
+            <span class="bento-arrow transition-transform duration-200">+</span>
+          </div>
+        </button>
+
+        <!-- Карточка 2 -->
+        <button type="button" onclick="toggleBento(1)" aria-expanded="false"
+                class="md:col-span-5 text-left rounded-3xl p-7 sm:p-8 bg-emeraldDeep text-alabaster border border-gold/35 hover:border-gold transition reveal group">
+          <span class="text-xs uppercase tracking-widest gold-text-bright font-semibold">Чистая энергия и печень</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-3 mb-3">
+            Кукурузные олигопептиды
+          </h3>
+          <p class="text-sm sm:text-base text-alabaster/80 leading-relaxed">
+            Короткие растительные белки с высокой концентрацией лейцина. Усваиваются без нагрузки на пищеварение, поддерживают клетки печени при городской нагрузке и дают ровный тонус без скачков пульса.
+          </p>
+          <div class="bento-detail hidden mt-4 pt-4 border-t border-gold/25 text-xs sm:text-sm text-alabaster/85 leading-relaxed">
+            <strong>Как работает:</strong> низкомолекулярные цепочки пептидов всасываются быстро и помогают клеткам восстанавливать энергетический ресурс без стимуляции нервной системы кофеином.
+          </div>
+          <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-goldLight">
+            <span class="bento-toggle-label">Подробнее о механизме</span>
+            <span class="bento-arrow transition-transform duration-200">+</span>
+          </div>
+        </button>
+
+        <!-- Карточка 3 -->
+        <button type="button" onclick="toggleBento(2)" aria-expanded="false"
+                class="md:col-span-5 text-left rounded-3xl p-7 sm:p-8 bg-white border border-gold/30 hover:border-gold transition reveal group">
+          <span class="text-xs uppercase tracking-widest text-goldDeep font-bold">Антистресс и глубокий сон</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-emeraldDeep mt-3 mb-3">
+            ГАМК (Гамма-аминомасляная кислота)
+          </h3>
+          <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">
+            Природный нейромедиатор спокойствия. Помогает снять фоновую тревожность днём, остановить «поток мыслей» перед сном и просыпаться со свежей головой.
+          </p>
+          <div class="bento-detail hidden mt-4 pt-4 border-t border-gold/25 text-xs sm:text-sm text-emeraldDeep/85 leading-relaxed">
+            <strong>Ритуал приёма:</strong> 1 стик (10 г) утром натощак или за 20–30 минут до еды в 150–200 мл воды температурой не выше 55 °C.
+          </div>
+          <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-goldDeep">
+            <span class="bento-toggle-label">Ритуал приёма</span>
+            <span class="bento-arrow transition-transform duration-200">+</span>
+          </div>
+        </button>
+
+        <!-- Карточка 4 -->
+        <button type="button" onclick="toggleBento(3)" aria-expanded="false"
+                class="md:col-span-7 text-left rounded-3xl p-7 sm:p-8 bg-white border border-gold/30 hover:border-gold transition reveal group">
+          <span class="text-xs uppercase tracking-widest text-goldDeep font-bold">Микробиом и лёгкость</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-emeraldDeep mt-3 mb-3">
+            Пребиотик лактитол и отсутствие сахара
+          </h3>
+          <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">
+            Мягко питает полезную микрофлору кишечника, не вызывая скачков глюкозы и инсулина. 1 упаковка содержит 30 герметичных стиков по 10 г — удобно брать в офис, спортзал и перелёты.
+          </p>
+          <div class="bento-detail hidden mt-4 pt-4 border-t border-gold/25 text-xs sm:text-sm text-emeraldDeep/85 leading-relaxed">
+            <strong>Формат на курс:</strong> 30 стиков рассчитаны на 30 дней ежедневного приёма. Покупка стартовой упаковки за 30 000 〒 (фиксированная цена) активирует статус «Золото» и открывает скидку до 50% на позиции основного каталога (около 200 наименований).
+          </div>
+          <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-goldDeep">
+            <span class="bento-toggle-label">Условия курса и статуса</span>
+            <span class="bento-arrow transition-transform duration-200">+</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3.5: ГОТОВЫЕ КОМПЛЕКСЫ ПО ЦЕЛЯМ И РАЗЛИЧИЕ ДЕТОКСА ОТ КОНТРОЛЯ ВЕСА -->
+  <section id="complexes" class="py-16 md:py-24 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+      <!-- Заголовок + переключатель цен -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+        <div class="max-w-3xl">
+          <span class="text-xs uppercase tracking-[0.2em] text-goldDeep font-bold">Готовые программы SUDOKU • Формат цен: Розничная / Партнёрская (−50%)</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-emeraldDeep mt-3">
+            6 готовых комплексов под вашу задачу здоровья
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal/75 mt-3">
+            Выберите программу — внутри показана роль каждого продукта из каталога SUDOKU, фото и точные цены с учётом статуса «Золото». Нажмите на любую карточку внутри комплекса, чтобы открыть полный состав.
+          </p>
+        </div>
+        <button id="complexes-price-btn" type="button" onclick="togglePriceMode()"
+                class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full bg-white border border-goldDeep/35 text-xs font-semibold text-emeraldDeep hover:border-gold transition shadow-sm shrink-0 self-start lg:self-auto">
+          <span id="complexes-price-dot" class="w-2.5 h-2.5 rounded-full bg-emeraldDeep/25 transition"></span>
+          <span id="complexes-price-label">Показать партнёрские цены «Золото» (−50%)</span>
+        </button>
+      </div>
+
+      <!-- Сравнение: Контроль веса vs Глубокий детокс -->
+      <div class="grid md:grid-cols-2 gap-5 reveal">
+        <div class="rounded-3xl bg-white border border-gold/40 p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory border border-gold/35 text-[11px] font-bold uppercase tracking-wider text-goldDeep mb-3">
+              ⚖️ Программа №1 • Фигура и обмен веществ
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-emeraldDeep mb-2">Очищение и контроль веса</h3>
+            <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+              Включает мягкое очищение кишечника, но его главная задача — <strong>заблокировать лишние жиры и быстрые углеводы</strong> из пищи, дать длительную сытость без срывов и переедания и ускорить метаболизм.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gold/20 flex items-center justify-between gap-3">
+            <span class="text-xs text-charcoal/65 font-medium">Принцип: Очищение — Блокировка — Сжигание</span>
+            <button type="button" onclick="selectComplex('weight')" class="text-xs font-bold text-emeraldDeep hover:text-goldDeep transition shrink-0">
+              Открыть комплекс 1 →
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-emeraldDeep text-alabaster border border-gold/50 p-6 sm:p-7 flex flex-col justify-between shadow-luxury">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldSoft border border-gold/45 text-[11px] font-bold uppercase tracking-wider gold-text-bright mb-3">
+              🧪 Программа №2 • Клетки, печень и ЖКТ
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-2">Глубокий клеточный детокс</h3>
+            <p class="text-xs sm:text-sm text-alabaster/85 leading-relaxed">
+              Нейтрализация свободных радикалов («ржавчины» в клетках), снятие токсической нагрузки с печени после фастфуда, лекарств и смога, а также налаживание микрофлоры кишечника. <strong>Нужен всем — даже при нормальном или низком весе.</strong>
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gold/25 flex items-center justify-between gap-3">
+            <span class="text-xs text-goldLight font-medium">3 живых фермента + пробиотики + артишок</span>
+            <button type="button" onclick="selectComplex('detox')" class="text-xs font-bold text-goldLight hover:text-white transition shrink-0">
+              Открыть комплекс 2 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Интерактивный конструктор / витрина 6 комплексов -->
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <!-- Левая колонка: 6 карточек-переключателей с мини-фото -->
+        <div id="complexes-tabs" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"></div>
+
+        <!-- Правая колонка: детальная витрина выбранного комплекса -->
+        <div id="complex-detail-panel" class="lg:col-span-7"></div>
+      </div>
+
+      <!-- Важное примечание по клеточному питанию и противопоказаниям -->
+      <div class="rounded-3xl bg-ivory/90 border border-gold/45 p-5 sm:p-6 flex items-start gap-4 reveal">
+        <div class="w-10 h-10 rounded-2xl bg-emeraldDeep text-gold flex items-center justify-center font-serif text-lg font-bold shrink-0">
+          !
+        </div>
+        <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+          <strong class="text-emeraldDeep">Важное примечание:</strong> продукция SUDOKU относится к категории клеточного и функционального питания и не является лекарственным средством. Беременным, кормящим женщинам и детям до 14 лет противопоказаны продукты с женьшенем и ряд специализированных напитков — перед приёмом детских комплексов всегда сверяйтесь с возрастной маркировкой на упаковке.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 4: ВИТРИНА БУТИКА ПО РАЗДЕЛАМ (КАТАЛОГ 185 ПОЗИЦИЙ) -->
+  <section id="catalog" class="py-16 md:py-24 bg-ivory/45 border-t border-gold/20 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-9 reveal">
+        <span class="text-xs uppercase tracking-[0.2em] text-goldDeep font-bold">Каталог SUDOKU по разделам • 185 позиций с фото и ценами</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-emeraldDeep mt-3">
+          От живых ферментов до ухода за кожей и эко-дома
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/75 mt-3">
+          Выберите нужный раздел или воспользуйтесь поиском. На флагманские и статусные товары действует единая фиксированная цена без скидки 50%. Активация статуса «Золото» открывает скидку до 50% на весь дополнительный ассортимент каталога.
+        </p>
+      </div>
+
+      <!-- Панель фильтров: 10 официальных разделов + Хиты + Все разделы -->
+      <div class="space-y-4 mb-9 reveal">
+        <div role="tablist" aria-label="Разделы каталога продукции" class="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+          <button id="tab-hits" type="button" role="tab" aria-selected="true" onclick="setCatalogCategory('hits')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-emeraldDeep text-alabaster shadow-sm">
+            ⭐ Хиты и старт (8)
+          </button>
+          <button id="tab-health" type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('health')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold">
+            🧬 Продукты для здоровья (14)
+          </button>
+          <button id="tab-food" type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('food')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold">
+            🥣 Продовольственная серия (15)
+          </button>
+          <button id="tab-beauty" type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('beauty')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold">
+            ✨ Уход за кожей (37)
+          </button>
+          <button id="tab-makeup" type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('makeup')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold">
+            💄 Модный макияж (31)
+          </button>
+          <button id="tab-family" type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('family')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold">
+            🪥 Личный уход (41)
+          </button>
+          <button id="tab-home" type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('home')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold">
+            🏠 Уборка дома (20)
+          </button>
+          <button id="tab-kids" type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('kids')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold">
+            🧸 Детская серия (8)
+          </button>
+          <button id="tab-travel" type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('travel')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold">
+            🧳 Серия путешествий (13)
+          </button>
+          <button id="tab-other" type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('other')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold">
+            🎁 Прочие продукты (6)
+          </button>
+          <button id="tab-all" type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('all')"
+                  class="cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold">
+            Все разделы (185)
+          </button>
+        </div>
+
+        <!-- Строка поиска + переключатель цен «Золото» -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-3xl mx-auto">
+          <div class="relative flex-1">
+            <input id="catalog-search" type="search" oninput="handleCatalogSearch(this.value)"
+                   placeholder="Поиск по каталогу (например: посуда, паста, коллаген, женьшень, крем)..."
+                   class="w-full px-4 py-2.5 rounded-full bg-white border border-goldDeep/25 text-xs sm:text-sm text-emeraldDeep placeholder:text-charcoal/45 focus:outline-none focus:border-gold shadow-sm" />
+          </div>
+          <button id="price-mode-btn" type="button" onclick="togglePriceMode()"
+                  class="inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-white border border-goldDeep/35 text-xs font-semibold text-emeraldDeep hover:border-gold transition shadow-sm shrink-0">
+            <span id="price-mode-dot" class="w-2.5 h-2.5 rounded-full bg-emeraldDeep/25 transition"></span>
+            <span id="price-mode-label">Показать цены при статусе «Золото»</span>
+          </button>
+        </div>
+        <div id="catalog-counter" class="text-center text-xs text-charcoal/65"></div>
+      </div>
+
+      <!-- Динамическая витрина каталога -->
+      <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      <div id="catalog-more-wrap" class="hidden mt-8 flex flex-wrap items-center justify-center gap-3"></div>
+
+      <!-- Плашка полного каталога + статуса «Золото» + тест-драйв 1 стика -->
+      <div class="mt-10 rounded-3xl p-6 sm:p-8 bg-ivory border border-gold/50 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 reveal">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-gold flex items-center justify-center font-serif text-lg font-bold shrink-0 border border-gold/40">
+            185
+          </div>
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep">Полный прайс-каталог (185 позиций) и статус «Золото»</h3>
+            <p class="text-xs sm:text-sm text-charcoal/80 mt-1 max-w-2xl leading-relaxed">
+              На флагманские и статусные товары (Порошок зародышей кукурузы 30 000 〒, Коллаген-пептид 30 000 〒, Нано-маска и Лифтинг-маска 15 000 〒, Набор 5 средств 60 000 〒, набор Чёрной орхидеи 150 000 〒, Пробиотики и Лён 10 000 〒) действует <strong>фиксированная цена без скидки 50%</strong>. При старте от 30 000 〒 закрепляется статус «Золото», открывающий скидку до 50% на витамины, уход, макияж, эко-дом и гигиену.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+          <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%201%E2%80%932%20%D1%81%D1%82%D0%B8%D0%BA%D0%B0%20SUDOKU%20(%D1%82%D0%B5%D1%81%D1%82-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2)%20%D0%B8%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5."
+             target="_blank" rel="noopener"
+             class="text-center px-5 py-3.5 rounded-full bg-white border border-emeraldDeep/20 text-emeraldDeep font-semibold text-xs sm:text-sm hover:border-gold transition">
+            Тест-драйв стика
+          </a>
+          <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5,%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0,%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20PDF-%D0%BF%D1%80%D0%B0%D0%B9%D1%81%20SUDOKU%20(185%20%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D0%B9)%20%D0%B8%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%D0%B0%20%C2%AB%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%C2%BB."
+             target="_blank" rel="noopener"
+             class="text-center px-6 py-3.5 rounded-full bg-gold text-emeraldDeep font-semibold text-xs sm:text-sm hover:bg-goldLight transition shadow-gold-glow">
+            Получить полный прайс и статус
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 5: РЕЗУЛЬТАТИВНОСТЬ, ОТЗЫВЫ И ВИДЕО-ЭКСПЕРИМЕНТЫ -->
+  <section id="results" class="py-16 md:py-24 bg-emeraldDeep text-alabaster scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- Блок 5.1: Клинические показатели и слайдер До / После -->
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Клинические цифры -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <span class="text-xs uppercase tracking-[0.2em] gold-text-bright font-bold">Лабораторные испытания • Отчёт № KY20240204603</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight">
+            Измеримый результат через 8 недель применения
+          </h2>
+          <p class="text-sm sm:text-base text-alabaster/80 leading-relaxed">
+            Инструментальные измерения состояния кожи участников через 8 недель регулярного приёма пептидно-ферментного комплекса SUDOKU подтвердили выраженное восстановление гидробаланса и плотности дермы:
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 pt-1">
+            <div class="p-5 rounded-2xl bg-emeraldSoft/90 border border-gold/40">
+              <div class="font-serif text-3xl sm:text-4xl font-bold gold-text-bright">+35,32%</div>
+              <div class="text-xs sm:text-sm text-alabaster/85 mt-1">Уровень влаги в роговом слое кожи</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-emeraldSoft/90 border border-gold/40">
+              <div class="font-serif text-3xl sm:text-4xl font-bold gold-text-bright">+25,72%</div>
+              <div class="text-xs sm:text-sm text-alabaster/85 mt-1">Повышение упругости и тонуса кожи</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-emeraldSoft/90 border border-gold/40">
+              <div class="font-serif text-3xl sm:text-4xl font-bold gold-text-bright">−47,45%</div>
+              <div class="text-xs sm:text-sm text-alabaster/85 mt-1">Сокращение мелких морщин вокруг глаз</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-emeraldSoft/90 border border-gold/40">
+              <div class="font-serif text-3xl sm:text-4xl font-bold gold-text-bright">−7,55%</div>
+              <div class="text-xs sm:text-sm text-alabaster/85 mt-1">Уменьшение видимой площади пор</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-emeraldSoft/60 border border-gold/30 p-4 text-xs sm:text-sm text-alabaster/85 leading-relaxed space-y-1.5">
+            <div><strong class="text-goldLight">Активность ферментов («Юаньнуо», на 100 г):</strong> SOD 378 800 Ед • GSH-Px 288 000 Ед • CAT 17 800 Ед.</div>
+            <div><strong class="text-goldLight">Клинические испытания лифтинг-маски:</strong> 35 дней на людях, подходит даже для чувствительной кожи без раздражения.</div>
+          </div>
+        </div>
+
+        <!-- Интерактивный слайдер До / После с выбором 5 реальных кейсов -->
+        <div class="lg:col-span-6 reveal">
+          <div class="rounded-3xl p-4 sm:p-6 bg-emeraldSoft/70 border border-gold/45 shadow-luxury">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs uppercase tracking-wider gold-text-bright font-bold">Сравнение «До / После» (потяните шторку)</span>
+              <span id="ba-badge" class="text-xs text-goldLight font-medium">14 дней применения маски</span>
+            </div>
+
+            <!-- Переключатель 5 кейсов -->
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <button type="button" onclick="selectBACase(0)" data-ba-case="0" class="ba-case-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gold text-emeraldDeep transition">
+                Под глазами
+              </button>
+              <button type="button" onclick="selectBACase(1)" data-ba-case="1" class="ba-case-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emeraldDeep/75 text-alabaster/90 border border-gold/30 hover:border-gold transition">
+                Уголки глаз
+              </button>
+              <button type="button" onclick="selectBACase(2)" data-ba-case="2" class="ba-case-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emeraldDeep/75 text-alabaster/90 border border-gold/30 hover:border-gold transition">
+                Носогубная зона
+              </button>
+              <button type="button" onclick="selectBACase(3)" data-ba-case="3" class="ba-case-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emeraldDeep/75 text-alabaster/90 border border-gold/30 hover:border-gold transition">
+                Лицо • 4 уп. / 4 мес.
+              </button>
+              <button type="button" onclick="selectBACase(4)" data-ba-case="4" class="ba-case-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emeraldDeep/75 text-alabaster/90 border border-gold/30 hover:border-gold transition">
+                Шея и тон • 6 мес.
+              </button>
+            </div>
+
+            <!-- Контейнер шторки -->
+            <div id="ba-container"
+                 role="slider"
+                 tabindex="0"
+                 aria-label="Сравнение состояния кожи до и после"
+                 aria-valuemin="5"
+                 aria-valuemax="95"
+                 aria-valuenow="50"
+                 class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden select-none cursor-ew-resize border border-gold/45 bg-[#0A221C] focus:outline-none focus:ring-2 focus:ring-gold">
+              <!-- ПОСЛЕ (нижний слой) -->
+              <img id="ba-after-img" src="assets/ba-undereye-after.jpg" alt="Состояние кожи после курса SUDOKU" class="absolute inset-0 w-full h-full object-cover" />
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emeraldDeep/90 border border-gold/50 text-goldLight text-xs font-bold backdrop-blur-sm pointer-events-none">ПОСЛЕ</span>
+
+              <!-- ДО (верхний обрезаемый слой) -->
+              <div id="ba-before" class="absolute inset-y-0 left-0 overflow-hidden" style="width: 50%;">
+                <img id="ba-before-img" src="assets/ba-undereye-before.jpg" alt="Состояние кожи до курса SUDOKU" class="h-full object-cover max-w-none" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/90 text-white text-xs font-bold backdrop-blur-sm pointer-events-none">ДО</span>
+              </div>
+
+              <!-- Линия-разделитель -->
+              <div id="ba-divider" class="absolute top-0 bottom-0 w-0.5 bg-gold shadow-lg pointer-events-none" style="left: 50%;">
+                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-emeraldDeep border-2 border-gold text-goldLight flex items-center justify-center shadow-lg text-xs font-bold">
+                  ⇄
+                </div>
+              </div>
+            </div>
+
+            <p id="ba-caption" class="text-xs text-alabaster/80 mt-4 leading-relaxed">
+              Реальные фото внутреннего наблюдения после 14 дней применения лифтинг-маски SUDOKU с платиновым волокном 7A+. Для синергии изнутри и снаружи сочетается с Порошком из зародышей кукурузы и Коллаген-пептидом. Фактический результат индивидуален.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Блок 5.2: Реальные кейсы и отзывы клиентов -->
+      <div class="pt-4 border-t border-gold/25 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] gold-text-bright font-bold">Истории клиентов и практические наблюдения</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-2">
+              Живые отзывы по волосам, суставам и состоянию кожи
+            </h3>
+          </div>
+          <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BA%D1%83%D1%80%D1%81%20SUDOKU%20%D0%B8%20%D1%83%D0%B2%D0%B8%D0%B4%D0%B5%D1%82%D1%8C%20%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%BE%D0%B2."
+             target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 text-xs font-semibold text-goldLight hover:text-gold transition shrink-0">
+            <span>Больше кейсов в WhatsApp</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Карточка 1: Наталья Власова -->
+          <article class="rounded-3xl bg-emeraldSoft/70 border border-gold/35 overflow-hidden flex flex-col">
+            <div class="h-64 bg-[#0A221C] p-2 border-b border-gold/20 flex items-center justify-center">
+              <img src="assets/res-hair-vlasova.jpg" alt="Результат за 1 год применения — Наталья Власова" loading="lazy" class="w-full h-full object-contain rounded-xl" />
+            </div>
+            <div class="p-5 space-y-2 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-goldLight font-bold">1 год системного приёма</div>
+                <h4 class="font-serif text-xl font-semibold text-white mt-1">Наталья Власова: густота волос и качество кожи</h4>
+                <p class="text-xs text-alabaster/80 mt-2 leading-relaxed">
+                  Заметное восстановление плотности волос, живой блеск и более свежий, отдохнувший тон лица при регулярном курсе продукции SUDOKU.
+                </p>
+              </div>
+              <div class="text-[11px] text-alabaster/55 pt-2 border-t border-gold/15">Индивидуальное наблюдение клиента</div>
+            </div>
+          </article>
+
+          <!-- Карточка 2: Оксана (суставы / Коллаген-Актив) -->
+          <article class="rounded-3xl bg-emeraldSoft/70 border border-gold/35 overflow-hidden flex flex-col">
+            <div class="h-64 bg-[#0A221C] p-2 border-b border-gold/20 flex items-center justify-center">
+              <img src="assets/res-joints-oksana.jpg" alt="Отзыв Оксаны о Коллаген-Актив и подвижности коленей" loading="lazy" class="w-full h-full object-contain rounded-xl" />
+            </div>
+            <div class="p-5 space-y-2 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-goldLight font-bold">Отзыв клиента • Коллаген-Актив</div>
+                <h4 class="font-serif text-xl font-semibold text-white mt-1">Оксана (для супруга): лёгкость движения и колени</h4>
+                <p class="text-xs text-alabaster/80 mt-2 leading-relaxed">
+                  После операции на коленях и постоянного дискомфорта курс Коллаген-Актив помог уменьшить скованность: стало легче подниматься по лестнице и возросла подвижность.
+                </p>
+              </div>
+              <div class="text-[11px] text-alabaster/55 pt-2 border-t border-gold/15">Не является лекарственным средством</div>
+            </div>
+          </article>
+
+          <!-- Карточка 3: 4–6 месяцев (лицо и шея) -->
+          <article class="rounded-3xl bg-emeraldSoft/70 border border-gold/35 overflow-hidden flex flex-col">
+            <div class="h-64 bg-[#0A221C] p-2 border-b border-gold/20 grid grid-cols-2 gap-1.5">
+              <div class="relative rounded-xl overflow-hidden bg-emeraldDeep flex items-center justify-center">
+                <img src="assets/ba-face4m-before.jpg" alt="Лицо до 4 упаковок зародышей кукурузы" loading="lazy" class="w-full h-full object-contain" />
+                <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-charcoal/85 text-[10px] text-white font-semibold">ДО</span>
+              </div>
+              <div class="relative rounded-xl overflow-hidden bg-emeraldDeep flex items-center justify-center">
+                <img src="assets/ba-face4m-after.jpg" alt="Лицо после 4 упаковок зародышей кукурузы" loading="lazy" class="w-full h-full object-contain" />
+                <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-emeraldDeep/90 border border-gold/40 text-[10px] text-goldLight font-semibold">ПОСЛЕ</span>
+              </div>
+            </div>
+            <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-goldLight font-bold">Курс зародышей кукурузы • 4–6 месяцев</div>
+                <h4 class="font-serif text-xl font-semibold text-white mt-1">Овал лица, отёчность и кожа шеи</h4>
+                <p class="text-xs text-alabaster/80 mt-2 leading-relaxed">
+                  После 4 упаковок порошка из пророщенных зародышей кукурузы уменьшилась пастозность, посветлел тон, а за 6 месяцев уплотнилась кожа шеи.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="selectBACase(3); document.getElementById('ba-container').scrollIntoView({behavior:'smooth', block:'center'});"
+                        class="px-3 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-[11px] font-semibold text-goldLight hover:bg-gold hover:text-emeraldDeep transition">
+                  Сравнить лицо (4 мес.) ↗
+                </button>
+                <button type="button" onclick="selectBACase(4); document.getElementById('ba-container').scrollIntoView({behavior:'smooth', block:'center'});"
+                        class="px-3 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-[11px] font-semibold text-goldLight hover:bg-gold hover:text-emeraldDeep transition">
+                  Шея (6 мес.) ↗
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Блок 5.3: Видео-эксперименты и демонстрации -->
+      <div id="experiments" class="pt-4 border-t border-gold/25 reveal">
+        <div class="max-w-3xl mb-8">
+          <span class="text-xs uppercase tracking-[0.2em] gold-text-bright font-bold">Наглядные лабораторные и бытовые тесты</span>
+          <h3 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-white mt-2">
+            Видео-эксперименты и демонстрация продуктов
+          </h3>
+          <p class="text-xs sm:text-sm text-alabaster/80 mt-2 leading-relaxed">
+            Посмотрите вживую, как антиоксидантные ферменты нейтрализуют окислитель (йод) и защищают клетки от свободных радикалов, а также как за секунды активируется быстрорастворимая Нано-маска.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Видео 1: Йод -->
+          <article class="rounded-3xl bg-emeraldSoft/75 border border-gold/40 p-4 sm:p-5 flex flex-col gap-3.5">
+            <div class="rounded-2xl overflow-hidden bg-black aspect-video border border-gold/25">
+              <video controls playsinline preload="metadata" poster="assets/videos/poster_iodine.jpg" class="w-full h-full object-contain">
+                <source src="assets/videos/exp_iodine.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] uppercase tracking-wider text-goldLight font-bold">Эксперимент № 1 • Антиоксидантный тест</span>
+                <span class="px-2 py-0.5 rounded-full bg-gold/20 text-goldLight text-[10px] font-semibold">Видео</span>
+              </div>
+              <h4 class="font-serif text-xl font-semibold text-white">Йод как окислитель и восстановление среды</h4>
+              <p class="text-xs text-alabaster/80 mt-1.5 leading-relaxed">
+                Йод создаёт агрессивную окислительную среду. После добавления порошка из зародышей кукурузы (SOD + CAT + GSH-Px) окисление нейтрализуется, и активность среды восстанавливается.
+              </p>
+            </div>
+          </article>
+
+          <!-- Видео 2: Защита клеток -->
+          <article class="rounded-3xl bg-emeraldSoft/75 border border-gold/40 p-4 sm:p-5 flex flex-col gap-3.5">
+            <div class="rounded-2xl overflow-hidden bg-black aspect-video border border-gold/25">
+              <video controls playsinline preload="metadata" poster="assets/videos/poster_cells.jpg" class="w-full h-full object-contain">
+                <source src="assets/videos/exp_cells.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] uppercase tracking-wider text-goldLight font-bold">Эксперимент № 2 • Механизм SOD</span>
+                <span class="px-2 py-0.5 rounded-full bg-gold/20 text-goldLight text-[10px] font-semibold">Видео</span>
+              </div>
+              <h4 class="font-serif text-xl font-semibold text-white">Как тройной комплекс защищает клетки</h4>
+              <p class="text-xs text-alabaster/80 mt-1.5 leading-relaxed">
+                Наглядный разбор: как свободные радикалы атакуют клеточные мембраны и как каскад SOD → каталаза → GSH-Px последовательно обезвреживает их до воды и кислорода.
+              </p>
+            </div>
+          </article>
+
+          <!-- Видео 3: Детокс печени / алкоголь -->
+          <article class="rounded-3xl bg-emeraldSoft/75 border border-gold/40 p-4 sm:p-5 flex flex-col gap-3.5">
+            <div class="rounded-2xl overflow-hidden bg-black aspect-video border border-gold/25">
+              <video controls playsinline preload="metadata" poster="assets/videos/poster_detox.jpg" class="w-full h-full object-contain">
+                <source src="assets/videos/exp_detox.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] uppercase tracking-wider text-goldLight font-bold">Эксперимент № 3 • Печень и детокс</span>
+                <span class="px-2 py-0.5 rounded-full bg-gold/20 text-goldLight text-[10px] font-semibold">Видео</span>
+              </div>
+              <h4 class="font-serif text-xl font-semibold text-white">Тест пептидного комплекса в агрессивной среде</h4>
+              <p class="text-xs text-alabaster/80 mt-1.5 leading-relaxed">
+                Демонстрация антиоксидантного потенциала кукурузного пептида для поддержки клеток печени и ускорения нейтрализации токсинов алкоголя.
+              </p>
+            </div>
+          </article>
+
+          <!-- Видео 4: Нано-маска способ применения -->
+          <article class="rounded-3xl bg-emeraldSoft/75 border border-gold/40 p-4 sm:p-5 flex flex-col gap-3.5">
+            <div class="rounded-2xl overflow-hidden bg-black aspect-video border border-gold/25">
+              <video controls playsinline preload="metadata" poster="assets/videos/poster_nanomask.jpg" class="w-full h-full object-contain">
+                <source src="assets/videos/demo_nanomask.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] uppercase tracking-wider text-goldLight font-bold">Демонстрация № 4 • Нано-маска</span>
+                <span class="px-2 py-0.5 rounded-full bg-gold/20 text-goldLight text-[10px] font-semibold">Видео</span>
+              </div>
+              <h4 class="font-serif text-xl font-semibold text-white">Быстрорастворимая нано-маска в действии</h4>
+              <p class="text-xs text-alabaster/80 mt-1.5 leading-relaxed">
+                Официальная видеоинструкция: как твёрдое нановолокно коллагена при контакте с водой моментально превращается в прозрачную сыворотку-плёнку на лице.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ЭКРАН 6: СПЕЦИАЛЬНЫЙ ПРОЕКТ — 4-ДНЕВНЫЙ ТУР НА ЗАВОД В КИТАЙ -->
+  <section id="china-tour" class="py-16 md:py-24 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[32px] overflow-hidden bg-white border border-gold/35 shadow-luxury reveal">
+        <div class="grid lg:grid-cols-12">
+
+          <!-- Реальная галерея и видео-экскурсия по заводу и курорту -->
+          <div class="lg:col-span-5 bg-emeraldDeep text-alabaster p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-gold/30 bg-emeraldSoft">
+                <img id="tour-main-img" src="assets/china-benxi-park.jpg" alt="Биотехнологический парк Future Biotech в Бэньси, Китай" class="w-full h-full object-cover transition duration-500" />
+                <video id="tour-video" controls muted playsinline preload="metadata" poster="assets/videos/poster_factory_promo.jpg"
+                       class="hidden w-full h-full object-contain bg-black">
+                  <source src="assets/videos/factory_promo.mp4" type="video/mp4" />
+                </video>
+                <div id="tour-img-overlay" class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/95 via-emeraldDeep/35 to-transparent flex flex-col justify-end p-5 pointer-events-none">
+                  <span id="tour-img-eyebrow" class="text-[11px] uppercase tracking-widest text-gold font-semibold">г. Бэньси • Фармацевтическая столица КНР</span>
+                  <p id="tour-img-title" class="font-serif text-xl sm:text-2xl font-semibold text-white mt-0.5">Биотехнологический парк Future Biotech</p>
+                </div>
+              </div>
+
+              <!-- Миниатюры переключения локаций и 45-сек видео -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="selectTourView(0)" data-tour-idx="0"
+                        class="tour-thumb rounded-xl overflow-hidden border-2 border-gold text-center flex flex-col bg-emeraldSoft transition">
+                  <img src="assets/china-benxi-park.jpg" alt="Завод в Бэньси" class="w-full h-14 object-cover shrink-0" />
+                  <div class="flex-1 flex items-center justify-center px-1.5 py-1.5 text-[10px] font-semibold text-goldLight leading-tight">Биотех-парк</div>
+                </button>
+                <button type="button" onclick="selectTourView(1)" data-tour-idx="1"
+                        class="tour-thumb rounded-xl overflow-hidden border-2 border-gold/20 opacity-80 hover:opacity-100 text-center flex flex-col bg-emeraldSoft transition">
+                  <img src="assets/china-kangxi-resort.jpg" alt="Отель Kangxi Hot Spring Resort" class="w-full h-14 object-cover shrink-0" />
+                  <div class="flex-1 flex items-center justify-center px-1.5 py-1.5 text-[10px] font-semibold text-alabaster leading-tight">Отель Kangxi 4★</div>
+                </button>
+                <button type="button" onclick="selectTourView(2)" data-tour-idx="2"
+                        class="tour-thumb rounded-xl overflow-hidden border-2 border-gold/20 opacity-80 hover:opacity-100 text-center flex flex-col bg-emeraldSoft transition">
+                  <img src="assets/china-thermal-pools.jpg" alt="Термальные источники Kangxi" class="w-full h-14 object-cover shrink-0" />
+                  <div class="flex-1 flex items-center justify-center px-1.5 py-1.5 text-[10px] font-semibold text-alabaster leading-tight">Термальные источники</div>
+                </button>
+                <button type="button" onclick="selectTourView(3)" data-tour-idx="3"
+                        class="tour-thumb rounded-xl overflow-hidden border-2 border-gold/20 opacity-85 hover:opacity-100 text-center flex flex-col bg-emeraldSoft transition">
+                  <img src="assets/videos/poster_factory_promo.jpg" alt="Видео-обзор завода в Бэньси" class="w-full h-14 object-cover shrink-0" />
+                  <div class="flex-1 flex items-center justify-center px-1.5 py-1.5 text-[10px] font-semibold text-goldLight leading-tight">▶ Видео 0:45</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-emeraldSoft/70 border border-gold/25 text-xs text-alabaster/80 leading-relaxed">
+              Собственный курортно-оздоровительный комплекс компании <strong>Kangxi Hot Spring Resort</strong> (туристическая зона класса AAA, открыт в 2017 году): 4★ номера, открытые и крытые термальные источники, спа и рестораны. Производственный кампус в Бэньси занимает более 360 му (~240 000 м²).
+            </div>
+          </div>
+
+          <!-- Описание программы тура -->
+          <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 space-y-6 flex flex-col justify-center">
+            <div class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-emeraldDeep/5 border border-goldDeep/35 text-xs font-semibold text-emeraldDeep">
+              <span class="w-2 h-2 rounded-full bg-goldDeep"></span> Открытые двери производства • КНР
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-emeraldDeep leading-tight">
+              Увидеть завод своими глазами: 4-дневный тур в Китай от бренда
+            </h2>
+
+            <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+              Корпорация <strong>Future Biotech</strong> приглашает клиентов и партнёров лично убедиться в масштабе и стерильности производства в городе Бэньси (фармацевтическая столица КНР). Проживание в курортном отеле бренда с природными термальными источниками, питание и экскурсии по цехам компания берёт на себя — вы оплачиваете только авиаперелёт.
+            </p>
+
+            <!-- 3 этапа поездки -->
+            <div class="grid sm:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-alabaster border border-gold/30">
+                <div class="text-xs font-bold text-goldDeep uppercase mb-1">День 1–2</div>
+                <div class="font-serif text-lg font-bold text-emeraldDeep mb-1">Завод в Бэньси</div>
+                <p class="text-xs text-charcoal/70 leading-relaxed">Экскурсия по прозрачным производственным цехам класса чистоты А и знакомство с патентами.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-alabaster border border-gold/30">
+                <div class="text-xs font-bold text-goldDeep uppercase mb-1">День 2–3</div>
+                <div class="font-serif text-lg font-bold text-emeraldDeep mb-1">Термальные источники и отель</div>
+                <p class="text-xs text-charcoal/70 leading-relaxed">Отдых в открытых и крытых термальных источниках курортного комплекса Kangxi Hot Spring Resort.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-alabaster border border-gold/30">
+                <div class="text-xs font-bold text-goldDeep uppercase mb-1">День 4</div>
+                <div class="font-serif text-lg font-bold text-emeraldDeep mb-1">Культура и встреча</div>
+                <p class="text-xs text-charcoal/70 leading-relaxed">Экскурсионная программа в провинции Ляонин и встреча с руководством бренда.</p>
+              </div>
+            </div>
+
+            <div class="pt-3 flex flex-col sm:flex-row gap-3.5">
+              <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B8%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B5%D0%B3%D0%BE%204-%D0%B4%D0%BD%D0%B5%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%82%D1%83%D1%80%D0%B0%20%D0%BD%D0%B0%20%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%20%D0%B2%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9."
+                 target="_blank" rel="noopener"
+                 class="inline-flex items-center justify-center gap-2 bg-emeraldDeep text-alabaster px-7 py-4 rounded-full text-sm font-semibold border border-gold/40 hover:bg-emeraldSoft transition shadow-luxury">
+                <span>Узнать даты ближайшего тура в WhatsApp</span>
+                <span class="text-gold">→</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 7: ВСТРОЕННЫЙ AI-КОНСУЛЬТАНТ НА САЙТЕ -->
+  <section id="ai-guide" class="py-16 md:py-24 bg-ivory/70 border-t border-gold/30 scroll-mt-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="text-xs uppercase tracking-[0.2em] text-goldDeep font-bold">Онлайн-поддержка 24/7</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-emeraldDeep mt-2">
+          Задайте вопрос AI-консультанту SUDOKU
+        </h2>
+        <p class="text-sm text-charcoal/75 mt-2">
+          Подскажет состав, правильную температуру заваривания, уход за кожей, правила статуса «Золото» (скидка до 50% на 177 позиций прайса) и поездку на завод и термальные источники в Китай.
+        </p>
+      </div>
+
+      <!-- Виджет чата прямо в секции -->
+      <div class="rounded-3xl bg-white border border-gold/35 shadow-luxury overflow-hidden reveal">
+        <!-- Шапка чата -->
+        <div class="bg-emeraldDeep px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-alabaster">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gold/20 border border-gold/50 flex items-center justify-center text-gold font-serif font-bold">AI</div>
+            <div>
+              <div class="text-sm font-semibold text-white">Онлайн-гид SUDOKU</div>
+              <div class="text-[11px] text-goldLight flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Отвечает мгновенно
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="resetChat()" class="text-xs px-3 py-1.5 rounded-full border border-gold/30 text-alabaster/80 hover:text-white hover:border-gold transition">
+              Сбросить
+            </button>
+            <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20SUDOKU,%20%D0%BD%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F."
+               target="_blank" rel="noopener"
+               class="text-xs px-3.5 py-1.5 rounded-full bg-gold text-emeraldDeep font-semibold hover:bg-goldLight transition">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- История сообщений -->
+        <div id="inline-chat-messages" class="p-5 sm:p-6 h-80 overflow-y-auto space-y-4 chat-scroll bg-alabaster/50"></div>
+
+        <!-- Быстрые кнопки-вопросы -->
+        <div class="px-5 py-3 bg-white border-t border-gold/15 flex flex-wrap gap-2">
+          <button type="button" onclick="askAI('Как правильно пить порошок из зародышей кукурузы?')" class="text-xs px-3 py-1.5 rounded-full bg-alabaster border border-emeraldDeep/15 text-emeraldDeep hover:border-gold transition">
+            🌽 Как пить порошок?
+          </button>
+          <button type="button" onclick="askAI('Что выбрать для ухода за кожей и лифтинга?')" class="text-xs px-3 py-1.5 rounded-full bg-alabaster border border-emeraldDeep/15 text-emeraldDeep hover:border-gold transition">
+            ✨ Уход для кожи
+          </button>
+          <button type="button" onclick="askAI('Как попасть в 4-дневный тур на завод в Китай?')" class="text-xs px-3 py-1.5 rounded-full bg-alabaster border border-emeraldDeep/15 text-emeraldDeep hover:border-gold transition">
+            🏔 Тур в Китай
+          </button>
+          <button type="button" onclick="askAI('Как получить статус Золото и на какие товары действует скидка 50%?')" class="text-xs px-3 py-1.5 rounded-full bg-alabaster border border-emeraldDeep/15 text-emeraldDeep hover:border-gold transition">
+            🎁 Статус «Золото» и цены
+          </button>
+          <button type="button" onclick="askAI('Есть ли сертификаты и гарантии безопасности?')" class="text-xs px-3 py-1.5 rounded-full bg-alabaster border border-emeraldDeep/15 text-emeraldDeep hover:border-gold transition">
+            🛡 Сертификаты
+          </button>
+          <button type="button" onclick="askAI('Какие условия партнёрства и старта V1?')" class="text-xs px-3 py-1.5 rounded-full bg-alabaster border border-emeraldDeep/15 text-emeraldDeep hover:border-gold transition">
+            💼 Партнёрство
+          </button>
+        </div>
+
+        <!-- Поле ввода -->
+        <form onsubmit="handleInlineChatSubmit(event)" class="p-4 bg-white border-t border-gold/20 flex gap-2.5">
+          <input id="inline-chat-input" type="text" autocomplete="off" placeholder="Напишите вопрос (состав, Юаньнуо, чёрная орхидея, 55 °C, доставка)..."
+                 class="flex-1 min-w-0 px-4 py-3 rounded-full bg-alabaster border border-emeraldDeep/15 text-sm focus:outline-none focus:border-gold" />
+          <button type="submit" class="px-5 sm:px-6 py-3 rounded-full bg-emeraldDeep text-alabaster text-sm font-semibold hover:bg-emeraldSoft transition shrink-0">
+            Отправить
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="bg-emeraldDeep text-alabaster/80 py-12 border-t border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <div class="font-serif text-2xl font-bold text-white">SUDOKU <span class="gold-text-bright font-normal italic">Future Biotech</span></div>
+        <p class="text-xs text-alabaster/65 mt-2 max-w-xl leading-relaxed">
+          Продукция является специализированным функциональным пищевым продуктом и косметическими средствами для ухода; не является лекарственным средством. Перед применением при индивидуальных особенностях организма проконсультируйтесь со специалистом.
+        </p>
+      </div>
+      <div class="flex flex-col items-start md:items-end gap-3 shrink-0">
+        <div class="flex flex-wrap gap-4 text-xs text-alabaster/75">
+          <a href="#formula" class="hover:text-goldLight transition">Живые ферменты</a>
+          <a href="#catalog" class="hover:text-goldLight transition">Каталог</a>
+          <a href="#results" class="hover:text-goldLight transition">Результаты</a>
+          <a href="#china-tour" class="hover:text-goldLight transition">Тур в Китай</a>
+          <a href="#ai-guide" class="hover:text-goldLight transition">AI-гид</a>
+        </div>
+        <a href="https://wa.me/77773299926" target="_blank" rel="noopener" class="text-sm font-bold text-goldLight hover:text-gold transition">
+          WhatsApp: +7 777 329 99 26
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОБИЛЬНАЯ НИЖНЯЯ ПАНЕЛЬ (Sticky Bottom Bar для смартфонов) -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden glass-nav px-3 py-2.5 flex items-center gap-2 shadow-lg">
+    <button type="button" onclick="openAIDrawer()" class="flex-1 py-3 px-3 rounded-full bg-white border border-emeraldDeep/20 text-emeraldDeep text-xs font-semibold flex items-center justify-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>AI-консультант</span>
+    </button>
+    <a href="https://wa.me/77773299926?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D0%B8%20SUDOKU."
+       target="_blank" rel="noopener"
+       class="flex-1 py-3 px-3 rounded-full bg-emeraldDeep text-alabaster border border-gold/40 text-xs font-semibold flex items-center justify-center gap-1.5">
+      <span>Написать в WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ ТОВАРА -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-alabaster rounded-t-3xl sm:rounded-3xl border border-gold/40 max-w-xl w-full max-h-[88vh] flex flex-col shadow-luxury overflow-hidden">
+      <div class="p-5 sm:p-6 pb-3 flex items-start justify-between gap-4 border-b border-gold/25 shrink-0">
+        <div>
+          <span id="modal-badge" class="inline-block px-2.5 py-1 rounded-full bg-emeraldDeep text-goldLight text-[10px] font-bold uppercase tracking-wider mb-1.5"></span>
+          <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep leading-tight"></h3>
+          <div id="modal-volume" class="text-xs font-bold text-goldDeep mt-0.5"></div>
+        </div>
+        <button type="button" onclick="closeProductModal()" aria-label="Закрыть окно"
+                class="w-9 h-9 rounded-full bg-white border border-emeraldDeep/15 flex items-center justify-center text-emeraldDeep hover:border-gold transition shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 py-4 space-y-4 overflow-y-auto flex-1">
+        <div class="rounded-2xl overflow-hidden bg-white border border-gold/25 h-56 sm:h-64 p-2 flex items-center justify-center">
+          <img id="modal-img" src="" alt="" class="w-full h-full object-contain rounded-xl" />
+        </div>
+
+        <p id="modal-desc" class="text-sm text-charcoal/80 leading-relaxed"></p>
+
+        <div class="rounded-2xl bg-white border border-gold/25 p-4 space-y-2 text-xs text-charcoal/80 leading-relaxed">
+          <div><strong class="text-emeraldDeep">Ключевой состав:</strong> <span id="modal-ingredients"></span></div>
+          <div><strong class="text-emeraldDeep">Рекомендации по применению:</strong> <span id="modal-ritual"></span></div>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 pt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-gold/25 bg-ivory/70 shrink-0">
+        <div>
+          <div id="modal-price" class="font-serif text-2xl font-bold text-emeraldDeep whitespace-nowrap"></div>
+          <div id="modal-price-note" class="text-xs text-emerald-700 font-semibold"></div>
+        </div>
+        <a id="modal-wa" href="#" target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emeraldDeep text-alabaster text-xs sm:text-sm font-semibold hover:bg-emeraldSoft transition shadow-luxury">
+          <span>Заказать / уточнить в WhatsApp</span>
+          <span class="text-gold">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- БЫСТРЫЙ ВЫДВИЖНОЙ AI-ГИД (Slide-Over Drawer без потери скролла) -->
+  <div id="ai-drawer" class="hidden fixed inset-0 z-50 bg-charcoal/55 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true" aria-label="AI-консультант SUDOKU">
+    <div class="bg-white w-full max-w-md h-full flex flex-col border-l border-gold/35 shadow-luxury">
+      <div class="bg-emeraldDeep px-5 py-4 flex items-center justify-between text-alabaster shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-gold/20 border border-gold/50 flex items-center justify-center text-gold font-serif font-bold">AI</div>
+          <div>
+            <div class="text-sm font-semibold text-white">Онлайн-гид SUDOKU</div>
+            <div class="text-[11px] text-goldLight flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Подбор и ответы 24/7
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="closeAIDrawer()" aria-label="Закрыть AI-гид"
+                class="w-8 h-8 rounded-full bg-emeraldSoft border border-gold/30 text-alabaster flex items-center justify-center hover:border-gold transition">
+          ✕
+        </button>
+      </div>
+
+      <div id="drawer-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 chat-scroll bg-alabaster/50"></div>
+
+      <div class="px-4 py-2.5 bg-white border-t border-gold/15 flex flex-wrap gap-1.5 shrink-0">
+        <button type="button" onclick="askAI('Как правильно пить порошок из зародышей кукурузы?')" class="text-[11px] px-2.5 py-1 rounded-full bg-alabaster border border-emeraldDeep/15 text-emeraldDeep hover:border-gold transition">🌽 Как заваривать?</button>
+        <button type="button" onclick="askAI('Что выбрать для ухода за кожей и лифтинга?')" class="text-[11px] px-2.5 py-1 rounded-full bg-alabaster border border-emeraldDeep/15 text-emeraldDeep hover:border-gold transition">✨ Кожа</button>
+        <button type="button" onclick="askAI('Как попасть в 4-дневный тур на завод в Китай?')" class="text-[11px] px-2.5 py-1 rounded-full bg-alabaster border border-emeraldDeep/15 text-emeraldDeep hover:border-gold transition">🏔 Тур в Китай</button>
+        <button type="button" onclick="askAI('Как работает статус Золото и на какие товары действует скидка 50%?')" class="text-[11px] px-2.5 py-1 rounded-full bg-alabaster border border-emeraldDeep/15 text-emeraldDeep hover:border-gold transition">🎁 Статус «Золото»</button>
+      </div>
+
+      <form onsubmit="handleDrawerChatSubmit(event)" class="p-3.5 bg-white border-t border-gold/20 flex gap-2 shrink-0">
+        <input id="drawer-chat-input" type="text" autocomplete="off" placeholder="Ваш вопрос о продукции SUDOKU..."
+               class="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-alabaster border border-emeraldDeep/15 text-sm focus:outline-none focus:border-gold" />
+        <button type="submit" class="px-4 py-2.5 rounded-full bg-emeraldDeep text-alabaster text-xs font-semibold hover:bg-emeraldSoft transition shrink-0">
+          Отправить
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ДАННЫЕ ПОЛНОГО КАТАЛОГА (185 ПОЗИЦИЙ) И ЛОГИКА ИНТЕРАКТИВОВ -->
+  <script src="catalog-data.js"></script>
+  <script>
+    const WA_PHONE = '77773299926';
+    const waHref = (text) => `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`;
+
+    // 1. IntersectionObserver для плавного появления блоков + fallback для reduced-motion
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
+      reveals.forEach((el) => revealObserver.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('active'));
+    }
+
+    // 2. Мобильное меню (бургер)
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const iconOpen = document.getElementById('mobile-menu-icon-open');
+    const iconClose = document.getElementById('mobile-menu-icon-close');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    }
+
+    // 3. Интерактивные Bento-карточки и тест температуры 55 °C
+    const TEMP_STATES = {
+      25: {
+        badge: '100% активности ферментов',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        barColor: 'bg-emerald-600',
+        barWidth: '100%',
+        desc: 'Прохладная или комнатная вода: ферменты SOD, CAT и GSH-Px полностью сохранены; порошок размешивается чуть дольше.'
+      },
+      45: {
+        badge: '100% активности ферментов',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        barColor: 'bg-emerald-600',
+        barWidth: '100%',
+        desc: 'Оптимально: тёплая вода мягко растворяет порошок, сохраняя живые ферменты SOD, CAT и GSH-Px полностью активными.'
+      },
+      55: {
+        badge: 'Верхний безопасный порог',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        barColor: 'bg-gold',
+        barWidth: '88%',
+        desc: 'Предел нормы (55 °C): вода приятно тёплая, ферменты сохраняют активность. Выше этой отметки нагревать воду нельзя.'
+      },
+      85: {
+        badge: 'Ферменты разрушаются!',
+        badgeClass: 'bg-rose-100 text-rose-800',
+        barColor: 'bg-rose-600',
+        barWidth: '18%',
+        desc: 'Кипяток выше 55 °C вызывает денатурацию живых ферментов — дайте воде остыть до тёплого состояния перед завариванием.'
+      }
+    };
+
+    function setTemp(temp) {
+      const state = TEMP_STATES[temp];
+      if (!state) return;
+      document.querySelectorAll('.temp-btn').forEach((btn) => {
+        const active = Number(btn.dataset.temp) === temp;
+        btn.className = active
+          ? 'temp-btn py-1.5 rounded-xl text-xs font-semibold border border-emeraldDeep bg-emeraldDeep text-alabaster transition'
+          : 'temp-btn py-1.5 rounded-xl text-xs font-semibold border border-emeraldDeep/15 bg-alabaster text-emeraldDeep hover:border-gold transition';
+      });
+      const badge = document.getElementById('temp-status-badge');
+      badge.textContent = state.badge;
+      badge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-bold ${state.badgeClass}`;
+      const bar = document.getElementById('temp-bar');
+      bar.className = `h-full rounded-full transition-all duration-300 ${state.barColor}`;
+      bar.style.width = state.barWidth;
+      document.getElementById('temp-desc').textContent = state.desc;
+    }
+
+    function toggleBento(index) {
+      const cards = document.querySelectorAll('#formula [onclick^="toggleBento"]');
+      const card = cards[index];
+      if (!card) return;
+      const detail = card.querySelector('.bento-detail');
+      const arrow = card.querySelector('.bento-arrow');
+      const isOpen = !detail.classList.contains('hidden');
+      detail.classList.toggle('hidden', isOpen);
+      card.setAttribute('aria-expanded', String(!isOpen));
+      if (arrow) arrow.textContent = isOpen ? '+' : '−';
+    }
+
+    // 4. Полный структурированный каталог по разделам (185 позиций из catalog-data.js)
+    const CAT_NAMES = window.SUDOKU_CAT_NAMES || {};
+    const PRODUCTS = window.SUDOKU_PRODUCTS || [];
+
+    let activeCategory = 'hits';
+    let catalogSearchQuery = '';
+    let clubPriceMode = false;
+    let catalogVisibleLimit = 20;
+
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFilteredProducts() {
+      const q = normalizeQuery(catalogSearchQuery);
+      if (q) {
+        return PRODUCTS.filter((p) => {
+          const hay = normalizeQuery(`${p.title} ${p.shortDesc} ${p.ingredients} ${p.volume} ${CAT_NAMES[p.category] || ''}`);
+          return hay.includes(q);
+        });
+      }
+      if (activeCategory === 'all') return PRODUCTS;
+      if (activeCategory === 'hits') return PRODUCTS.filter((p) => p.isHit);
+      return PRODUCTS.filter((p) => p.category === activeCategory);
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const counter = document.getElementById('catalog-counter');
+      const moreWrap = document.getElementById('catalog-more-wrap');
+      const items = getFilteredProducts();
+      const visibleItems = items.slice(0, catalogVisibleLimit);
+      grid.innerHTML = '';
+
+      if (counter) {
+        const q = catalogSearchQuery.trim();
+        const shownNote = visibleItems.length < items.length ? ` (показано ${visibleItems.length} из ${items.length})` : '';
+        counter.textContent = q
+          ? `По поиску «${q}» найдено позиций: ${items.length}${shownNote}`
+          : `Раздел «${CAT_NAMES[activeCategory] || 'Каталог'}»: ${items.length} позиций${shownNote} • Всего в каталоге ${PRODUCTS.length} позиций`;
+      }
+
+      if (!items.length) {
+        if (moreWrap) {
+          moreWrap.classList.add('hidden');
+          moreWrap.innerHTML = '';
+        }
+        const empty = document.createElement('div');
+        empty.className = 'sm:col-span-2 lg:col-span-4 rounded-3xl bg-white border border-gold/30 p-8 text-center space-y-3';
+        empty.innerHTML = `
+          <div class="font-serif text-2xl font-semibold text-emeraldDeep">На витрине по этому запросу позиций не найдено</div>
+          <p class="text-xs sm:text-sm text-charcoal/75 max-w-lg mx-auto">
+            В каталоге SUDOKU представлено ${PRODUCTS.length} позиций — напишите в WhatsApp, и консультант подберёт нужное средство или оформит индивидуальный заказ.
+          </p>
+          <a href="${waHref('Здравствуйте! Не нашёл на витрине товар по запросу: ' + catalogSearchQuery + '. Подскажите, пожалуйста, по наличию и цене.')}" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emeraldDeep text-alabaster text-xs font-semibold hover:bg-emeraldSoft transition">
+            Спросить в WhatsApp →
+          </a>`;
+        grid.appendChild(empty);
+        return;
+      }
+
+      visibleItems.forEach((p) => {
+        const priceVal = clubPriceMode ? p.priceClub : p.priceRetail;
+        const priceNote = clubPriceMode ? p.noteClub : p.noteRetail;
+        const hasDiscountDiff = clubPriceMode && !p.fixedPrice;
+        const card = document.createElement('article');
+        card.className = 'rounded-3xl bg-white border border-gold/30 p-5 sm:p-6 flex flex-col justify-between hover:shadow-luxury hover:border-gold transition';
+        card.innerHTML = `
+          <div>
+            <button type="button" onclick="openProductModal('${escHtml(p.id)}')" class="block w-full aspect-square rounded-2xl bg-white mb-4 overflow-hidden relative group text-left border border-gold/15">
+              <img src="${escHtml(p.img)}" alt="${escHtml(p.title)}" loading="lazy"
+                   onerror="this.onerror=null;this.src='${escHtml(p.fallbackImg)}';"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full ${escHtml(p.badgeClass)} text-[10px] font-bold uppercase tracking-wider shadow-sm">${escHtml(p.badge)}</span>
+              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/95 text-emeraldDeep text-[10px] font-semibold backdrop-blur-sm opacity-95 group-hover:bg-emeraldDeep group-hover:text-alabaster transition">Состав →</span>
+            </button>
+            <div class="text-xs text-goldDeep font-bold mb-1">${escHtml(p.volume)}</div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-emeraldDeep mb-2 leading-snug">${escHtml(p.title)}</h3>
+            <p class="text-xs text-charcoal/75 leading-relaxed mb-4">${escHtml(p.shortDesc)}</p>
+          </div>
+          <div class="pt-4 border-t border-gold/25">
+            <div class="flex items-baseline justify-between gap-2 mb-3">
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <span class="font-serif text-2xl font-bold text-emeraldDeep whitespace-nowrap">${escHtml(priceVal)}</span>
+                ${hasDiscountDiff ? `<span class="text-xs text-charcoal/45 line-through whitespace-nowrap">${escHtml(p.priceRetail)}</span>` : ''}
+              </div>
+              <span class="text-[11px] ${hasDiscountDiff ? 'text-emerald-700 font-bold' : 'text-charcoal/65'} text-right leading-tight">${escHtml(priceNote)}</span>
+            </div>
+            <div class="flex gap-2">
+              <a href="${waHref(p.waText)}" target="_blank" rel="noopener"
+                 class="flex-1 text-center py-3 rounded-full bg-emeraldDeep text-alabaster text-xs font-semibold hover:bg-emeraldSoft transition">
+                ${escHtml(p.ctaLabel)}
+              </a>
+              <button type="button" onclick="openProductModal('${escHtml(p.id)}')"
+                      class="px-3.5 py-3 rounded-full border border-emeraldDeep/20 text-xs font-semibold text-emeraldDeep hover:border-gold transition">
+                Детали
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (moreWrap) {
+        if (visibleItems.length < items.length) {
+          const remaining = items.length - visibleItems.length;
+          const nextStep = Math.min(24, remaining);
+          moreWrap.classList.remove('hidden');
+          moreWrap.innerHTML = `
+            <button type="button" onclick="showMoreCatalog()"
+                    class="px-6 py-3 rounded-full bg-emeraldDeep text-alabaster text-xs sm:text-sm font-semibold hover:bg-emeraldSoft transition shadow-sm">
+              Показать ещё (+${nextStep})
+            </button>
+            ${remaining > nextStep ? `
+            <button type="button" onclick="showAllCatalog()"
+                    class="px-6 py-3 rounded-full bg-white border border-goldDeep/35 text-emeraldDeep text-xs sm:text-sm font-semibold hover:border-gold transition shadow-sm">
+              Показать весь раздел (${items.length})
+            </button>` : ''}
+          `;
+        } else {
+          moreWrap.classList.add('hidden');
+          moreWrap.innerHTML = '';
+        }
+      }
+    }
+
+    function showMoreCatalog() {
+      catalogVisibleLimit += 24;
+      renderCatalog();
+    }
+
+    function showAllCatalog() {
+      catalogVisibleLimit = Math.max(PRODUCTS.length, 250);
+      renderCatalog();
+    }
+
+    function setCatalogCategory(cat) {
+      activeCategory = cat;
+      catalogVisibleLimit = 20;
+      const searchEl = document.getElementById('catalog-search');
+      if (searchEl && searchEl.value) {
+        searchEl.value = '';
+        catalogSearchQuery = '';
+      }
+      const tabs = {
+        hits: 'tab-hits',
+        health: 'tab-health',
+        food: 'tab-food',
+        beauty: 'tab-beauty',
+        makeup: 'tab-makeup',
+        family: 'tab-family',
+        home: 'tab-home',
+        kids: 'tab-kids',
+        travel: 'tab-travel',
+        other: 'tab-other',
+        all: 'tab-all'
+      };
+      Object.entries(tabs).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const selected = key === cat;
+        el.setAttribute('aria-selected', String(selected));
+        el.className = selected
+          ? 'cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-emeraldDeep text-alabaster shadow-sm'
+          : 'cat-tab px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ivory text-emeraldDeep/85 border border-gold/30 hover:border-gold';
+      });
+      renderCatalog();
+    }
+
+    function handleCatalogSearch(val) {
+      catalogSearchQuery = String(val || '');
+      catalogVisibleLimit = 24;
+      renderCatalog();
+    }
+
+    function togglePriceMode() {
+      clubPriceMode = !clubPriceMode;
+      const dot = document.getElementById('price-mode-dot');
+      const label = document.getElementById('price-mode-label');
+      const btn = document.getElementById('price-mode-btn');
+      const cDot = document.getElementById('complexes-price-dot');
+      const cLabel = document.getElementById('complexes-price-label');
+      const cBtn = document.getElementById('complexes-price-btn');
+      if (clubPriceMode) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 transition';
+        label.textContent = 'Цены со статусом «Золото» активны';
+        btn.className = 'inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-emeraldDeep border border-gold text-xs font-semibold text-goldLight transition shadow-sm shrink-0';
+        if (cDot && cLabel && cBtn) {
+          cDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 transition';
+          cLabel.textContent = 'Партнёрские цены «Золото» (−50%) активны';
+          cBtn.className = 'inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full bg-emeraldDeep border border-gold text-xs font-semibold text-goldLight transition shadow-sm shrink-0 self-start lg:self-auto';
+        }
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emeraldDeep/25 transition';
+        label.textContent = 'Показать цены при статусе «Золото»';
+        btn.className = 'inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-white border border-goldDeep/35 text-xs font-semibold text-emeraldDeep hover:border-gold transition shadow-sm shrink-0';
+        if (cDot && cLabel && cBtn) {
+          cDot.className = 'w-2.5 h-2.5 rounded-full bg-emeraldDeep/25 transition';
+          cLabel.textContent = 'Показать партнёрские цены «Золото» (−50%)';
+          cBtn.className = 'inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full bg-white border border-goldDeep/35 text-xs font-semibold text-emeraldDeep hover:border-gold transition shadow-sm shrink-0 self-start lg:self-auto';
+        }
+      }
+      renderCatalog();
+      renderComplexes();
+    }
+
+    // Модальное окно товара
+    function openProductModal(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-badge').textContent = p.badge;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-volume').textContent = p.volume;
+      const mImg = document.getElementById('modal-img');
+      mImg.src = p.img;
+      mImg.alt = p.title;
+      mImg.onerror = () => { mImg.onerror = null; mImg.src = p.fallbackImg; };
+      document.getElementById('modal-desc').textContent = p.fullDesc;
+      document.getElementById('modal-ingredients').textContent = p.ingredients;
+      document.getElementById('modal-ritual').textContent = p.ritual;
+      document.getElementById('modal-price').textContent = clubPriceMode ? p.priceClub : p.priceRetail;
+      document.getElementById('modal-price-note').textContent = p.fixedPrice
+        ? 'Фиксированная цена бренда (без скидки 50%)'
+        : (clubPriceMode ? p.noteClub : `${p.noteRetail} • При статусе «Золото»: ${p.priceClub}`);
+      document.getElementById('modal-wa').href = waHref(p.waText);
+      document.getElementById('product-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+      if (document.getElementById('ai-drawer').classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    document.getElementById('product-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'product-modal') closeProductModal();
+    });
+
+    // 5. Интерактивный слайдер До / После (PointerEvent + Keyboard + 5 реальных кейсов)
+    const BA_CASES = [
+      {
+        badge: '14 дней применения маски • Область под глазами',
+        before: 'assets/ba-undereye-before.jpg',
+        after: 'assets/ba-undereye-after.jpg',
+        isPortrait: false,
+        caption: 'Внутреннее клиническое наблюдение после 14 дней применения лифтинг-маски SUDOKU: сглаживание мелкой сетки морщин и более плотный, увлажнённый контур под глазами. Инструментальные цифры слева — данные 8-недельного отчёта № KY20240204603.'
+      },
+      {
+        badge: '14 дней применения маски • Внешние уголки глаз',
+        before: 'assets/ba-eye-before.jpg',
+        after: 'assets/ba-eye-after.jpg',
+        isPortrait: false,
+        caption: 'Сравнение зоны «гусиных лапок» до и после 14-дневного курса лифтинг-маски с платиновым композитным волокном 7A+: уменьшение глубины мимических складок и выравнивание тона.'
+      },
+      {
+        badge: '14 дней применения маски • Носогубная зона и поры',
+        before: 'assets/ba-cheek-before.jpg',
+        after: 'assets/ba-cheek-after.jpg',
+        isPortrait: false,
+        caption: 'Визуальное сокращение выраженности пор и мягкое разглаживание носогубной складки при регулярном увлажнении и пептидном уходе SUDOKU.'
+      },
+      {
+        badge: '4 упаковки зародышей кукурузы • 4 месяца',
+        before: 'assets/ba-face4m-before.jpg',
+        after: 'assets/ba-face4m-after.jpg',
+        isPortrait: true,
+        caption: 'Реальный результат клиента с 4 упаковок порошка из пророщенных зародышей кукурузы: уменьшение отёчности, свежее выражение лица и выравнивание тона кожи.'
+      },
+      {
+        badge: 'Системный курс SUDOKU • 6 месяцев',
+        before: 'assets/ba-neck6m-before.jpg',
+        after: 'assets/ba-neck6m-after.jpg',
+        isPortrait: true,
+        caption: 'Результат за полгода регулярного применения продукции SUDOKU: повышение плотности и подтянутости кожи шеи и линии подбородка.'
+      }
+    ];
+
+    const baContainer = document.getElementById('ba-container');
+    const baBefore = document.getElementById('ba-before');
+    const baBeforeImg = document.getElementById('ba-before-img');
+    const baAfterImg = document.getElementById('ba-after-img');
+    const baDivider = document.getElementById('ba-divider');
+    let baPercent = 50;
+
+    function syncBeforeImgWidth() {
+      if (baContainer && baBeforeImg) {
+        baBeforeImg.style.width = baContainer.clientWidth + 'px';
+        baBeforeImg.style.height = baContainer.clientHeight + 'px';
+      }
+    }
+
+    if ('ResizeObserver' in window && baContainer) {
+      new ResizeObserver(syncBeforeImgWidth).observe(baContainer);
+    }
+    window.addEventListener('resize', syncBeforeImgWidth);
+    syncBeforeImgWidth();
+
+    function setSliderPercent(pos) {
+      baPercent = Math.max(5, Math.min(95, pos));
+      baBefore.style.width = baPercent + '%';
+      baDivider.style.left = baPercent + '%';
+      baContainer.setAttribute('aria-valuenow', String(Math.round(baPercent)));
+    }
+
+    function moveSliderFromClientX(clientX) {
+      const rect = baContainer.getBoundingClientRect();
+      if (!rect.width) return;
+      setSliderPercent(((clientX - rect.left) / rect.width) * 100);
+    }
+
+    let isDraggingBA = false;
+    baContainer.addEventListener('pointerdown', (e) => {
+      isDraggingBA = true;
+      baContainer.setPointerCapture(e.pointerId);
+      moveSliderFromClientX(e.clientX);
+    });
+    baContainer.addEventListener('pointermove', (e) => {
+      if (isDraggingBA) moveSliderFromClientX(e.clientX);
+    });
+    const endDragBA = () => { isDraggingBA = false; };
+    baContainer.addEventListener('pointerup', endDragBA);
+    baContainer.addEventListener('pointercancel', endDragBA);
+    baContainer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setSliderPercent(baPercent - 5); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); setSliderPercent(baPercent + 5); }
+    });
+
+    function selectBACase(idx) {
+      const item = BA_CASES[idx];
+      if (!item) return;
+      baBeforeImg.src = item.before;
+      baAfterImg.src = item.after;
+      const fitClassAfter = item.isPortrait ? 'absolute inset-0 w-full h-full object-contain' : 'absolute inset-0 w-full h-full object-cover';
+      const fitClassBefore = item.isPortrait ? 'h-full object-contain max-w-none' : 'h-full object-cover max-w-none';
+      baAfterImg.className = fitClassAfter;
+      baBeforeImg.className = fitClassBefore;
+      syncBeforeImgWidth();
+      document.getElementById('ba-badge').textContent = item.badge;
+      document.getElementById('ba-caption').textContent = item.caption;
+      document.querySelectorAll('.ba-case-btn').forEach((btn) => {
+        const active = Number(btn.dataset.baCase) === idx;
+        btn.className = active
+          ? 'ba-case-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gold text-emeraldDeep transition'
+          : 'ba-case-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emeraldDeep/75 text-alabaster/90 border border-gold/30 hover:border-gold transition';
+      });
+      setSliderPercent(50);
+    }
+
+    // 6. Переключатель галереи тура в Китай
+    const TOUR_VIEWS = [
+      {
+        src: 'assets/china-benxi-park.jpg',
+        eyebrow: 'г. Бэньси • Фармацевтическая столица КНР',
+        title: 'Биотехнологический парк Future Biotech'
+      },
+      {
+        src: 'assets/china-kangxi-resort.jpg',
+        eyebrow: 'Собственный отель бренда • Туристическая зона AAA',
+        title: 'Курортный комплекс Kangxi Hot Spring Resort (4★)'
+      },
+      {
+        src: 'assets/china-thermal-pools.jpg',
+        eyebrow: 'Оздоровление и спа-программа',
+        title: 'Открытые природные термальные источники',
+        isVideo: false
+      },
+      {
+        src: 'assets/videos/factory_promo.mp4',
+        eyebrow: 'Видео-обзор кампуса, цехов и термальных источников (0:45)',
+        title: 'Видео-экскурсия по заводу в Бэньси',
+        isVideo: true
+      }
+    ];
+
+    function selectTourView(idx) {
+      const v = TOUR_VIEWS[idx];
+      if (!v) return;
+      const img = document.getElementById('tour-main-img');
+      const vid = document.getElementById('tour-video');
+      const overlay = document.getElementById('tour-img-overlay');
+      if (v.isVideo && vid) {
+        img.classList.add('hidden');
+        if (overlay) overlay.classList.add('hidden');
+        vid.classList.remove('hidden');
+        vid.play().catch(() => {});
+      } else {
+        if (vid) {
+          vid.pause();
+          vid.classList.add('hidden');
+        }
+        img.classList.remove('hidden');
+        if (overlay) overlay.classList.remove('hidden');
+        img.src = v.src;
+        img.alt = v.title;
+        document.getElementById('tour-img-eyebrow').textContent = v.eyebrow;
+        document.getElementById('tour-img-title').textContent = v.title;
+      }
+      document.querySelectorAll('.tour-thumb').forEach((btn) => {
+        const active = Number(btn.dataset.tourIdx) === idx;
+        btn.className = active
+          ? 'tour-thumb rounded-xl overflow-hidden border-2 border-gold text-center flex flex-col bg-emeraldSoft transition'
+          : 'tour-thumb rounded-xl overflow-hidden border-2 border-gold/20 opacity-80 hover:opacity-100 text-center flex flex-col bg-emeraldSoft transition';
+      });
+    }
+
+    // 7. Встроенный XSS-безопасный AI-консультант (единая история для виджета и drawer)
+    const WELCOME_MSG = {
+      role: 'bot',
+      html: 'Здравствуйте! Я онлайн-помощник пространства биотехнологий <strong>SUDOKU</strong>. Подскажу по составу и завариванию порошка из зародышей кукурузы (в тёплой воде до 55 °C без кипятка), подберу уход за кожей, расскажу про капсулы «Пэйюань Юаньнуо» или 4-дневный тур на завод в Китай. Выберите вопрос или напишите свой.',
+      waText: ''
+    };
+    let chatHistory = [WELCOME_MSG];
+    let isTyping = false;
+
+    function normalizeQuery(text) {
+      return text.toLowerCase().replace(/ё/g, 'е').trim();
+    }
+
+    function getAIResponse(rawQuestion) {
+      const q = normalizeQuery(rawQuestion);
+
+      if (q.includes('юаньнуо') || q.includes('юань но') || q.includes('капсул') || q.includes('blue cap') || q.includes('fda') || q.includes('син') && q.includes('шап')) {
+        return {
+          html: '<strong>Капсулы «Пэйюань Юаньнуо» (120 капсул)</strong> — концентрированный антиоксидантный комплекс на основе ферментов из зародышей кукурузы (одобрен FDA и отмечен знаком «Синяя шапка» / China Little Blue Cap с 2013 года).<br><br>Содержание ферментов на 100 г: <strong>SOD 378 800 Ед</strong>, <strong>GSH-Px 288 000 Ед</strong>, <strong>CAT 17 800 Ед</strong>.<br>Клиентская цена: <strong>27 000 〒</strong>. При статусе «Золото» (скидка 50%) — <strong>13 500 〒</strong>.',
+          waText: 'Здравствуйте! Интересуют Капсулы «Пэйюань Юаньнуо» (SOD, 120 капсул).'
+        };
+      }
+
+      if (q.includes('женьшен') || q.includes('гнезд') || q.includes('шот') || q.includes('эликсир') || q.includes('чанбайшан')) {
+        return {
+          html: '<strong>Пептидные шоты с красным женьшенем Чанбайшань и ласточкиным гнездом</strong> (10 флаконов × 25 мл) созданы для мягкого женского тонуса и свежести кожи.<br><br>Клиентская стоимость: <strong>19 350 〒</strong>. После получения статуса «Золото» действует скидка 50% — <strong>9 675 〒</strong>.',
+          waText: 'Здравствуйте! Расскажите о шотах с красным женьшенем и ласточкиным гнездом.'
+        };
+      }
+
+      if (q.includes('пить') || q.includes('заварив') || q.includes('порош') || q.includes('состав') || q.includes('55') || q.includes('стик') || q.includes('гамк') || q.includes('лактитол') || q.includes('пеп')) {
+        return {
+          html: '<strong>Порошок из пророщенных зародышей кукурузы SUDOKU</strong> (30 стиков × 10 г) принимают по 1 стику утром натощак или за 20–30 минут до еды.<br><br><strong>Главное правило:</strong> разводите в воде <strong>не выше 55 °C</strong> — кипяток разрушает живые ферменты (SOD ≥ 3500 Ед/г, каталазу и глутатионпероксидазу). В составе также кукурузные олигопептиды, ГАМК для спокойствия и сна и пребиотик лактитол без сахара.<br><br>Цена фиксированная: <strong>30 000 〒</strong> (скидка 50% на сам флагман не действует, но его покупка открывает статус «Золото» и скидки до 50% на весь основной каталог из 177 позиций).',
+          waText: 'Здравствуйте! Хочу заказать Порошок из зародышей кукурузы SUDOKU (30 000 ₸) и узнать про тест-драйв 1–2 стиков.'
+        };
+      }
+
+      if (q.includes('кож') || q.includes('космет') || q.includes('маск') || q.includes('лифтинг') || q.includes('крем') || q.includes('коллаген') || q.includes('орхиде') || q.includes('нано') || q.includes('набор')) {
+        return {
+          html: 'Для системного омоложения сочетаем уход изнутри и снаружи:<br>• <strong>Изнутри:</strong> <em>SUDOKU Коллаген-пептид</em> (<strong>30 000 〒</strong>, фиксированная цена; +35,32% влаги и +25,72% упругости за 8 недель по отчёту № KY20240204603).<br>• <strong>Маски (фиксированная цена):</strong> <em>Лифтинг-маска с платиной 7A</em> (<strong>15 000 〒</strong>, 35-дневные испытания) и <em>Нано-маска быстрорастворимая</em> по технологии электропрядения (<strong>15 000 〒</strong>).<br>• <strong>Наборы ухода:</strong> <em>Набор 5 средств</em> — <strong>60 000 〒</strong>, премиальный набор <em>SUDOKU GOLDEN с чёрной орхидеей OrchidCG™ (4 средства)</em> — <strong>150 000 〒</strong>.<br>• <strong>Со скидкой 50% при статусе «Золото»:</strong> <em>Омолаживающая эссенция</em> (<strong>19 350 〒</strong> → <strong>9 675 〒</strong>) и уход из серии «Чёрная орхидея» поштучно.',
+          waText: 'Здравствуйте! Подберите, пожалуйста, программу для кожи SUDOKU.'
+        };
+      }
+
+      if (q.includes('дом') || q.includes('посуд') || q.includes('фрукт') || q.includes('овощ') || q.includes('стирк') || q.includes('кухн') || q.includes('жир') || q.includes('пол') || q.includes('хими')) {
+        return {
+          html: '<strong>Серия Эко-дом и кухня (SUDOKU CLEAN):</strong> безопасная замена бытовой химии.<br>• <em>Средство для мытья посуды, фруктов и овощей</em> (500 мл × 2 шт.) — <strong>5 985 〒</strong> (при статусе «Золото» — <strong>2 993 〒</strong>).<br>• <em>Ферментный гель для стирки</em> (2 кг) и <em>капсулы для стирки</em> — <strong>5 985 〒</strong> (<strong>2 993 〒</strong>), <em>кислородная соль без хлора</em> — <strong>4 485 〒</strong> (<strong>2 243 〒</strong>), <em>средство от жира</em> и <em>гель для труб</em> — <strong>5 985 〒</strong> (<strong>2 993 〒</strong>).',
+          waText: 'Здравствуйте! Интересует раздел «Эко-дом и кухня» SUDOKU (для фруктов, посуды и стирки).'
+        };
+      }
+
+      if (q.includes('гигиен') || q.includes('зуб') || q.includes('паст') || q.includes('щетк') || q.includes('шампун') || q.includes('бальзам') || q.includes('проклад') || q.includes('душ')) {
+        return {
+          html: '<strong>Личный уход и гигиена для семьи:</strong><br>• <em>Растительная зубная паста</em> (набор 3 шт.) — <strong>5 985 〒</strong> (<strong>2 993 〒</strong>).<br>• <em>Зубные щётки с кукурузными волокнами</em> (6 шт.) — <strong>5 985 〒</strong> (<strong>2 993 〒</strong>).<br>• <em>Укрепляющий шампунь / кондиционер</em> (400 мл) — <strong>10 485 〒</strong> (<strong>5 243 〒</strong>), <em>гель для душа с аргановым маслом</em> — <strong>8 985 〒</strong> (<strong>4 493 〒</strong>), а также дышащие дневные/ночные прокладки.',
+          waText: 'Здравствуйте! Интересует серия «Гигиена и семья» SUDOKU (пасты, щётки, шампуни).'
+        };
+      }
+
+      if (q.includes('дет') || q.includes('ребен') || q.includes('малыш') || q.includes('baby') || q.includes('дорог') || q.includes('путешест') || q.includes('помад') || q.includes('макияж') || q.includes('карандаш') || q.includes('кушон')) {
+        return {
+          html: '<strong>Детям (Sudoku Baby), макияж и серия путешествий:</strong><br>• <em>Детская серия:</em> жевательные пастилки с лютеином (11 985 → 5 993 〒), зубная паста без фтора (4 485 → 2 243 〒), пенка с календулой и детский крем.<br>• <em>Макияж:</em> помады S01–S04 (10 485 → 5 243 〒), карандаши для бровей #01–#03 (4 485 → 2 243 〒), тональная основа (16 350 → 8 175 〒), кушон и SPF 50+.<br>• <em>В дорогу:</em> мини-пасты, ополаскиватель в стиках и термокружка SUDOKU для тёплой воды.',
+          waText: 'Здравствуйте! Подскажите по детской серии Sudoku Baby, макияжу или дорожному уходу.'
+        };
+      }
+
+      if (q.includes('кита') || q.includes('тур') || q.includes('завод') || q.includes('отел') || q.includes('терм') || q.includes('источ') || q.includes('бэньси') || q.includes('kangxi')) {
+        return {
+          html: '<strong>4-дневный тур на завод Future Biotech в г. Бэньси (Китай):</strong><br>Производственный парк занимает более 360 му (~240 000 м²) в фармацевтической столице КНР. Компания открывает двери стерильных цехов и приглашает гостей убедиться в прозрачности производства лично.<br><br>Проживание в собственном курортном отеле бренда <em>Kangxi Hot Spring Resort</em> (4★, туристическая зона класса AAA) с природными термальными источниками, питание и экскурсии по заводу оплачивает компания — участник оплачивает только авиаперелёт.',
+          waText: 'Здравствуйте! Подскажите даты и условия ближайшего 4-дневного тура на завод в г. Бэньси (Китай) и термальные источники.'
+        };
+      }
+
+      if (q.includes('скидк') || q.includes('50') || q.includes('золот') || q.includes('цен') || q.includes('купит') || q.includes('заказ') || q.includes('тест') || q.includes('достав') || q.includes('статус')) {
+        return {
+          html: '<strong>Как работают цены и статус «Золото» в SUDOKU:</strong><br>• На флагманские и статусные товары (Порошок зародышей кукурузы — <strong>30 000 〒</strong>, Коллаген-пептид — <strong>30 000 〒</strong>, Лифтинг-маска и Нано-маска — <strong>15 000 〒</strong>, Набор 5 средств — <strong>60 000 〒</strong>, набор Чёрной орхидеи 4 средства — <strong>150 000 〒</strong>) действует единая цена набора <strong>без скидки 50%</strong>.<br>• При оформлении стартового продукта от <strong>30 000 〒</strong> вы получаете <strong>статус «Золото»</strong>: постоянную <strong>скидку 50%</strong> на весь основной прайс-каталог из 177 позиций (Юаньнуо 27 000 → 13 500 〒, Шоты с женьшенем 19 350 → 9 675 〒, Коэнзим Q10 19 350 → 9 675 〒, Омолаживающая эссенция 19 350 → 9 675 〒, Рыбий жир 11 985 → 5 993 〒, Витамин C 8 985 → 4 493 〒, уход с Чёрной орхидеей поштучно −50%).',
+          waText: 'Здравствуйте! Хочу узнать про оформление статуса «Золото» и актуальный прайс-лист SUDOKU (185 позиций).'
+        };
+      }
+
+      if (q.includes('сертификат') || q.includes('безопас') || q.includes('гормон') || q.includes('провер') || q.includes('cpic') || q.includes('sgs') || q.includes('gmp') || q.includes('iso')) {
+        return {
+          html: 'Вся продукция <strong>SUDOKU (Future Biotech)</strong> проходит многоступенчатый контроль:<br>1. Застрахована корпорацией <strong>CPIC</strong>.<br>2. Прошла испытания независимой лаборатории <strong>SGS</strong> на отсутствие 69 видов гормонов.<br>3. Производится по стандартам <strong>GMP и ISO 22000</strong> и с 2015 года имеет лицензию прямых продаж Минкоммерции КНР.',
+          waText: 'Здравствуйте! Пришлите, пожалуйста, сертификаты и результаты тестов SGS по продукции SUDOKU.'
+        };
+      }
+
+      if (q.includes('бизнес') || q.includes('доход') || q.includes('партнер') || q.includes('сотруднич') || q.includes('маркетинг') || q.includes('v1')) {
+        return {
+          html: 'В <strong>SUDOKU</strong> действует накопительная модель без сгорания объёмов и без обязательных ежемесячных покупок.<br>Клиенты начинают со статуса «Золото» (покупка стартового набора от 30 000 〒, что открывает скидку 50% на весь основной прайс-каталог из 177 товаров и 20% бонус продукцией). Для командной работы также предусмотрен бизнес-пакет <strong>V1 (300 000 〒)</strong>.',
+          waText: 'Здравствуйте! Интересуют условия статуса «Золото» и партнёрства SUDOKU.'
+        };
+      }
+
+      return {
+        html: 'Благодарю за вопрос! Чтобы подобрать точное решение под вашу задачу (продукция, статус «Золото», 185 позиций каталога, тест-драйв стика или тур в Китай на завод и термальные источники), напишите консультанту в WhatsApp.',
+        waText: 'Здравствуйте! У меня вопрос по продукции SUDOKU: ' + rawQuestion
+      };
+    }
+
+    function buildChatMessageEl(msg) {
+      const wrapper = document.createElement('div');
+      if (msg.role === 'user') {
+        wrapper.className = 'flex justify-end';
+        const bubble = document.createElement('div');
+        bubble.className = 'p-3.5 px-4 rounded-2xl rounded-tr-none bg-emeraldDeep text-alabaster text-sm leading-relaxed shadow-sm max-w-[85%] break-words';
+        // Строго textContent — защита от XSS при любом пользовательском вводе
+        bubble.textContent = msg.text;
+        wrapper.appendChild(bubble);
+        return wrapper;
+      }
+
+      wrapper.className = 'flex items-start gap-3 max-w-xl';
+      const avatar = document.createElement('div');
+      avatar.className = 'w-7 h-7 rounded-full bg-emeraldDeep text-gold flex items-center justify-center text-xs font-serif font-bold shrink-0 mt-0.5';
+      avatar.textContent = 'S';
+
+      const card = document.createElement('div');
+      card.className = 'p-4 rounded-2xl rounded-tl-none bg-white border border-gold/25 text-sm text-charcoal leading-relaxed shadow-sm space-y-3';
+
+      const body = document.createElement('div');
+      body.innerHTML = msg.html; // Используется только доверенный словарь ответов getAIResponse
+      card.appendChild(body);
+
+      if (msg.waText) {
+        const link = document.createElement('a');
+        link.href = waHref(msg.waText);
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emeraldDeep text-alabaster text-xs font-semibold hover:bg-emeraldSoft transition';
+        link.innerHTML = '<span>Перейти в WhatsApp к консультанту</span><span class="text-gold">→</span>';
+        card.appendChild(link);
+      }
+
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(card);
+      return wrapper;
+    }
+
+    function renderChatContainers() {
+      ['inline-chat-messages', 'drawer-chat-messages'].forEach((cid) => {
+        const container = document.getElementById(cid);
+        if (!container) return;
+        container.innerHTML = '';
+        chatHistory.forEach((m) => container.appendChild(buildChatMessageEl(m)));
+        if (isTyping) {
+          const tWrap = document.createElement('div');
+          tWrap.className = 'flex items-start gap-3';
+          tWrap.innerHTML = `
+            <div class="w-7 h-7 rounded-full bg-emeraldDeep text-gold flex items-center justify-center text-xs font-serif font-bold shrink-0">S</div>
+            <div class="px-4 py-3 rounded-2xl rounded-tl-none bg-white border border-gold/20 text-xs text-charcoal/65 italic shadow-sm">
+              Подбираю информацию по базе SUDOKU…
+            </div>`;
+          container.appendChild(tWrap);
+        }
+        container.scrollTop = container.scrollHeight;
+      });
+    }
+
+    function askAI(question) {
+      const clean = String(question || '').trim();
+      if (!clean) return;
+      chatHistory.push({ role: 'user', text: clean });
+      isTyping = true;
+      renderChatContainers();
+
+      setTimeout(() => {
+        const reply = getAIResponse(clean);
+        isTyping = false;
+        chatHistory.push({ role: 'bot', html: reply.html, waText: reply.waText });
+        renderChatContainers();
+      }, 280);
+    }
+
+    function resetChat() {
+      chatHistory = [WELCOME_MSG];
+      isTyping = false;
+      renderChatContainers();
+    }
+
+    function handleInlineChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('inline-chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      askAI(val);
+    }
+
+    function handleDrawerChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('drawer-chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      askAI(val);
+    }
+
+    function openAIDrawer() {
+      document.getElementById('ai-drawer').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      setTimeout(() => document.getElementById('drawer-chat-input').focus(), 100);
+    }
+
+    function closeAIDrawer() {
+      document.getElementById('ai-drawer').classList.add('hidden');
+      if (document.getElementById('product-modal').classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    document.getElementById('ai-drawer').addEventListener('click', (e) => {
+      if (e.target.id === 'ai-drawer') closeAIDrawer();
+    });
+
+    function scrollToAI() {
+      document.getElementById('ai-guide').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('inline-chat-input').focus(), 500);
+    }
+
+    function openAIChat() {
+      openAIDrawer();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closeAIDrawer();
+        closeMobileMenu();
+      }
+    });
+
+    // Подсветка активного пункта меню при прокрутке
+    const navSections = ['formula', 'catalog', 'results', 'china-tour', 'ai-guide']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const navLinks = document.querySelectorAll('[data-nav-link]');
+    if ('IntersectionObserver' in window && navSections.length) {
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const href = '#' + entry.target.id;
+            navLinks.forEach((lnk) => {
+              const match = lnk.getAttribute('href') === href;
+              lnk.classList.toggle('is-active', match);
+            });
+          }
+        });
+      }, { rootMargin: '-40% 0px -50% 0px' });
+      navSections.forEach((sec) => navObserver.observe(sec));
+    }
+
+    // Готовые 6 оздоровительных комплексов SUDOKU (связаны напрямую с каталогом)
+    const COMPLEXES = [
+      {
+        id: 'weight',
+        num: '01',
+        icon: '⚖️',
+        tag: 'Фигура • Без жёстких диет',
+        title: 'Контроль веса и стройность',
+        shortGoal: 'Блокировка жиров и углеводов, сытость без срывов и обмен веществ',
+        mechanismNote: 'Принцип «Очищение — Блокировка — Сжигание»: коктейли заменяют завтрак/ужин (95–105 ккал, включая программу из 3 напитков с коиксом и белком), а волокна перед обедом снижают усвоение жиров и скачки сахара.',
+        items: [
+          {
+            productId: 'flax-powder-pb',
+            role: 'Мягкая «щётка» для кишечника, клетчатка и длительное чувство сытости без тяжести.'
+          },
+          {
+            productId: 'cat-12-0-2',
+            role: 'Волокна зародышей кукурузы перед обедом снижают усвоение лишних жиров и скачки глюкозы.'
+          },
+          {
+            productId: 'cat-12-1-2',
+            role: 'Белковый коктейль-замена завтрака или ужина — даёт сытость и бережёт мышечный тонус.'
+          },
+          {
+            productId: 'cat-13-0-0',
+            role: 'Фруктово-овощная клетчатка в таблетках — удобный полезный перекус, чтобы не срываться на сладкое.'
+          }
+        ],
+        extras: [
+          { productId: 'corn-powder', label: 'Набор 3 напитков для контроля веса с коиксом/зародышами кукурузы — уточнить наличие в WhatsApp' }
+        ],
+        waText: 'Здравствуйте! Интересует Комплекс 1 «Контроль веса и стройность» SUDOKU (программа 3 напитков / лён / клетчатка). Подскажите оптимальный курс и цену.'
+      },
+      {
+        id: 'detox',
+        num: '02',
+        icon: '🧪',
+        tag: 'Перезагрузка • Печень и ЖКТ',
+        title: 'Глубокий детокс и защита печени',
+        shortGoal: 'Антиоксидантная чистка клеток, разгрузка печени и баланс микрофлоры',
+        mechanismNote: 'Снимает токсическую нагрузку после фастфуда, лекарств и смога и нейтрализует «ржавчину» в клетках — подходит даже людям с нормальным или сниженным весом.',
+        items: [
+          {
+            productId: 'corn-powder',
+            role: '3 живых фермента (СОД, каталаза, глутатионпероксидаза) + олигопептиды для печени и пребиотик лактитол.'
+          },
+          {
+            productId: 'cat-10-0-0',
+            role: 'Концентрированный фермент СОД (почти 380 000 Ед) для мощной антиоксидантной чистки клеток и снятия отёков.'
+          },
+          {
+            productId: 'probiotics-pb',
+            role: '11 штаммов полезных бактерий в 5 защитных слоях + 4 вида пребиотиков для восстановления микрофлоры ЖКТ.'
+          },
+          {
+            productId: 'cat-13-1-1',
+            role: 'Экстракт артишока (60 таб.) — дополнительная растительная защита печени и мягкий желчеотток.'
+          }
+        ],
+        extras: [],
+        waText: 'Здравствуйте! Интересует Комплекс 2 «Глубокий детокс и защита печени» SUDOKU (порошок, Юаньнуо, пробиотики, артишок).'
+      },
+      {
+        id: 'mens',
+        num: '03',
+        icon: '⚡',
+        tag: 'Тонус • Сосуды и простата',
+        title: 'Мужское здоровье, энергия и выносливость',
+        shortGoal: 'Мужская сила, сердце, сосуды, защита от хронического стресса и усталости',
+        mechanismNote: 'Комбинация растительных пептидов, женьшеня с дамианой, омега-3 и антиоксидантов СОД поддерживает выносливость, сосуды и профилактику воспалительных процессов.',
+        items: [
+          {
+            productId: 'cat-13-1-0',
+            role: 'Природный энергетик и афродизиак с женьшенем и дамианой (10 шотов) для мужской силы, тонуса и выносливости.'
+          },
+          {
+            productId: 'corn-powder',
+            role: 'Живой фермент СОД (или капсулы «Юаньнуо») снимает воспалительные процессы и защищает печень.'
+          },
+          {
+            productId: 'cat-10-0-2',
+            role: 'Рыбий жир + Коэнзим Q10 — надёжная защита сердца и эластичности сосудов при высоких нагрузках.'
+          },
+          {
+            productId: 'cat-12-1-1',
+            role: 'Традиционный чайный напиток с соломоновой печатью и цистанхе для мужской энергии и почек.'
+          }
+        ],
+        extras: [
+          { productId: 'cat-10-0-0', label: 'Вариант СОД в капсулах: «Юаньнуо» (120 капсул)' },
+          { productId: 'cat-10-1-0', label: 'Добавить к Рыбьему жиру: Коэнзим Q10 (80 капсул)' }
+        ],
+        waText: 'Здравствуйте! Интересует Комплекс 3 «Мужское здоровье, энергия и выносливость» SUDOKU.'
+      },
+      {
+        id: 'womens',
+        num: '04',
+        icon: '🌸',
+        tag: 'Баланс • «Ци и кровь» и красота',
+        title: 'Женское здоровье, гормональный баланс и сияние',
+        shortGoal: 'Восполнение ресурса, упругость кожи, волосы и защита микрофлоры',
+        mechanismNote: 'Работает на ключевые женские дефициты: железо против выпадения волос и слабости, коллаген 2000 Да для кожи и суставов, красный женьшень для ресурса и клюква для микрофлоры.',
+        items: [
+          {
+            productId: 'cat-13-0-3',
+            role: 'Красный женьшень, ласточкино гнездо и эцзяо — восполняет «ци и кровь», улучшает цвет лица и убирает утомляемость.'
+          },
+          {
+            productId: 'collagen-peptide',
+            role: 'Низкомолекулярный коллаген (2000 Да) с гиалуроновой кислотой и СОД для упругой кожи, волос и суставов.'
+          },
+          {
+            productId: 'cat-12-1-0',
+            role: 'Жевательные пастилки с железом (120 г) — профилактика анемии, головокружений и выпадения волос.'
+          },
+          {
+            productId: 'cat-13-0-1',
+            role: 'Пробиотический напиток с клюквой (14 стиков) для женской микрофлоры и комфорта мочевыводящих путей.'
+          }
+        ],
+        extras: [],
+        waText: 'Здравствуйте! Интересует Комплекс 4 «Женское здоровье, гормональный баланс и сияние» SUDOKU.'
+      },
+      {
+        id: 'immunity',
+        num: '05',
+        icon: '🛡️',
+        tag: 'Взрослым • Антистресс и барьер',
+        title: 'Крепкий иммунитет (для взрослых)',
+        shortGoal: 'Надёжная защита в сезон простуд и устойчивость при высоком темпе жизни',
+        mechanismNote: 'До 70–80% иммунных клеток живёт в кишечнике, а стресс (кортизол) подавляет иммунитет — поэтому соединяем живые ферменты + ГАМК, симбиотик 5-го поколения, витамин C и D3.',
+        items: [
+          {
+            productId: 'corn-powder',
+            role: 'Антиоксидантные ферменты укрепляют клеточную защиту, а ГАМК снижает уровень стрессового кортизола.'
+          },
+          {
+            productId: 'probiotics-pb',
+            role: 'Симбиотик 5-го поколения (11+4 в 5 слоях) укрепляет до 70–80% иммунных клеток в кишечнике.'
+          },
+          {
+            productId: 'cat-11-1-0',
+            role: 'Жевательные таблетки витамина С (90 таб.) — классическая антиоксидантная поддержка в сезон вирусов.'
+          },
+          {
+            productId: 'cat-11-0-1',
+            role: 'Кальций + Магний + Витамин D3 (90 таб.) — восполнение D3 для правильного иммунного ответа.'
+          }
+        ],
+        extras: [],
+        waText: 'Здравствуйте! Интересует Комплекс 5 «Крепкий иммунитет (для взрослых)» SUDOKU.'
+      },
+      {
+        id: 'kids',
+        num: '06',
+        icon: '🧸',
+        tag: 'Sudoku Baby • С учётом возраста',
+        title: 'Детский иммунитет, рост и защита зрения',
+        shortGoal: 'Гармоничный рост, пищеварение и защита глаз школьников от гаджетов',
+        mechanismNote: 'Специальная детская линейка Sudoku Baby без лишнего сахара и резких стимуляторов — перед приёмом обязательно сверяйтесь с возрастной маркировкой на упаковке.',
+        items: [
+          {
+            productId: 'cat-11-1-1',
+            role: 'Детские мультивитаминные жевательные таблетки (60 таб.) для поддержки иммунитета и гармоничного роста.'
+          },
+          {
+            productId: 'cat-22-0-2',
+            role: 'Детский белковый напиток в порошке (30 стиков) — строительный материал для роста и крепкого иммунитета.'
+          },
+          {
+            productId: 'cat-22-0-0',
+            role: 'Пастилки Sudoku Baby с лютеином (или Лютеин Комплекс для школьников) для защиты сетчатки от экранов.'
+          },
+          {
+            productId: 'cat-22-0-1',
+            role: 'Пастилки с боярышником и экстрактом оболочки куриного желудка для мягкого пищеварения и аппетита.'
+          }
+        ],
+        extras: [
+          { productId: 'cat-13-1-2', label: 'Для школьников: Лютеин Комплекс (80 таб.)' },
+          { productId: 'probiotics-pb', label: 'По возрастной дозировке: Пробиотики SUDOKU' },
+          { productId: 'cat-10-0-2', label: 'По возрастной дозировке: Рыбий жир SUDOKU' }
+        ],
+        waText: 'Здравствуйте! Интересует Комплекс 6 «Детский иммунитет, рост и защита зрения» Sudoku Baby. Подскажите дозировку по возрасту ребёнка.'
+      }
+    ];
+
+    let activeComplexId = 'weight';
+
+    function getProductById(id) {
+      return PRODUCTS.find((item) => item.id === id) || null;
+    }
+
+    function parsePriceNum(priceStr) {
+      const digits = String(priceStr || '').replace(/[^\d]/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function formatTenGe(num) {
+      return Number(num || 0).toLocaleString('ru-RU').replace(/,/g, ' ') + ' 〒';
+    }
+
+    function selectComplex(id, shouldScroll) {
+      activeComplexId = id;
+      renderComplexes();
+      if (shouldScroll) {
+        const panel = document.getElementById('complex-detail-panel');
+        if (panel && window.innerWidth < 1024) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function renderComplexes() {
+      const tabsEl = document.getElementById('complexes-tabs');
+      const panelEl = document.getElementById('complex-detail-panel');
+      if (!tabsEl || !panelEl) return;
+
+      const active = COMPLEXES.find((c) => c.id === activeComplexId) || COMPLEXES[0];
+
+      tabsEl.innerHTML = '';
+      COMPLEXES.forEach((c) => {
+        const isActive = c.id === active.id;
+        const thumbs = c.items.slice(0, 4).map((it) => getProductById(it.productId)).filter(Boolean);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectComplex(c.id, true);
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.className = isActive
+          ? 'text-left rounded-2xl sm:rounded-3xl p-4 sm:p-5 bg-emeraldDeep text-alabaster border border-gold shadow-luxury transition flex items-center justify-between gap-3'
+          : 'text-left rounded-2xl sm:rounded-3xl p-4 sm:p-5 bg-white text-emeraldDeep border border-gold/30 hover:border-gold hover:shadow-sm transition flex items-center justify-between gap-3';
+
+        btn.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase ${isActive ? 'bg-gold text-emeraldDeep' : 'bg-ivory text-goldDeep border border-gold/30'}">${escHtml(c.num)}</span>
+              <span class="text-sm">${escHtml(c.icon)}</span>
+              <span class="text-[11px] font-semibold truncate ${isActive ? 'text-goldLight' : 'text-charcoal/60'}">${escHtml(c.tag)}</span>
+            </div>
+            <div class="font-serif text-base sm:text-lg font-bold leading-snug ${isActive ? 'text-white' : 'text-emeraldDeep'}">${escHtml(c.title)}</div>
+            <div class="hidden sm:block text-xs mt-1 line-clamp-1 ${isActive ? 'text-alabaster/75' : 'text-charcoal/65'}">${escHtml(c.shortGoal)}</div>
+          </div>
+          <div class="flex -space-x-2 shrink-0">
+            ${thumbs.map((p) => `
+              <img src="${escHtml(p.img)}" alt="" loading="lazy"
+                   onerror="this.onerror=null;this.src='${escHtml(p.fallbackImg)}';"
+                   class="w-9 h-9 rounded-xl object-cover bg-white border ${isActive ? 'border-gold/70' : 'border-gold/35'} shadow-sm" />
+            `).join('')}
+          </div>
+        `;
+        tabsEl.appendChild(btn);
+      });
+
+      const resolvedItems = active.items.map((it) => ({ ...it, product: getProductById(it.productId) })).filter((it) => it.product);
+      let retailTotal = 0;
+      let clubTotal = 0;
+      resolvedItems.forEach((it) => {
+        retailTotal += parsePriceNum(it.product.priceRetail);
+        clubTotal += parsePriceNum(it.product.priceClub);
+      });
+
+      const activeTotal = clubPriceMode ? clubTotal : retailTotal;
+      const savingTotal = Math.max(0, retailTotal - clubTotal);
+
+      panelEl.innerHTML = `
+        <div class="rounded-3xl bg-white border border-gold/45 p-6 sm:p-8 shadow-luxury space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-gold/25">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory border border-gold/35 text-[11px] font-bold uppercase tracking-wider text-goldDeep mb-2.5">
+                ${escHtml(active.icon)} Комплекс ${escHtml(active.num)} • ${escHtml(active.tag)}
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep leading-tight">${escHtml(active.title)}</h3>
+              <p class="text-xs sm:text-sm text-charcoal/80 mt-2 leading-relaxed">${escHtml(active.mechanismNote)}</p>
+            </div>
+            <div class="shrink-0 sm:text-right bg-ivory/80 border border-gold/35 rounded-2xl px-4 py-3">
+              <div class="text-[10px] uppercase tracking-wider text-charcoal/60 font-semibold">${clubPriceMode ? 'Итого по статусу «Золото»' : 'Сумма 4 позиций (можно по 1)'}</div>
+              <div class="font-serif text-2xl font-bold text-emeraldDeep whitespace-nowrap mt-0.5">${formatTenGe(activeTotal)}</div>
+              <div class="text-[11px] font-semibold ${savingTotal > 0 ? 'text-emerald-700' : 'text-charcoal/65'} mt-0.5">
+                ${clubPriceMode
+                  ? (savingTotal > 0 ? `Выгода с «Золото»: −${formatTenGe(savingTotal)}` : 'Фиксированные цены без −50%')
+                  : (savingTotal > 0 ? `Со статусом «Золото»: ${formatTenGe(clubTotal)}` : 'Фиксированные цены ПБ')}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            ${resolvedItems.map((it) => {
+              const p = it.product;
+              const isFixed = Boolean(p.fixedPrice);
+              return `
+                <div class="rounded-2xl bg-alabaster/70 border border-gold/25 hover:border-gold p-4 flex flex-col justify-between gap-3 transition group">
+                  <div class="flex items-start gap-3.5">
+                    <button type="button" onclick="openProductModal('${escHtml(p.id)}')"
+                            class="w-16 h-16 rounded-2xl bg-white border border-gold/25 overflow-hidden shrink-0">
+                      <img src="${escHtml(p.img)}" alt="${escHtml(p.title)}" loading="lazy"
+                           onerror="this.onerror=null;this.src='${escHtml(p.fallbackImg)}';"
+                           class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                    </button>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-[11px] text-goldDeep font-bold">${escHtml(p.volume)}</div>
+                      <button type="button" onclick="openProductModal('${escHtml(p.id)}')"
+                              class="text-left font-serif text-base font-bold text-emeraldDeep hover:text-goldDeep transition leading-snug mt-0.5">
+                        ${escHtml(p.title)}
+                      </button>
+                    </div>
+                  </div>
+                  <p class="text-xs text-charcoal/80 leading-relaxed">${escHtml(it.role)}</p>
+                  <div class="pt-3 border-t border-gold/20 flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-baseline gap-1.5">
+                      <span class="font-serif text-lg font-bold text-emeraldDeep whitespace-nowrap">${escHtml(clubPriceMode ? p.priceClub : p.priceRetail)}</span>
+                      <span class="text-[11px] ${isFixed ? 'text-charcoal/60' : (clubPriceMode ? 'text-charcoal/45 line-through' : 'text-emerald-700 font-semibold')} whitespace-nowrap">
+                        ${isFixed ? '• фикс.' : (clubPriceMode ? escHtml(p.priceRetail) : `• Золото: ${escHtml(p.priceClub)}`)}
+                      </span>
+                    </div>
+                    <button type="button" onclick="openProductModal('${escHtml(p.id)}')"
+                            class="text-[11px] font-bold text-emeraldDeep hover:text-goldDeep transition shrink-0">
+                      Состав →
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${active.extras && active.extras.length ? `
+            <div class="rounded-2xl bg-ivory/75 border border-gold/30 p-4 space-y-2">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-goldDeep">Варианты усиления и замены по запросу:</div>
+              <div class="flex flex-wrap gap-2">
+                ${active.extras.map((ex) => {
+                  const ep = getProductById(ex.productId);
+                  const epPrice = ep ? ` (${ep.priceRetail} / ${ep.priceClub})` : '';
+                  return `
+                    <button type="button" onclick="openProductModal('${escHtml(ex.productId)}')"
+                            class="text-left px-3 py-1.5 rounded-full bg-white border border-gold/35 text-xs font-medium text-emeraldDeep hover:border-gold transition">
+                      ${escHtml(ex.label)}${ep && !ex.label.includes('WhatsApp') ? escHtml(epPrice) : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="pt-4 border-t border-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-xs text-charcoal/75 leading-relaxed">
+              При старте от <strong>30 000 〒</strong> открывается статус <strong>«Золото»</strong> со скидкой <strong>50%</strong> на витамины, напитки, детскую серию и гигиену.
+            </div>
+            <a href="${waHref(active.waText)}" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-emeraldDeep text-alabaster text-xs sm:text-sm font-semibold hover:bg-emeraldSoft transition shadow-luxury shrink-0">
+              <span>Подобрать комплекс в WhatsApp</span>
+              <span class="text-gold">→</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // Инициализация каталога, комплексов и чата
+    renderComplexes();
+    renderCatalog();
+    renderChatContainers();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.env*
+*.py
+*.ps1
+*.log
+*.key
+*.pem
+*.bak
+.DS_Store
+Thumbs.db

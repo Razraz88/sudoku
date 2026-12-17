@@ -80,7 +80,10 @@ window.SUDOKU_I18N = {
       bag_nudge_btn: '+ Добавить',
       bag_toast: 'Добавлено: {t}',
       wa_continue: 'Продолжить в WhatsApp →',
-      ai_typing: 'AI-гид подбирает ответ...'
+      ai_typing: 'AI-гид подбирает ответ...',
+      swipe_hint: 'Листайте влево / вправо',
+      swipe_complex_hint: 'Комплексы — листайте влево/вправо',
+      swipe_items_hint: 'Состав набора — листайте'
     },
 
     en: {
@@ -294,7 +297,10 @@ window.SUDOKU_I18N = {
       bag_toast: 'Added: {t}',
       wa_continue: 'Continue on WhatsApp →',
       ai_typing: 'AI guide is typing...',
-      ai_welcome: 'Hello! I am your SUDOKU • Future Biotech consultant.<br>Ask about <strong>live enzymes (up to 55 °C)</strong>, <strong>Fish Oil / CoQ10</strong>, <strong>Gold −50% status</strong>, or <strong>4-day China factory tours</strong>.'
+      ai_welcome: 'Hello! I am your SUDOKU • Future Biotech consultant.<br>Ask about <strong>live enzymes (up to 55 °C)</strong>, <strong>Fish Oil / CoQ10</strong>, <strong>Gold −50% status</strong>, or <strong>4-day China factory tours</strong>.',
+      swipe_hint: 'Swipe left / right',
+      swipe_complex_hint: 'Programs — swipe left / right',
+      swipe_items_hint: 'Items in set — swipe'
     },
 
     ky: {
@@ -508,7 +514,10 @@ window.SUDOKU_I18N = {
       bag_toast: 'Кошулду: {t}',
       wa_continue: 'WhatsAppта улантуу →',
       ai_typing: 'AI-гид жооп даярдоодо...',
-      ai_welcome: 'Саламатсызбы! Мен SUDOKU • Future Biotech онлайн-кеңешчисимин.<br><strong>Тирүү ферменттер (55 °C чейин)</strong>, <strong>Балык майы / Q10</strong>, <strong>«Алтын» −50% статусу</strong> же <strong>Кытайдагы заводго тур</strong> тууралуу сураңыз.'
+      ai_welcome: 'Саламатсызбы! Мен SUDOKU • Future Biotech онлайн-кеңешчисимин.<br><strong>Тирүү ферменттер (55 °C чейин)</strong>, <strong>Балык майы / Q10</strong>, <strong>«Алтын» −50% статусу</strong> же <strong>Кытайдагы заводго тур</strong> тууралуу сураңыз.',
+      swipe_hint: 'Солго / оңго жылдырыңыз',
+      swipe_complex_hint: 'Комплекстер — солго/оңго жылдырыңыз',
+      swipe_items_hint: 'Топтомдун курамы — жылдырыңыз'
     },
 
     uz: {
@@ -722,7 +731,10 @@ window.SUDOKU_I18N = {
       bag_toast: 'Qoʻshildi: {t}',
       wa_continue: 'WhatsAppda davom etish →',
       ai_typing: 'AI-gid javob tayyorlamoqda...',
-      ai_welcome: 'Assalomu alaykum! Men SUDOKU • Future Biotech onlayn-maslahatchisiman.<br><strong>Tirik fermentlar (55 °C gacha)</strong>, <strong>Baliq yogʻi / Q10</strong>, <strong>«Oltin» −50% maqomi</strong> yoki <strong>Xitoydagi zavodga tur</strong> haqida soʻrang.'
+      ai_welcome: 'Assalomu alaykum! Men SUDOKU • Future Biotech onlayn-maslahatchisiman.<br><strong>Tirik fermentlar (55 °C gacha)</strong>, <strong>Baliq yogʻi / Q10</strong>, <strong>«Oltin» −50% maqomi</strong> yoki <strong>Xitoydagi zavodga tur</strong> haqida soʻrang.',
+      swipe_hint: 'Chapga / oʻngga suring',
+      swipe_complex_hint: 'Majmualar — chapga/oʻngga suring',
+      swipe_items_hint: 'Toʻplam tarkibi — suring'
     },
 
     tr: {
@@ -936,7 +948,10 @@ window.SUDOKU_I18N = {
       bag_toast: 'Eklendi: {t}',
       wa_continue: 'WhatsApp’ta devam et →',
       ai_typing: 'AI rehber yanıtlıyor...',
-      ai_welcome: 'Merhaba! Ben SUDOKU • Future Biotech online danışmanıyım.<br><strong>Canlı enzimler (55 °C’ye kadar)</strong>, <strong>Balık yağı / CoQ10</strong>, <strong>Altın −%50 statüsü</strong> veya <strong>4 günlük Çin fabrika turu</strong> hakkında sorabilirsiniz.'
+      ai_welcome: 'Merhaba! Ben SUDOKU • Future Biotech online danışmanıyım.<br><strong>Canlı enzimler (55 °C’ye kadar)</strong>, <strong>Balık yağı / CoQ10</strong>, <strong>Altın −%50 statüsü</strong> veya <strong>4 günlük Çin fabrika turu</strong> hakkında sorabilirsiniz.',
+      swipe_hint: 'Sola / sağa kaydırın',
+      swipe_complex_hint: 'Programlar — sola/sağa kaydırın',
+      swipe_items_hint: 'Set içeriği — kaydırın'
     },
 
     kk: {
@@ -1150,7 +1165,10 @@ window.SUDOKU_I18N = {
       bag_toast: 'Қосылды: {t}',
       wa_continue: 'WhatsApp-та жалғастыру →',
       ai_typing: 'AI-кеңесші жауап дайындауда...',
-      ai_welcome: 'Сәлеметсіз бе! Мен SUDOKU • Future Biotech онлайн-кеңесшісімін.<br><strong>Тірі ферменттер (55 °C дейін)</strong>, <strong>Балық майы / Q10</strong>, <strong>«Алтын» −50% мәртебесі</strong> немесе <strong>Қытайдағы зауытқа тур</strong> туралы сұраңыз.'
+      ai_welcome: 'Сәлеметсіз бе! Мен SUDOKU • Future Biotech онлайн-кеңесшісімін.<br><strong>Тірі ферменттер (55 °C дейін)</strong>, <strong>Балық майы / Q10</strong>, <strong>«Алтын» −50% мәртебесі</strong> немесе <strong>Қытайдағы зауытқа тур</strong> туралы сұраңыз.',
+      swipe_hint: 'Солға / оңға жылжытыңыз',
+      swipe_complex_hint: 'Кешендер — солға/оңға жылжытыңыз',
+      swipe_items_hint: 'Жиынтық құрамы — жылжытыңыз'
     }
   },
 

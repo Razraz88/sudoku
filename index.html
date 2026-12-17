@@ -294,6 +294,13 @@
       border: 2px solid #FAF6EE;
       cursor: pointer;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .mob-carousel {
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-gold/30 selection:text-pearl pb-20 md:pb-0">
@@ -547,17 +554,17 @@
       </div>
 
       <!-- Государственные патенты КНР и международные стандарты -->
-      <div class="rounded-3xl bg-obsidian text-pearl border border-gold/45 p-5 sm:p-6 shadow-obsidian-glow mb-8 reveal">
-        <div class="grid sm:grid-cols-3 gap-4 pb-4 border-b border-gold/20">
-          <div class="rounded-2xl bg-obsidianCard/90 border border-gold/25 p-4">
+      <div class="rounded-3xl bg-obsidian text-pearl border border-gold/45 p-5 sm:p-6 shadow-obsidian-glow mb-8 reveal overflow-hidden">
+        <div class="flex overflow-x-auto mob-carousel no-scrollbar gap-3 pb-4 border-b border-gold/20 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible">
+          <div class="w-[78vw] max-w-[270px] shrink-0 snap-start sm:w-auto sm:max-w-none rounded-2xl bg-obsidianCard/90 border border-gold/25 p-4">
             <div data-i18n="cred_pat1_num" class="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold">Патент КНР № ZL 03 1 33875.5</div>
             <div data-i18n="cred_pat1_title" class="font-serif text-lg font-medium text-pearl mt-1 leading-snug">Метод производства живого фермента SOD из зародышей кукурузы</div>
           </div>
-          <div class="rounded-2xl bg-obsidianCard/90 border border-gold/25 p-4">
+          <div class="w-[78vw] max-w-[270px] shrink-0 snap-start sm:w-auto sm:max-w-none rounded-2xl bg-obsidianCard/90 border border-gold/25 p-4">
             <div data-i18n="cred_pat2_num" class="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold">Патент КНР № ZL 2014 1 0352227.2</div>
             <div data-i18n="cred_pat2_title" class="font-serif text-lg font-medium text-pearl mt-1 leading-snug">Автоматический комплекс очистки, замачивания и проращивания семян</div>
           </div>
-          <div class="rounded-2xl bg-obsidianCard/90 border border-gold/25 p-4">
+          <div class="w-[78vw] max-w-[270px] shrink-0 snap-start sm:w-auto sm:max-w-none rounded-2xl bg-obsidianCard/90 border border-gold/25 p-4">
             <div data-i18n="cred_pat3_num" class="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold">Патент КНР № ZL 2015 2 0594523.3</div>
             <div data-i18n="cred_pat3_title" class="font-serif text-lg font-medium text-pearl mt-1 leading-snug">Низкотемпературный вакуумный концентратор с тепловым насосом</div>
           </div>
@@ -569,31 +576,45 @@
       </div>
 
       <!-- Фильтры документов -->
-      <div id="docs-tabs" class="flex flex-wrap items-center justify-center gap-2 mb-7 reveal" role="tablist" aria-label="Категории документов">
+      <div id="docs-tabs" class="flex flex-nowrap md:flex-wrap items-center md:justify-center gap-2 mb-4 md:mb-7 overflow-x-auto no-scrollbar pb-1 reveal" role="tablist" aria-label="Категории документов">
         <button type="button" role="tab" aria-selected="true" onclick="setDocCategory('key')" data-doc-cat="key" data-i18n="doc_tab_key"
-                class="doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-obsidian text-goldLight border border-obsidian shadow-obsidian-glow">
+                class="doc-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-obsidian text-goldLight border border-obsidian shadow-obsidian-glow">
           Все ключевые (8)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('patents')" data-doc-cat="patents" data-i18n="doc_tab_patents"
-                class="doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
+                class="doc-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
           Лицензии и патенты (3)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('eac')" data-doc-cat="eac" data-i18n="doc_tab_eac"
-                class="doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
+                class="doc-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
           ЕАС и РФ (4)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('halal_fda')" data-doc-cat="halal_fda" data-i18n="doc_tab_halal_fda"
-                class="doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
+                class="doc-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
           HALAL и FDA (4)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setDocCategory('all')" data-doc-cat="all" data-i18n="doc_tab_all"
-                class="doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
+                class="doc-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep">
           Все документы (11)
         </button>
       </div>
 
-      <!-- Сетка сканов -->
-      <div id="docs-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal"></div>
+      <!-- Мобильная панель свайпа документов -->
+      <div class="flex md:hidden items-center justify-between gap-2 mb-3 text-xs">
+        <div class="flex items-center gap-2 text-pineMuted font-medium min-w-0">
+          <span data-i18n="swipe_hint" class="truncate">Листайте влево / вправо</span>
+          <span id="docs-carousel-counter" class="px-2 py-0.5 rounded-full bg-obsidian/10 text-pineInk text-[11px] font-semibold shrink-0">1 / 8</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="scrollCarousel('docs-grid', -1)" aria-label="Предыдущий документ"
+                  class="w-8 h-8 rounded-full bg-obsidian text-goldLight border border-obsidian flex items-center justify-center text-sm font-semibold active:scale-95 transition">←</button>
+          <button type="button" onclick="scrollCarousel('docs-grid', 1)" aria-label="Следующий документ"
+                  class="w-8 h-8 rounded-full bg-obsidian text-goldLight border border-obsidian flex items-center justify-center text-sm font-semibold active:scale-95 transition">→</button>
+        </div>
+      </div>
+
+      <!-- Сетка / мобильная карусель сканов -->
+      <div id="docs-grid" class="flex overflow-x-auto mob-carousel no-scrollbar gap-3.5 pb-2 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5 md:overflow-visible md:pb-0 reveal"></div>
     </div>
   </section>
 
@@ -811,8 +832,22 @@
 
       <!-- Интерактивная витрина 6 комплексов -->
       <div class="grid lg:grid-cols-12 gap-6 items-start reveal">
-        <div id="complexes-tabs" class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-2.5"></div>
-        <div id="complex-detail" class="lg:col-span-7 rounded-3xl bg-obsidianCard border border-gold/35 p-6 sm:p-8 shadow-obsidian-glow"></div>
+        <div class="lg:col-span-5 space-y-2.5 min-w-0">
+          <div class="flex lg:hidden items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 text-pearlMuted font-medium min-w-0">
+              <span data-i18n="swipe_complex_hint" class="truncate">Комплексы — листайте влево/вправо</span>
+              <span id="complexes-tabs-counter" class="px-2 py-0.5 rounded-full bg-obsidianCard border border-gold/35 text-goldLight text-[11px] font-semibold shrink-0">1 / 6</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="scrollCarousel('complexes-tabs', -1)" aria-label="Предыдущий комплекс"
+                      class="w-8 h-8 rounded-full bg-obsidianCard text-goldLight border border-gold/40 flex items-center justify-center text-sm font-semibold active:scale-95 transition">←</button>
+              <button type="button" onclick="scrollCarousel('complexes-tabs', 1)" aria-label="Следующий комплекс"
+                      class="w-8 h-8 rounded-full bg-obsidianCard text-goldLight border border-gold/40 flex items-center justify-center text-sm font-semibold active:scale-95 transition">→</button>
+            </div>
+          </div>
+          <div id="complexes-tabs" class="flex overflow-x-auto mob-carousel no-scrollbar gap-2.5 pb-1.5 lg:grid lg:grid-cols-1 lg:gap-2.5 lg:overflow-visible lg:pb-0"></div>
+        </div>
+        <div id="complex-detail" class="lg:col-span-7 min-w-0 rounded-3xl bg-obsidianCard border border-gold/35 p-5 sm:p-8 shadow-obsidian-glow"></div>
       </div>
 
       <!-- Примечание -->
@@ -841,49 +876,49 @@
       </div>
 
       <!-- Переключатели категорий без эмодзи -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-5 reveal" role="tablist" aria-label="Разделы каталога SUDOKU">
+      <div id="catalog-tabs" class="flex flex-nowrap md:flex-wrap items-center md:justify-center gap-2 mb-4 md:mb-5 overflow-x-auto no-scrollbar pb-1 reveal" role="tablist" aria-label="Разделы каталога SUDOKU">
         <button type="button" role="tab" aria-selected="true" onclick="setCatalogCategory('hits')" id="tab-hits"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-gold text-obsidian shadow-gold-glow">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-gold text-obsidian shadow-gold-glow">
           Хиты и старт (8)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('health')" id="tab-health"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
           Здоровье (14)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('food')" id="tab-food"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
           Продовольственная серия (15)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('beauty')" id="tab-beauty"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
           Уход за кожей (37)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('makeup')" id="tab-makeup"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
           Макияж (31)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('family')" id="tab-family"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
           Личный уход (41)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('home')" id="tab-home"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
           Эко-дом (20)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('kids')" id="tab-kids"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
           Детская серия (8)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('travel')" id="tab-travel"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
           Путешествия (13)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('other')" id="tab-other"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
           Прочие продукты (6)
         </button>
         <button type="button" role="tab" aria-selected="false" onclick="setCatalogCategory('all')" id="tab-all"
-                class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
+                class="cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight">
           Все разделы (185)
         </button>
       </div>
@@ -906,9 +941,23 @@
         </button>
       </div>
 
-      <div id="catalog-count" class="text-center text-xs text-pearlMuted mb-7"></div>
+      <div id="catalog-count" class="text-center text-xs text-pearlMuted mb-4 md:mb-7"></div>
 
-      <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      <!-- Мобильная панель свайпа каталога -->
+      <div class="flex md:hidden items-center justify-between gap-2 mb-3 text-xs">
+        <div class="flex items-center gap-2 text-pearlMuted font-medium min-w-0">
+          <span data-i18n="swipe_hint" class="truncate">Листайте влево / вправо</span>
+          <span id="catalog-carousel-counter" class="px-2 py-0.5 rounded-full bg-obsidianCard border border-gold/35 text-goldLight text-[11px] font-semibold shrink-0">1 / 8</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="scrollCarousel('catalog-grid', -1)" aria-label="Предыдущий товар"
+                  class="w-8 h-8 rounded-full bg-obsidianCard text-goldLight border border-gold/40 flex items-center justify-center text-sm font-semibold active:scale-95 transition">←</button>
+          <button type="button" onclick="scrollCarousel('catalog-grid', 1)" aria-label="Следующий товар"
+                  class="w-8 h-8 rounded-full bg-obsidianCard text-goldLight border border-gold/40 flex items-center justify-center text-sm font-semibold active:scale-95 transition">→</button>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="flex overflow-x-auto mob-carousel no-scrollbar gap-3.5 pb-2 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5 md:overflow-visible md:pb-0"></div>
 
       <div id="catalog-more-wrap" class="hidden mt-8 flex justify-center gap-3">
         <button type="button" onclick="showMoreCatalog()"
@@ -2256,6 +2305,47 @@
       return formatPrice(num);
     }
 
+    function getCarouselStep(el) {
+      if (!el || !el.children || !el.children.length) return (el && el.clientWidth ? el.clientWidth * 0.8 : 280);
+      const first = el.children[0];
+      const w = (first.getBoundingClientRect ? first.getBoundingClientRect().width : 0) || first.offsetWidth || 260;
+      return w + 12;
+    }
+
+    function scrollCarousel(elId, dir) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const step = getCarouselStep(el);
+      if (typeof el.scrollBy === 'function') {
+        el.scrollBy({ left: dir * step, behavior: 'smooth' });
+      } else {
+        el.scrollLeft = Math.max(0, (el.scrollLeft || 0) + dir * step);
+      }
+    }
+
+    function updateCarouselCounter(elId, counterId) {
+      const el = document.getElementById(elId);
+      const counter = document.getElementById(counterId);
+      if (!el || !counter) return;
+      const children = el.children ? Array.from(el.children).filter((ch) => !ch.dataset || ch.dataset.carouselEmpty !== '1') : [];
+      const total = children.length;
+      if (!total) { counter.textContent = '0 / 0'; return; }
+      const step = getCarouselStep(el);
+      const cur = Math.min(total, Math.max(1, Math.round((el.scrollLeft || 0) / Math.max(1, step)) + 1));
+      counter.textContent = `${cur} / ${total}`;
+    }
+
+    function syncCarousel(elId, counterId, resetScroll = false) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (resetScroll) el.scrollLeft = 0;
+      if (!el.dataset.carouselBound) {
+        el.dataset.carouselBound = '1';
+        el.addEventListener('scroll', () => updateCarouselCounter(elId, counterId), { passive: true });
+      }
+      updateCarouselCounter(elId, counterId);
+    }
+
     function popBagBadges() {
       ['header-bag-count', 'floating-bag-count', 'mobile-bag-count'].forEach((id) => {
         const el = document.getElementById(id);
@@ -2453,7 +2543,7 @@
       return PRODUCTS.filter((p) => p.category === activeCategory);
     }
 
-    function renderCatalog() {
+    function renderCatalog(resetCarousel = false) {
       const grid = document.getElementById('catalog-grid');
       const countEl = document.getElementById('catalog-count');
       const moreWrap = document.getElementById('catalog-more-wrap');
@@ -2472,8 +2562,9 @@
       }
 
       if (!visible.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 rounded-3xl bg-obsidianCard border border-gold/25 text-sm text-pearlMuted">${escHtml(t('empty_search', { q: catalogSearchQuery }))}</div>`;
+        grid.innerHTML = `<div data-carousel-empty="1" class="w-full shrink-0 col-span-full text-center py-12 rounded-3xl bg-obsidianCard border border-gold/25 text-sm text-pearlMuted">${escHtml(t('empty_search', { q: catalogSearchQuery }))}</div>`;
         moreWrap.classList.add('hidden');
+        syncCarousel('catalog-grid', 'catalog-carousel-counter', true);
         return;
       }
 
@@ -2494,7 +2585,7 @@
         const vol = pVol(p);
 
         return `
-          <article class="rounded-3xl bg-obsidianCard border border-gold/25 hover:border-gold/80 lux-card overflow-hidden flex flex-col shadow-obsidian-glow">
+          <article class="w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none rounded-3xl bg-obsidianCard border border-gold/25 hover:border-gold/80 lux-card overflow-hidden flex flex-col shadow-obsidian-glow">
             <div class="relative mx-3 mt-3 h-52 rounded-2xl overflow-hidden bg-[#F7F2E8] p-2.5 border border-gold/30">
               <img src="${escHtml(p.img)}" alt="${escHtml(title)}" loading="lazy"
                    onerror="if(this.dataset.fb)return;this.dataset.fb=1;this.src='${escHtml(p.fallbackImg)}'"
@@ -2534,10 +2625,11 @@
       } else {
         moreWrap.classList.add('hidden');
       }
+      syncCarousel('catalog-grid', 'catalog-carousel-counter', resetCarousel);
     }
 
-    function showMoreCatalog() { catalogVisibleLimit += 24; renderCatalog(); }
-    function showAllCatalog() { catalogVisibleLimit = 9999; renderCatalog(); }
+    function showMoreCatalog() { catalogVisibleLimit += 24; renderCatalog(false); }
+    function showAllCatalog() { catalogVisibleLimit = 9999; renderCatalog(false); }
 
     function setCatalogCategory(cat) {
       activeCategory = cat;
@@ -2555,16 +2647,19 @@
         const selected = key === cat;
         el.setAttribute('aria-selected', String(selected));
         el.className = selected
-          ? 'cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-gold text-obsidian shadow-gold-glow'
-          : 'cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight';
+          ? 'cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-gold text-obsidian shadow-gold-glow'
+          : 'cat-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-obsidianCard text-pearl/85 border border-gold/25 hover:border-gold hover:text-goldLight';
+        if (selected && typeof el.scrollIntoView === 'function') {
+          try { el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
+        }
       });
-      renderCatalog();
+      renderCatalog(true);
     }
 
     function handleCatalogSearch(val) {
       catalogSearchQuery = String(val || '');
       catalogVisibleLimit = 24;
-      renderCatalog();
+      renderCatalog(true);
     }
 
     function togglePriceMode() {
@@ -2758,7 +2853,7 @@
       return CREDENTIALS_DOCS.filter((d) => d.cat === activeDocCat);
     }
 
-    function renderDocs() {
+    function renderDocs(resetCarousel = false) {
       const grid = document.getElementById('docs-grid');
       if (!grid) return;
       const list = getFilteredDocs();
@@ -2767,7 +2862,7 @@
         return `
         <article role="button" tabindex="0" onclick="openDocModal('${d.id}')"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDocModal('${d.id}');}"
-                 class="group cursor-pointer rounded-3xl bg-champagneCard border border-stoneLine hover:border-goldDeep lux-card overflow-hidden flex flex-col shadow-luxury panel-fade-in">
+                 class="w-[78vw] max-w-[290px] shrink-0 snap-start md:w-auto md:max-w-none group cursor-pointer rounded-3xl bg-champagneCard border border-stoneLine hover:border-goldDeep lux-card overflow-hidden flex flex-col shadow-luxury panel-fade-in">
           <div class="relative h-56 bg-white p-3 border-b border-stoneLine flex items-center justify-center overflow-hidden">
             <img src="${escHtml(d.img)}" alt="${escHtml(dt.title)}" loading="lazy"
                  class="w-full h-full object-contain group-hover:scale-[1.03] transition duration-500" />
@@ -2786,6 +2881,7 @@
           </div>
         </article>`;
       }).join('');
+      syncCarousel('docs-grid', 'docs-carousel-counter', resetCarousel);
     }
 
     function setDocCategory(cat) {
@@ -2794,10 +2890,13 @@
         const selected = btn.dataset.docCat === cat;
         btn.setAttribute('aria-selected', String(selected));
         btn.className = selected
-          ? 'doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-obsidian text-goldLight border border-obsidian shadow-obsidian-glow'
-          : 'doc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep';
+          ? 'doc-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-obsidian text-goldLight border border-obsidian shadow-obsidian-glow'
+          : 'doc-tab shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition bg-champagneCard text-pineInk border border-stoneLine hover:border-goldDeep';
+        if (selected && typeof btn.scrollIntoView === 'function') {
+          try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
+        }
       });
-      renderDocs();
+      renderDocs(true);
     }
 
     function showDocByIndex(idx) {
@@ -3249,7 +3348,7 @@
 
         return `
           <button type="button" onclick="selectComplex('${c.id}')"
-                  class="text-left rounded-2xl p-4 transition-all duration-300 border flex items-center justify-between gap-3 ${isActive ? 'bg-obsidianSoft text-pearl border-gold shadow-gold-glow translate-x-1' : 'bg-obsidianCard/80 text-pearl/90 border-gold/25 hover:border-gold/65 hover:translate-x-0.5'}">
+                  class="w-[76vw] max-w-[285px] shrink-0 snap-start lg:w-auto lg:max-w-none text-left rounded-2xl p-4 transition-all duration-300 border flex items-center justify-between gap-3 ${isActive ? 'bg-obsidianSoft text-pearl border-gold shadow-gold-glow lg:translate-x-1' : 'bg-obsidianCard/80 text-pearl/90 border-gold/25 hover:border-gold/65 lg:hover:translate-x-0.5'}">
             <div class="min-w-0">
               <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider ${isActive ? 'text-goldLight' : 'text-gold'}">
                 <span class="px-1.5 py-0.5 rounded bg-gold/20 border border-gold/40 text-[10px]">${escHtml(num)}</span>
@@ -3262,6 +3361,7 @@
             <div class="hidden sm:flex items-center -space-x-2 shrink-0">${thumbsHtml}</div>
           </button>`;
       }).join('');
+      syncCarousel('complexes-tabs', 'complexes-tabs-counter', false);
 
       const c = COMPLEXES.find((item) => item.id === activeComplexId) || COMPLEXES[0];
       const ctActive = complexText(c);
@@ -3288,7 +3388,7 @@
                <div class="text-[11px] text-emerald-300 font-medium">${escHtml(t('catalog_gold_note'))}: ${formatPrice(partnerVal)}</div>`);
 
         return `
-          <div class="rounded-2xl bg-obsidian/75 border border-gold/25 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="w-[78vw] max-w-[295px] shrink-0 snap-start md:w-auto md:max-w-none rounded-2xl bg-obsidian/75 border border-gold/25 p-3.5 sm:p-4 flex flex-col justify-between md:flex-row md:items-center gap-3">
             <div class="flex items-start gap-3.5 min-w-0">
               <img src="${escHtml(p.img)}" alt="${escHtml(title)}"
                    onerror="if(this.dataset.fb)return;this.dataset.fb=1;this.src='${escHtml(p.fallbackImg)}'"
@@ -3296,10 +3396,10 @@
               <div class="min-w-0">
                 <div class="text-[11px] font-medium text-gold">${escHtml(vol)}</div>
                 <div class="font-serif text-lg font-medium text-pearl leading-snug">${escHtml(title)}</div>
-                <p class="text-xs text-pearlMuted mt-1 leading-relaxed">${escHtml(roleDesc)}</p>
+                <p class="text-xs text-pearlMuted mt-1 leading-relaxed line-clamp-3 md:line-clamp-none">${escHtml(roleDesc)}</p>
               </div>
             </div>
-            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 sm:text-right pt-2 sm:pt-0 border-t sm:border-t-0 border-gold/15">
+            <div class="flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0 md:text-right pt-2 md:pt-0 border-t md:border-t-0 border-gold/15">
               <div>${priceHtml}</div>
               <button type="button" onclick="openProductModal('${p.id}')"
                       class="px-3 py-1 rounded-full bg-obsidianCard border border-gold/35 text-[11px] font-medium text-pearl hover:border-gold transition">
@@ -3339,7 +3439,20 @@
 
           <p class="text-sm text-pearlMuted leading-relaxed">${escHtml(ctActive.mechanismNote)}</p>
 
-          <div class="space-y-3">${itemsHtml}</div>
+          <div class="flex md:hidden items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 text-pearlMuted font-medium min-w-0">
+              <span data-i18n="swipe_items_hint" class="truncate">${escHtml(t('swipe_items_hint'))}</span>
+              <span id="complex-items-counter" class="px-2 py-0.5 rounded-full bg-obsidian border border-gold/35 text-goldLight text-[11px] font-semibold shrink-0">1 / ${c.items.length}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="scrollCarousel('complex-items-track', -1)" aria-label="Предыдущий шаг набора"
+                      class="w-7 h-7 rounded-full bg-obsidian text-goldLight border border-gold/40 flex items-center justify-center text-xs font-semibold active:scale-95 transition">←</button>
+              <button type="button" onclick="scrollCarousel('complex-items-track', 1)" aria-label="Следующий шаг набора"
+                      class="w-7 h-7 rounded-full bg-obsidian text-goldLight border border-gold/40 flex items-center justify-center text-xs font-semibold active:scale-95 transition">→</button>
+            </div>
+          </div>
+
+          <div id="complex-items-track" class="flex overflow-x-auto mob-carousel no-scrollbar gap-3 pb-2 md:block md:space-y-3 md:overflow-visible md:pb-0">${itemsHtml}</div>
 
           ${extrasHtml}
 
@@ -3356,6 +3469,7 @@
             </a>
           </div>
         </div>`;
+      syncCarousel('complex-items-track', 'complex-items-counter', true);
     }
 
     // 9. Персональный подбор за 30 секунд (Квиз)

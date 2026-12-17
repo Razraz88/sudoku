@@ -82,8 +82,11 @@ window.SUDOKU_I18N = {
       wa_continue: 'Продолжить в WhatsApp →',
       ai_typing: 'AI-гид подбирает ответ...',
       swipe_hint: 'Листайте влево / вправо',
+      swipe_patents_hint: 'Листайте патенты влево / вправо',
       swipe_complex_hint: 'Комплексы — листайте влево/вправо',
-      swipe_items_hint: 'Состав набора — листайте'
+      swipe_items_hint: 'Состав набора — листайте',
+      cat_picker_prefix: 'Каталог · Нажмите для выбора раздела',
+      ba_swipe_hint: 'Сдвиньте ползунок влево / вправо'
     },
 
     en: {
@@ -165,7 +168,7 @@ window.SUDOKU_I18N = {
       form_course_btn: '+ Add starter to selection',
       comp_eyebrow: 'SUDOKU Programs · Retail & Gold Status −50%',
       comp_h2: 'Ready-made systems for your health & beauty goals',
-      comp_sub: 'We combined SUDOKU formulas into 6 targeted programs — pick your goal, review the items, and add the whole set in one click.',
+      comp_sub: 'We combined SUDOKU formulas into 7 targeted programs — pick your goal, review the items, and add the whole set in one click.',
       diff_title: 'Key difference: Detox vs Weight Control',
       diff_sub: 'Two complementary directions',
       diff_detox_title: 'Detox (deep cellular cleansing)',
@@ -299,8 +302,11 @@ window.SUDOKU_I18N = {
       ai_typing: 'AI guide is typing...',
       ai_welcome: 'Hello! I am your SUDOKU • Future Biotech consultant.<br>Ask about <strong>live enzymes (up to 55 °C)</strong>, <strong>Fish Oil / CoQ10</strong>, <strong>Gold −50% status</strong>, or <strong>4-day China factory tours</strong>.',
       swipe_hint: 'Swipe left / right',
+      swipe_patents_hint: 'Swipe patents left / right',
       swipe_complex_hint: 'Programs — swipe left / right',
-      swipe_items_hint: 'Items in set — swipe'
+      swipe_items_hint: 'Items in set — swipe',
+      cat_picker_prefix: 'Catalog · Tap to choose category',
+      ba_swipe_hint: 'Drag slider left / right'
     },
 
     ky: {
@@ -516,8 +522,11 @@ window.SUDOKU_I18N = {
       ai_typing: 'AI-гид жооп даярдоодо...',
       ai_welcome: 'Саламатсызбы! Мен SUDOKU • Future Biotech онлайн-кеңешчисимин.<br><strong>Тирүү ферменттер (55 °C чейин)</strong>, <strong>Балык майы / Q10</strong>, <strong>«Алтын» −50% статусу</strong> же <strong>Кытайдагы заводго тур</strong> тууралуу сураңыз.',
       swipe_hint: 'Солго / оңго жылдырыңыз',
+      swipe_patents_hint: 'Патенттерди солго / оңго жылдырыңыз',
       swipe_complex_hint: 'Комплекстер — солго/оңго жылдырыңыз',
-      swipe_items_hint: 'Топтомдун курамы — жылдырыңыз'
+      swipe_items_hint: 'Топтомдун курамы — жылдырыңыз',
+      cat_picker_prefix: 'Каталог · Бөлүмдү тандоо үчүн басыңыз',
+      ba_swipe_hint: 'Сыдырманы солго / оңго жылдырыңыз'
     },
 
     uz: {
@@ -733,8 +742,11 @@ window.SUDOKU_I18N = {
       ai_typing: 'AI-gid javob tayyorlamoqda...',
       ai_welcome: 'Assalomu alaykum! Men SUDOKU • Future Biotech onlayn-maslahatchisiman.<br><strong>Tirik fermentlar (55 °C gacha)</strong>, <strong>Baliq yogʻi / Q10</strong>, <strong>«Oltin» −50% maqomi</strong> yoki <strong>Xitoydagi zavodga tur</strong> haqida soʻrang.',
       swipe_hint: 'Chapga / oʻngga suring',
+      swipe_patents_hint: 'Patentlarni chapga / oʻngga suring',
       swipe_complex_hint: 'Majmualar — chapga/oʻngga suring',
-      swipe_items_hint: 'Toʻplam tarkibi — suring'
+      swipe_items_hint: 'Toʻplam tarkibi — suring',
+      cat_picker_prefix: 'Katalog · Boʻlimni tanlash uchun bosing',
+      ba_swipe_hint: 'Slayderni chapga / oʻngga suring'
     },
 
     tr: {
@@ -950,8 +962,11 @@ window.SUDOKU_I18N = {
       ai_typing: 'AI rehber yanıtlıyor...',
       ai_welcome: 'Merhaba! Ben SUDOKU • Future Biotech online danışmanıyım.<br><strong>Canlı enzimler (55 °C’ye kadar)</strong>, <strong>Balık yağı / CoQ10</strong>, <strong>Altın −%50 statüsü</strong> veya <strong>4 günlük Çin fabrika turu</strong> hakkında sorabilirsiniz.',
       swipe_hint: 'Sola / sağa kaydırın',
+      swipe_patents_hint: 'Patentleri sola / sağa kaydırın',
       swipe_complex_hint: 'Programlar — sola/sağa kaydırın',
-      swipe_items_hint: 'Set içeriği — kaydırın'
+      swipe_items_hint: 'Set içeriği — kaydırın',
+      cat_picker_prefix: 'Katalog · Kategori seçmek için dokunun',
+      ba_swipe_hint: 'Kaydırıcıyı sola / sağa çekin'
     },
 
     kk: {
@@ -1033,7 +1048,7 @@ window.SUDOKU_I18N = {
       form_course_btn: '+ Стартты таңдауға қосу',
       comp_eyebrow: 'SUDOKU бағдарламалары · Бөлшек және «Алтын» −50%',
       comp_h2: 'Денсаулық пен сұлулық мақсаттарына дайын шешімдер',
-      comp_sub: 'Біз SUDOKU өнімдерін 6 мақсатты бағдарламаға біріктірдік — мақсатыңызды таңдап, жиынтықты бір батырмамен қосыңыз.',
+      comp_sub: 'Біз SUDOKU өнімдерін 7 мақсатты бағдарламаға біріктірдік — мақсатыңызды таңдап, жиынтықты бір батырмамен қосыңыз.',
       diff_title: 'Басты айырмашылық: Детокс пен Салмақты бақылау',
       diff_sub: 'Бірін-бірі толықтыратын екі бағыт',
       diff_detox_title: 'Детокс (терең жасушалық тазарту)',
@@ -1167,8 +1182,11 @@ window.SUDOKU_I18N = {
       ai_typing: 'AI-кеңесші жауап дайындауда...',
       ai_welcome: 'Сәлеметсіз бе! Мен SUDOKU • Future Biotech онлайн-кеңесшісімін.<br><strong>Тірі ферменттер (55 °C дейін)</strong>, <strong>Балық майы / Q10</strong>, <strong>«Алтын» −50% мәртебесі</strong> немесе <strong>Қытайдағы зауытқа тур</strong> туралы сұраңыз.',
       swipe_hint: 'Солға / оңға жылжытыңыз',
+      swipe_patents_hint: 'Патенттерді солға / оңға жылжытыңыз',
       swipe_complex_hint: 'Кешендер — солға/оңға жылжытыңыз',
-      swipe_items_hint: 'Жиынтық құрамы — жылжытыңыз'
+      swipe_items_hint: 'Жиынтық құрамы — жылжытыңыз',
+      cat_picker_prefix: 'Каталог · Бөлімді таңдау үшін басыңыз',
+      ba_swipe_hint: 'Сырғытпаны солға / оңға жылжытыңыз'
     }
   },
 
@@ -1288,7 +1306,8 @@ window.SUDOKU_I18N = {
       mens: { title: 'Ерлер қуаты, жүрек және төзімділік', shortGoal: 'Күнделікті энергия, қан тамырларды қолдау және сергектік', tag: 'Ерлерге', mechanismNote: 'Женьшень мен дамиана пептидтік шоттары Коэнзим Q10 және Балық майы Омега-3-пен бірігіп, жүрек пен төзімділікті нығайтады.' },
       womens: { title: 'Әйелдер сұлулығы және гормоналды теңгерім', shortGoal: 'Коллаген тығыздығы, темір теңгерімі, микрофлора және тыныш ұйқы', tag: 'Әйелдерге', mechanismNote: 'Қызыл женьшень мен қарлығаш ұясы шоттары, биоактивті Коллаген-пептид, темір пастилкалары және мүкжидек пробиотигі біріктірілген.' },
       immunity: { title: 'Ересектерге арналған берік иммунитет', shortGoal: 'Жоғары жүктеме мен маусымдық суық тиюде сенімді қорғаныс', tag: 'Иммунитет', mechanismNote: 'С дәрумені, Омега-3 Балық майы, протеин және Жүгері ұрығы ферменттерімен жасушалық қорғанысты күшейтеді.' },
-      kids: { title: 'Балалардың көруі, өсуі және иммунитеті', shortGoal: 'Лютеинмен көзді қорғау, жұмсақ ас қорыту және сау өсу', tag: 'Балаларға', mechanismNote: 'Мектеп жасындағы балаларға арналған лютеин, долана пастилкалары, дәрумендер және балалар протеині.' }
+      kids: { title: 'Балалардың көруі, өсуі және иммунитеті', shortGoal: 'Лютеинмен көзді қорғау, жұмсақ ас қорыту және сау өсу', tag: 'Балаларға', mechanismNote: 'Мектеп жасындағы балаларға арналған лютеин, долана пастилкалары, дәрумендер және балалар протеині.' },
+      face_beauty: { title: 'Косметология: лифтинг, серпімділік және бет нұры', shortGoal: 'Пептидті лифтинг, терең ылғалдандыру және коллаген тығыздығы', tag: 'Косметология', mechanismNote: 'Күнделікті 5 құралдан тұратын бет күтімі, Платина 7A, Нано-маска және іштен Коллаген-пептид бет терісін тартып, жасартады.' }
     },
     en: {
       weight: { title: 'Weight Control & Slimness', shortGoal: 'Fat & carb control, steady satiety, and active metabolism', tag: 'Slimness', mechanismNote: 'Starts with corn germ fibers before meals to cut excess fat absorption, then locks in live enzymes and evening probiotics.' },
@@ -1296,7 +1315,8 @@ window.SUDOKU_I18N = {
       mens: { title: 'Men’s Vitality, Heart & Endurance', shortGoal: 'Daily energy, vascular support & stress resilience', tag: 'For Men', mechanismNote: 'Ginseng & Damiana peptide shots pair with CoQ10 and Omega-3 Fish Oil to fuel stamina and cardiovascular health.' },
       womens: { title: 'Women’s Balance, Skin & Radiance', shortGoal: 'Collagen density, iron balance, microflora & calm sleep', tag: 'For Women', mechanismNote: 'Combines Red Ginseng & Bird’s Nest shots, deep-absorbed Collagen Peptide, iron gummies, and cranberry probiotics.' },
       immunity: { title: 'Adult Immunity & Recovery', shortGoal: 'Year-round defense under high workload and seasonal stress', tag: 'Immunity', mechanismNote: 'Reinforces cellular antioxidants with Vitamin C, Omega-3, protein powder, and Corn Germ enzyme support.' },
-      kids: { title: 'Kids Vision, Growth & Immunity', shortGoal: 'Lutein eye shield, gentle digestion & healthy growth', tag: 'Kids Line', mechanismNote: 'Tailored age-appropriate formulas with Lutein, hawthorn digestion chews, multivitamins, and child protein.' }
+      kids: { title: 'Kids Vision, Growth & Immunity', shortGoal: 'Lutein eye shield, gentle digestion & healthy growth', tag: 'Kids Line', mechanismNote: 'Tailored age-appropriate formulas with Lutein, hawthorn digestion chews, multivitamins, and child protein.' },
+      face_beauty: { title: 'Facial Cosmetology: Lifting & Radiance', shortGoal: 'Peptide lifting, deep hydration, glow & collagen density', tag: 'Cosmetology', mechanismNote: 'Pairs 5-step daily peptide care, Platinum 7A & instant Nano masks with internal Collagen Peptide for visible facial firmness.' }
     },
     ky: {
       weight: { title: 'Салмакты көзөмөлдөө жана сымбаттуулук', shortGoal: 'Май менен углеводду азайтуу, тоюу жана зат алмашуу', tag: 'Сымбат' },
@@ -1304,7 +1324,8 @@ window.SUDOKU_I18N = {
       mens: { title: 'Эркектердин ден соолугу жана кубаты', shortGoal: 'Күч-кубат, жүрөк, кан тамырлар жана туруктуулук', tag: 'Эркектерге' },
       womens: { title: 'Аялдардын сулуулугу жана гормоналдык тең салмак', shortGoal: 'Коллаген, темир, микрофлора жана теринин жаркыроосу', tag: 'Аялдарга' },
       immunity: { title: 'Чоңдор үчүн бекем иммунитет', shortGoal: 'Суук тийүү мезгилинде жана стрессте ишенимдүү коргоо', tag: 'Иммунитет' },
-      kids: { title: 'Балдардын иммунитети, өсүүсү жана көрүүсү', shortGoal: 'Көздү коргоо, тамак сиңирүү жана дени сак өсүү', tag: 'Балдарга' }
+      kids: { title: 'Балдардын иммунитети, өсүүсү жана көрүүсү', shortGoal: 'Көздү коргоо, тамак сиңирүү жана дени сак өсүү', tag: 'Балдарга' },
+      face_beauty: { title: 'Косметология: лифтинг жана бет терисинин жаркыроосу', shortGoal: 'Пептиддик лифтинг, терең нымдандыруу жана коллаген', tag: 'Косметология' }
     },
     uz: {
       weight: { title: 'Vazn nazorati va qomat', shortGoal: 'Yogʻ va uglevodni bloklash, toʻqlik va modda almashinuvi', tag: 'Qomat' },
@@ -1312,7 +1333,8 @@ window.SUDOKU_I18N = {
       mens: { title: 'Erkaklar salomatligi va quvvati', shortGoal: 'Kuch-quvvat, yurak, qon tomirlar va chidamlilik', tag: 'Erkaklar' },
       womens: { title: 'Ayollar goʻzalligi va gormonal muvozanat', shortGoal: 'Kollagen, temir, mikroflora va teri tarangligi', tag: 'Ayollar' },
       immunity: { title: 'Kattalar uchun mustahkam immunitet', shortGoal: 'Mavsumiy shamollash va stressdan ishonchli himoya', tag: 'Immunitet' },
-      kids: { title: 'Bolalar immuniteti, oʻsishi va koʻz himoyasi', shortGoal: 'Koʻrishni asrash, hazm qilish va sogʻlom oʻsish', tag: 'Bolalar' }
+      kids: { title: 'Bolalar immuniteti, oʻsishi va koʻz himoyasi', shortGoal: 'Koʻrishni asrash, hazm qilish va sogʻlom oʻsish', tag: 'Bolalar' },
+      face_beauty: { title: 'Kosmetologiya: lifting va yuz terisi nuri', shortGoal: 'Peptidli lifting, chuqur namlantirish va kollagen', tag: 'Kosmetologiya' }
     },
     tr: {
       weight: { title: 'Kilo Kontrolü ve İncelme', shortGoal: 'Yağ ve karbonhidrat dengesi, tokluk ve metabolizma', tag: 'İncelme' },
@@ -1320,7 +1342,8 @@ window.SUDOKU_I18N = {
       mens: { title: 'Erkek Enerjisi, Kalp ve Dayanıklılık', shortGoal: 'Canlılık, damar sağlığı ve stres direnci', tag: 'Erkek' },
       womens: { title: 'Kadın Dengesi, Cilt ve Işıltı', shortGoal: 'Kolajen sıkılığı, demir desteği ve mikroflora', tag: 'Kadın' },
       immunity: { title: 'Yetişkin Bağışıklık ve Toparlanma', shortGoal: 'Yoğun tempoda ve mevsim geçişlerinde güçlü koruma', tag: 'Bağışıklık' },
-      kids: { title: 'Çocuk Göz, Büyüme ve Bağışıklık', shortGoal: 'Lutein göz koruması, sindirim ve sağlıklı gelişim', tag: 'Çocuk' }
+      kids: { title: 'Çocuk Göz, Büyüme ve Bağışıklık', shortGoal: 'Lutein göz koruması, sindirim ve sağlıklı gelişim', tag: 'Çocuk' },
+      face_beauty: { title: 'Yüz Bakımı: Lifting, Sıkılık ve Işıltı', shortGoal: 'Peptid lifting, derin nemlendirme ve kolajen desteği', tag: 'Kozmetoloji' }
     }
   },
 
